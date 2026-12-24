@@ -1,0 +1,30 @@
+// Puts the pieces of the program into the pictures the 3D scenes use: node pieces.js     (after: node ../tools/pictures.js raw)
+const fs=require('fs'),os=require('os'),path=require('path'),url=require('url'),{execFileSync}=require('child_process');process.chdir(__dirname);
+const raw=path.resolve('../.work/raw'),apps=path.resolve('../src/Dreams.App/Assets/Apps'),S=2048,CHROME=process.env.CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe',tmp=fs.mkdtempSync(path.join(os.tmpdir(),'dreams-pieces-'));
+const href=f=>url.pathToFileURL(f).href,size=f=>{const b=fs.readFileSync(f);return[b.readUInt32BE(16),b.readUInt32BE(20)]};
+function draw(name,body,clear){const html=path.join(tmp,name+'.html'),png=path.join(tmp,name+'.png');fs.writeFileSync(html,`<!doctype html><meta charset="utf-8"><style>*{margin:0}body{width:${S}px;height:${S}px;overflow:hidden;position:relative;background:${clear?'transparent':'#202020'}}div,img,svg{position:absolute}</style>${body}`);
+ execFileSync(CHROME,['--headless=new','--disable-gpu','--allow-file-access-from-files','--hide-scrollbars','--default-background-color=00000000','--user-data-dir='+path.join(tmp,'p'),`--window-size=${S},${S}`,'--screenshot='+png,'--virtual-time-budget=6000',href(html)],{stdio:'ignore'});
+ execFileSync('ffmpeg',['-v','error','-y','-i',png,'-c:v','libwebp','-quality',clear?'90':'88','-compression_level','6',...(clear?[]:['-pix_fmt','yuv420p']),`src/pictures/${name}.webp`]);console.log(name,fs.statSync(`src/pictures/${name}.webp`).size>>10,'KB')}
+class Atlas{constructor(k){this.k=k;this.m={};this.h=''}
+ // part: [x,y,w,h] of the picture; the ground under it is a little larger, so that its edge does not mix with what is beside it
+ put(n,file,x,y,w,part,ground='#272727'){const[W,H]=size(file),p=part||[0,0,W,H],k=w/p[2],h=Math.round(p[3]*k);if(x+w>S||y+h>S)throw Error(n+' does not fit '+(x+w)+' '+(y+h));
+  this.h+=`<div style="left:${x-1}px;top:${y-1}px;width:${w+2}px;height:${h+2}px;background:${ground}"></div><div style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden"><img src="${href(file)}" style="width:${W*k}px;left:${-p[0]*k}px;top:${-p[1]*k}px"></div>`;this.m[n]={a:this.k,u:[x,y,w,h]};return h}}
+// a question in the middle of the darkened window: its card is found by its light
+function card(file){const[W,H]=size(file),b=execFileSync('ffmpeg',['-v','error','-i',file,'-f','rawvideo','-pix_fmt','gray','-'],{maxBuffer:1<<28}),on=(x,y)=>b[y*W+x]>44;let x=W>>1,y=H>>1;
+ // from the middle outwards along its padding, where nothing is written
+ let t=0,q=0;for(let r=0;r<H;r++){let n=0;for(let c=(W>>1)-300;c<(W>>1)+300;c+=6)if(on(c,r))n++;if(n>90){t=t||r;q=r}}const row=t+12;let l=W>>1,e=W>>1;while(l>0&&on(l-1,row))l--;while(e<W-1&&on(e+1,row))e++;return[l,t,e-l+1,q-t+1]}
+const names=fs.readdirSync(apps).filter(f=>f.endsWith('.png')).sort((a,b)=>a<b?-1:1),short={Firefox:'Mozilla.Firefox',VLC:'VideoLAN.VLC',Steam:'Valve.Steam',Discord:'Discord.Discord',Blender:'BlenderFoundation.Blender',Code:'Microsoft.VisualStudioCode',OBS:'OBSProject.OBSStudio',Spotify:'Spotify.Spotify'};
+const glyphs={PC:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',Router:'<rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.500h.01M10.500 16.500h.01M8.500 9.500a5 5 0 0 1 7 0M6 6.800a8.700 8.700 0 0 1 12 0"/>',Globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.300 3.600 3.300 14.400 0 18M12 3c-3.300 3.600-3.300 14.400 0 18"/>',Dns:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.500h.01M7 16.500h.01M12 7.500h5M12 16.500h5"/>',Page:'<rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="M3 9h18M6.500 6.500h.01M9.500 6.500h.01M7 13h10M7 16.500h6"/>'};
+const place=names.map(f=>Object.keys(short).find(k=>short[k]+'.png'===f)||f.slice(0,-4)).concat(Object.keys(glyphs));
+draw('icons',place.map((n,i)=>{const x=i%16*128,y=(i/16|0)*128;return glyphs[n]?`<svg viewBox="0 0 24 24" style="left:${x+18}px;top:${y+18}px" width="92" height="92" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${glyphs[n]}</svg>`:`<img src="${href(path.join(apps,names[i]))}" style="left:${x+7}px;top:${y+7}px;width:114px;height:114px;object-fit:contain">`}).join(''),true);
+const P=JSON.parse(fs.readFileSync(path.join(raw,'parts.json'))),key={StoreLink:'store',CleanLink:'clean',TweaksLink:'tweaks',NetworkLink:'network',MemoryCard:'memory',DiskCard:'disk',LoadCard:'load',ChipCard:'chip',BoardCard:'board'},at={store:[1,980],clean:[302,980],tweaks:[603,980],network:[904,980],memory:[1,1172],disk:[406,1172],load:[811,1172],chip:[1,1368],board:[616,1368]};
+for(const[l,o]of[['en','ar'],['ar','en']]){const pic=n=>path.join(raw,n+'.png'),ar=l==='ar',A=new Atlas('A'),B=new Atlas('B'),C=new Atlas('C'),full=pic(l+'-dark-home'),k=size(full)[0]/1180,pos={base:[0,0,1180,820]};
+ A.put('base',pic(l+'-dark-bare'),1,1,1400);
+ for(const n in P){const[x,y,w,h]=P[n],X=ar?1180-x-w:x,q=key[n];pos[q]=[X,y,w,h];A.put(q,full,...at[q],Math.round(w*1.4),[X*k,y*k,w*k,h*k],'#343434')}
+ for(const[n,x,y,w]of[['order',1406,1,420],['changes',1300,1368,640]]){const f=pic(`${l}-dark-${n}`);A.put(n,f,x,y,w,card(f),'#383838')}
+ ['clean','tweaks','history','dns'].forEach((n,i)=>B.put('win_'+n,pic(`${l}-dark-${n}`),1+i%2*1024,1+(i/2|0)*720,1020));
+ [`${l}-dark-store`,`${o}-light-home`,`${o}-dark-home`,`${l}-light-home`].forEach((n,i)=>C.put('look'+i,pic(n),1+i%2*1024,1+(i/2|0)*720,1020,null,n.includes('light')?'#f0f0f0':'#202020'));
+ C.h+=`<div style="left:2px;top:1450px;width:400px;height:400px;background:#111e2a"><img src="${href(path.resolve('src/pictures/logo.png'))}" style="left:72px;top:72px;width:256px"></div>`;C.m.logo={a:'C',u:[2,1450,400,400]};
+ for(const a of[A,B,C])draw(`pieces-${l}-${a.k.toLowerCase()}`,a.h);
+ fs.writeFileSync(`src/pictures/pieces-${l}.json`,JSON.stringify({map:{...A.m,...B.m,...C.m},pos,icons:place,count:names.length}))}
+fs.copyFileSync('../docs/images/social.jpg','src/pictures/social.jpg');fs.rmSync(tmp,{recursive:true,force:true,maxRetries:5,retryDelay:200});

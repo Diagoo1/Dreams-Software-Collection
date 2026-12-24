@@ -1,0 +1,60 @@
+{
+ "en": {
+  "name": "Dreams",
+  "title": "Dreams Software Collection: apps, cleaning and tweaks for Windows in one file",
+  "about": "Install 183 apps from their makers, clean up, tweak Windows and find a faster DNS. One free, open source file for Windows 7 to 11.",
+  "get": "Download",
+  "other": "العربية",
+  "scenes": [
+   ["top", "h1", "Windows, the way you like it", "Apps, cleaning, tweaks and network in one file. For Windows 7 to 11, free and open source."],
+   ["side", "h2", "Your computer at a glance", "What is in it, how busy it is, and what you can do next."],
+   ["side deep", "h2", "183 apps, one press", "Straight from their makers, checked and installed silently."],
+   ["side", "h2", "In the order you want", "Drag any app to its place. The first in the list is installed first."],
+   ["side alt", "h2", "Without internet too", "Put your own installers on a stick, and Dreams installs them all by itself."],
+   ["side", "h2", "Clean only what you choose", "See the size of everything first. Passwords, history and sign-ins stay."],
+   ["side deep", "h2", "109 tweaks for Windows", "Privacy, speed, taskbar, files and more. You see only those that fit your version."],
+   ["side", "h2", "Nothing happens before you agree", "Choose what you like, read the list, then apply."],
+   ["side alt", "h2", "And it goes back", "Every tweak is written down, and one press undoes it."],
+   ["top", "h2", "Where does the internet stop?", "One check follows your connection, step by step."],
+   ["side", "h2", "The fastest DNS for you", "Measured from your own computer, then set with one press."],
+   ["top", "h2", "Dark or light, English or Arabic", "With your own colors and font."],
+   ["end", "h2", "Ready for your computer", "", "Download for Windows"]
+  ],
+  "sign": ["Made with", "by", "Tarek Sadek"],
+  "code": "The project on GitHub",
+  "chapters": ["Start", "At a glance", "Apps", "The order", "Offline", "Cleaning", "Tweaks", "Review", "Undo", "Connection", "DNS", "Look", "Download"],
+  "play": "Play the whole tour",
+  "pause": "Pause",
+  "motion": "Motion is off. <b>Turn it on</b>",
+  "stop": "Stop the motion"
+ },
+ "ar": {
+  "name": "Dreams",
+  "title": "Dreams Software Collection: برامج وتنظيف وتعديلات لويندوز في ملف واحد",
+  "about": "ثبّت 183 برنامج من مصادرها، ونضّف جهازك، وعدّل ويندوز، ولاقي أسرع DNS. ملف واحد مجاني ومفتوح المصدر، من ويندوز 7 لـ 11.",
+  "get": "تحميل",
+  "other": "English",
+  "scenes": [
+   ["top", "h1", "ويندوز زي ما تحبه", "برامج وتنظيف وتعديلات وشبكة في ملف واحد. من ويندوز 7 لـ 11، مجاني ومفتوح المصدر."],
+   ["side", "h2", "جهازك كله في لمحة", "إيه اللي جواه، ومشغول قد إيه، وتقدر تعمل إيه بعد كده."],
+   ["side deep", "h2", "183 برنامج بضغطة واحدة", "من مصادرها الأصلية، بعد فحص الملف، وبتثبيت صامت."],
+   ["side", "h2", "بالترتيب اللي يعجبك", "اسحب أي برنامج لمكانه. الأول في القايمة بيتثبت الأول."],
+   ["side alt", "h2", "ومن غير إنترنت كمان", "حط ملفات التثبيت بتاعتك على فلاشة، وDreams يثبّتها كلها لوحده."],
+   ["side", "h2", "نضّف اللي تختاره بس", "شوف حجم كل حاجة الأول. الباسوردات والسجل وتسجيل الدخول زي ما هم."],
+   ["side deep", "h2", "109 تعديل لويندوز", "خصوصية وسرعة وشريط مهام وملفات وأكتر. ومش هتشوف غير اللي يناسب نسختك."],
+   ["side", "h2", "مفيش حاجة بتتم قبل موافقتك", "اختار اللي يعجبك، راجع القايمة، وبعدها طبّق."],
+   ["side alt", "h2", "وكل تعديل ليه رجوع", "كل تعديل بيتسجّل، وضغطة واحدة ترجّعه."],
+   ["top", "h2", "النت بيقف فين؟", "فحص واحد بيمشي مع اتصالك خطوة بخطوة."],
+   ["side", "h2", "أسرع DNS ليك إنت", "بيتقاس من جهازك، وتستخدمه بضغطة."],
+   ["top", "h2", "فاتح أو داكن، عربي أو إنجليزي", "وبالألوان والخط اللي تختارهم."],
+   ["end", "h2", "جاهز لجهازك", "", "تحميل لويندوز"]
+  ],
+  "sign": ["صُنع بكل", "بواسطة", "طارق صادق"],
+  "code": "المشروع على GitHub",
+  "chapters": ["البداية", "في لمحة", "البرامج", "الترتيب", "بدون نت", "التنظيف", "التعديلات", "المراجعة", "التراجع", "الاتصال", "DNS", "المظهر", "التحميل"],
+  "play": "شغّل الجولة كلها",
+  "pause": "إيقاف مؤقت",
+  "motion": "الحركة موقوفة، <b>شغّلها</b>",
+  "stop": "إيقاف الحركة"
+ }
+}

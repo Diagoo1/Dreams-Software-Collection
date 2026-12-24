@@ -1,0 +1,6 @@
+{
+  "name": "dreams-site",
+  "private": true,
+  "scripts": { "build": "node build.js", "film": "node film.js" },
+  "devDependencies": { "esbuild": "0.28.2", "gsap": "3.15.1", "three": "0.188.0" }
+}
