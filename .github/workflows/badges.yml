@@ -1,0 +1,42 @@
+name: README badges
+
+# Redraws the badges and keeps them on their own branch, so main stays clean.
+on:
+  release:
+    types: [published, edited, deleted]
+  schedule:
+    - cron: '17 */6 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/badges/**', '.github/workflows/badges.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-badges
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Draw
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/badges/make.py "$RUNNER_TEMP/badges"
+      - name: Publish to the badges branch
+        working-directory: ${{ runner.temp }}/badges
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b badges
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .
+          git commit -qm 'README badges'
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" badges

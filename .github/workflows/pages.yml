@@ -1,0 +1,30 @@
+name: Website
+
+# Publishes site/public as it is. To change the site: edit site/src, run "npm ci" and "npm run build" in site, and commit.
+on:
+  push:
+    branches: [main]
+    paths: ['site/public/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/public
+      - id: deploy
+        uses: actions/deploy-pages@v4

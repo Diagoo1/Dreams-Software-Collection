@@ -1,355 +1,146 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Diagoo1/Dreams-Software-Collection/main/Assets/Icons/Logo.png" width="120" height="120">
+<img src="docs/images/banner.png" alt="Dreams Software Collection" width="460">
 
-# 🌙 Dreams Software Collection
+# Dreams Software Collection
 
-**A powerful all-in-one Windows optimization and management toolkit built with WPF (.NET 4.8)**
+**Windows, the way you like it.**
+Install apps, clean up, tweak Windows and find a faster DNS. One file, on every Windows from 7 to 11.
 
-![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square&logo=windows)
-![Framework](https://img.shields.io/badge/.NET-4.8-512BD4?style=flat-square)
-![Language](https://img.shields.io/badge/Language-C%23%20%2F%20XAML-239120?style=flat-square)
-![Languages](https://img.shields.io/badge/UI%20Languages-5-orange?style=flat-square)
-![Theme](https://img.shields.io/badge/Theme-Dark%20%2F%20Light-black?style=flat-square)
+**[See it move: the website →](https://diagoo1.github.io/Dreams-Software-Collection/)**
+
+<p><a href="README.md"><img src="https://raw.githubusercontent.com/Diagoo1/Dreams-Software-Collection/badges/lang-en-on.png" alt="English" height="32"></a><a href="README.ar.md"><img src="https://raw.githubusercontent.com/Diagoo1/Dreams-Software-Collection/badges/lang-ar-off.png" alt="العربية" height="32"></a></p>
+
+<p>
+  <a href="https://github.com/Diagoo1/Dreams-Software-Collection/releases/latest/download/Dreams.exe"><img src="https://raw.githubusercontent.com/Diagoo1/Dreams-Software-Collection/badges/get-file-en.png" alt="Download for Windows" height="58"></a>
+</p>
+<p>
+  <img src="https://raw.githubusercontent.com/Diagoo1/Dreams-Software-Collection/badges/windows-en.png" alt="Windows 7, 8.1, 10 and 11" height="32">
+  <a href="https://github.com/Diagoo1/Dreams-Software-Collection/releases/latest"><img src="https://raw.githubusercontent.com/Diagoo1/Dreams-Software-Collection/badges/release-en.png" alt="Latest release" height="32"></a>
+  <a href="https://github.com/Diagoo1/Dreams-Software-Collection/releases"><img src="https://raw.githubusercontent.com/Diagoo1/Dreams-Software-Collection/badges/downloads-en.png" alt="Downloads" height="32"></a>
+  <br>
+  <img src="https://raw.githubusercontent.com/Diagoo1/Dreams-Software-Collection/badges/languages-en.png" alt="English and Arabic" height="32">
+  <a href="LICENSE"><img src="https://raw.githubusercontent.com/Diagoo1/Dreams-Software-Collection/badges/license-en.png" alt="MIT license" height="32"></a>
+</p>
 
 </div>
 
----
+<p align="center"><img src="docs/images/en/hero.jpg" alt="Dreams Software Collection" width="900"></p>
 
-## 📖 Overview
+## What you get
 
-Dreams Software is a feature-rich desktop application for Windows power users who want full control over their system. It combines system monitoring, junk cleaning, app installation, DNS management, and deep Windows tweaking into one sleek, theme-aware interface — complete with system tray support, multi-language UI, and adjustable transparency.
-
----
-
-## ✨ Features at a Glance
-
-| Feature | Description |
+| | |
 |---|---|
-| 🖥️ System Dashboard | Real-time hardware stats, temperatures, and specs |
-| 🧹 Optimizer | Deep junk cleaner with registry repair |
-| 📦 App Installer | Offline batch installer with queue management |
-| 🌐 Online App Store | Download and install apps directly from the internet |
-| 🔒 DNS Manager | One-click DNS switching with latency testing |
-| 🔧 Tweaks Engine | 50+ Windows registry and service tweaks |
-| 🎨 Theme Engine | Dark/Light mode + adjustable window transparency |
-| 🌍 Multi-Language | English, Arabic (RTL), French, Spanish, Russian |
-| 📌 System Tray | Run silently in the background via tray icon |
-| ⚙️ Settings | Centralized control for all preferences |
+| 🏠 **Your computer at a glance** | Processor, board, graphics, screen and Windows, with memory, disk and load as they are now. Serial numbers stay hidden until you ask. |
+| 📦 **App store** | 183 apps, straight from their makers. Choose several, or a ready set for games, study or coding, and they install silently. |
+| 🔢 **The order is yours** | Open the install list, drag an app to its place, or send it to the top. |
+| 💽 **Offline installer** | Put your own installers in a folder or on a USB stick, and Dreams installs them all without internet. |
+| 🧹 **Cleaning** | The size of everything first, and only what you choose is deleted. Passwords, history and sign-ins stay. |
+| 🔧 **Over 100 tweaks** | Privacy, speed, files, taskbar, look, services, network and system. You see only those that fit your version of Windows. |
+| 🚀 **Startup programs** | See what starts with Windows, and turn off what you do not need. |
+| 📋 **Review, then apply** | Nothing is changed while you choose. You read the list, take out what you like, and then agree. |
+| ↩️ **History and undo** | Tweaks, startup programs and DNS go back to what they were, also days later. |
+| 🌐 **Connection check** | Finds where the internet stops: the router, the provider, DNS or the website. |
+| ⚡ **Faster DNS** | Measures well-known servers from your own computer. Use one with a press, or write your own address. |
+| 🩺 **Care for Windows** | The repair, component cleanup and drive tools of Windows itself, each behind one button. |
+| 🎨 **Your look** | Light or dark, any accent and background color, or two that blend, and the font you like. |
+| 🌍 **Two languages** | English and Arabic, right to left all the way. |
+| 🪶 **Light on old computers** | Motion is short and calm, and stops by itself where a computer cannot keep up. |
 
----
+## Install
 
-## 📸 Screenshots
-
-<div align="center">
-
-<img src="https://github.com/Diagoo1/Dreams-Software-Collection/blob/main/Screenshots/1.png?raw=true" width="45%">
-<img src="https://github.com/Diagoo1/Dreams-Software-Collection/blob/main/Screenshots/9.png?raw=true" width="45%">
-
-<img src="https://github.com/Diagoo1/Dreams-Software-Collection/blob/main/Screenshots/4.png?raw=true" width="45%">
-<img src="https://github.com/Diagoo1/Dreams-Software-Collection/blob/main/Screenshots/5.png?raw=true" width="45%">
-
-<img src="https://github.com/Diagoo1/Dreams-Software-Collection/blob/main/Screenshots/6.png?raw=true" width="45%">
-<img src="https://github.com/Diagoo1/Dreams-Software-Collection/blob/main/Screenshots/7.png?raw=true" width="45%">
-
-<img src="https://github.com/Diagoo1/Dreams-Software-Collection/blob/main/Screenshots/8.png?raw=true" width="45%">
-<img src="https://github.com/Diagoo1/Dreams-Software-Collection/blob/main/Screenshots/3.png?raw=true" width="45%">
-
-<img src="https://github.com/Diagoo1/Dreams-Software-Collection/blob/main/Screenshots/10.png?raw=true" width="45%">
-<img src="https://github.com/Diagoo1/Dreams-Software-Collection/blob/main/Screenshots/11.png?raw=true" width="45%">
-
-</div>
-
----
-
-## 📄 Pages & Features
-
-### 🏠 Home Page — System Dashboard
-
-The Home Page is your live command center for system health.
-
-- **CPU Info** — Name, clock speed, core/thread count
-- **GPU Info** — Name, VRAM, color depth, integrated vs. dedicated detection, refresh rate
-- **RAM Monitor** — Used / Free / Total with live percentage
-- **Disk Monitor** — Drive usage with free space display
-- **Motherboard & BIOS Info** — Manufacturer, model, BIOS version and date
-- **Windows Info** — OS name, build number, hostname, username
-- **Network Info** — IP address (toggle visibility), MAC address, IP geolocation with country code
-- **Live Temperature** — Real-time CPU and GPU temperature via OpenHardwareMonitor
-- **Live Clock** — Ticking clock with date display, fully localized per language
-- **Smooth Loading** — Animated overlay during async hardware data fetch
-- **Auto-Refresh** — Stats update every 3 seconds automatically
-
----
-
-### 🧹 Optimize Page — System Cleaner
-
-A comprehensive multi-category junk cleaner with admin-aware features.
-
-**System Junk**
-- Temp files, Recycle Bin, Windows Update cache
-- Event logs, thumbnail cache, error reports
-- Prefetch, driver cache, delivery optimization cache
-- Notification cache, web cache, start menu/desktop leftovers
-
-**Browser Junk**
-- Cache, history, cookies, download history
-- Saved passwords, form data, local storage, service workers, app cache
-
-**App Junk**
-- App logs, app temp files, recent documents
-- Run history, clipboard, search history
-
-**Privacy**
-- Windows telemetry data cleanup, notification cache
-
-**Registry Repair**
-- Scans for invalid entries, orphaned DLL references, empty keys
-- Uninstall remnants, app paths, type libraries, obsolete entries
-- Protected paths are strictly excluded to avoid system damage
-
-**Key Technical Features**
-- Admin privilege detection — unlocks deeper cleaning
-- Pause / Resume / Cancel during active clean
-- Live size calculation with 5-minute cache for performance
-- Threaded scanning with `CancellationToken` support
-- RAM flush (working set trimmer) built-in
-
----
-
-### 📦 Install Page — Offline App Installer
-
-Batch-install your favorite applications from local installer files.
-
-- **Folder-based structure** — organizes apps into categories automatically
-- **Smart category tabs** — horizontal scrollable tabs, drag-to-scroll support
-- **Custom category colors** — saved per-category, persisted in registry
-- **Hi-resolution icon extraction** — uses Windows Shell API + `PrivateExtractIcons` for crisp icons
-- **Selection order tracking** — installs apps in the exact order you selected them
-- **Queue popup window** — floating panel showing your install queue, drag-to-reorder
-- **Live progress** — per-app status indicators (waiting, installing, done, failed)
-- **Pause / Resume / Cancel** — full control during batch installation
-- **Installation timer** — live HH:MM:SS elapsed time counter
-- **App count badge** — shows selected vs. total apps
-- **Custom icons support** — drop custom icons in the `CustomIcons` folder
-
----
-
-### 🌐 Online Page — Online App Store
-
-Browse and install applications directly from the internet.
-
-- **Categorized app grid** — Browsers, Communication, Media, Graphics, Gaming, Development, Utilities, VPN, Productivity, 3D Print
-- **Category color coding** — each category has a distinctive color
-- **Live download with speed meter** — shows real-time MB/s during download
-- **Queue management** — select multiple apps, drag-to-reorder the install queue
-- **Pause / Resume / Cancel** — full control over online installation
-- **Uninstall support** — remove installed apps directly from the same interface
-- **App status tracking** — per-app indicators (idle, downloading, installing, done, failed)
-- **Responsive grid layout** — adapts column count to window width
-- **Horizontal tab drag-scroll** — smooth category tab navigation
-- **Timer** — tracks total elapsed installation time
-
----
-
-### 🔒 DNS Page — DNS Manager
-
-Switch your system DNS with one click, no technical knowledge needed.
-
-**Built-in DNS Providers**
-- **Google DNS** — `8.8.8.8` / `8.8.4.4` — Fast, reliable
-- **Cloudflare** — `1.1.1.1` / `1.0.0.1` — Fast + Privacy + Security
-- **OpenDNS** — `208.67.222.222` — Security-focused
-- **Quad9** — `9.9.9.9` — Security + Privacy
-- **AdGuard DNS** — `94.140.14.14` — Ad-blocking + Privacy
-- **DHCP (Auto)** — Revert to ISP-assigned DNS
-
-**Features**
-- **Real-time latency testing** — pings all DNS servers and shows response time in ms
-- **Active DNS detection** — automatically highlights your currently active DNS
-- **Custom DNS** — enter any primary/secondary DNS manually
-- **Filter bar** — filter providers by category (Recommended, Fast, Privacy, Security)
-- **Provider cards** — clean visual cards with hover effects and active indicator
-- **WMI-based detection** — reads current DNS from active network adapter
-
----
-
-### 🔧 Tweaks Page — Windows Tweaks Engine
-
-Apply safe, reversible system tweaks organized into 6 tabs.
-
-| Tab | Description |
+| File | For |
 |---|---|
-| **General** | Disable telemetry, Wi-Fi sense, fast startup, slow startup |
-| **Gaming** | Game Mode, GPU scheduling, HAGS, Ultimate Performance power plan, disable Xbox Game Bar |
-| **UI / Visual** | Disable animations, transparency, snap assist, Cortana, search highlights |
-| **Services** | Disable unused Windows services (SysMain, DiagTrack, WAP Push, Print Spooler, etc.) |
-| **Privacy** | Disable activity history, advertising ID, NVIDIA/Intel telemetry, app privacy settings |
-| **Network** | TCP optimization, disable QoS throttling, optimize network stack settings |
+| **[Dreams.exe](https://github.com/Diagoo1/Dreams-Software-Collection/releases/latest/download/Dreams.exe)** | The whole program in one file. Open it from any place, also from a USB stick. If you want it in the Start menu, press *Install* in its settings. |
 
-**Technical Capabilities**
-- Registry tweaks (`HKLM` / `HKCU`) with safe path validation
-- Service tweaks (disable/enable Windows services)
-- PowerShell command tweaks (Ultimate Performance plan, etc.)
-- **Backup & Restore** — every tweak backs up original registry values before applying
-- **Export backup** as `.reg` file for manual restoration
-- **Undo all tweaks** with one click — full system rollback
-- **Danger indicators** — high-risk tweaks are clearly marked
-- **Restart prompts** — notifies when a reboot or Explorer restart is needed
-- **Live process/service counter** in the Services tab
-- **Thread-safe logging** — writes to `%LocalAppData%\Dreams\tweaks.log`
-
----
-
-### 📌 System Tray
-
-Dreams can run silently in the background with a system tray icon.
-
-- **Left-click** — open/restore the main window
-- **Double-click** — bring up the main window
-- **Right-click** — opens a custom WPF context menu with quick-access shortcuts:
-  - Dashboard, Optimizer, Installer, App Store, DNS, Tweaks, Settings, About, Exit
-- Tray mode can be enabled/disabled from Settings
-- Icon and tooltip adapt to the current language
-
----
-
-### ⚙️ Settings Page
-
-Central control for all application preferences.
-
-| Setting | Options |
+| You need | |
 |---|---|
-| Language | English, Arabic, French, Spanish, Russian |
-| Theme | Dark / Light |
-| Opacity | Adjustable slider (30% – 100%) |
-| Hardware Acceleration | Enable / Disable (requires restart) |
-| System Tray | Enable / Disable tray mode |
-| Run at Startup | Add/remove from Windows startup |
+| **Windows** | 7 SP1, 8.1, 10 or 11, 32-bit or 64-bit |
+| **.NET Framework** | 4.6.2 or later. Windows 11 and Windows 10 since 2016 have it; for older ones it is [at Microsoft](https://dotnet.microsoft.com/download/dotnet-framework/net48) |
+| **For the app store** | Windows 10 (1809) or later with *App Installer*. On older ones the store opens the official site of each app; everything else works the same |
 
-All settings are persisted in the Windows Registry under `HKCU\SOFTWARE\Dreams`.
+> **Windows may say "Windows protected your PC"**, because the file is not signed with a paid certificate. Check that you downloaded it from this page, then choose **More info → Run anyway**.
 
----
+**Coming from V3.0?** This is a new program from the ground up, and the numbering starts again at 1.00. Delete the old file and use this one.
 
-### ℹ️ About Window
+## A look inside
 
-- Developer links: GitHub, PayPal donation, Email contact
-- Animated heart with pulse/scale animation
-- Draggable, borderless, transparent window
-- Respects current theme and opacity settings
-
----
-
-## 🌍 Multi-Language Support
-
-Dreams supports **5 languages** with full UI localization:
-
-| Code | Language | Direction |
-|---|---|---|
-| `en` | English | LTR ↦ |
-| `ar` | Arabic | RTL ↤ |
-| `fr` | French | LTR ↦ |
-| `es` | Spanish | LTR ↦ |
-| `ru` | Russian | LTR ↦ |
-
-- Language files are XAML `ResourceDictionary` files (`Lang/Lang-AR.xaml`, etc.)
-- Arabic uses **RTL layout direction** applied globally to all windows
-- Each language has its own **font family** resource (`Font_AR`, `Font_EN`, etc.)
-- Culture-aware number and date formatting (Arabic uses Gregorian calendar with Western numerals)
-- Language preference is saved and restored on next launch
-- Changing language is **live** — no restart required
-
----
-
-## 🎨 Theme & Transparency System
-
-### Dark / Light Mode
-- Full dark and light theme support via `ThemeManager`
-- Theme is applied globally to all windows and pages
-- Toggle button available in the main window toolbar
-- Theme preference saved in registry
-
-### Window Transparency
-- Adjustable opacity from 30% to 100%
-- Controlled via the Settings slider
-- Applied to all open windows simultaneously via `ThemeManager.SetOpacity()`
-- Saved and restored on next launch
-
----
-
-## 🏗️ Architecture & Tech Stack
-
-| Component | Technology |
+| | |
 |---|---|
-| UI Framework | WPF (.NET Framework 4.8) |
-| Language | C# |
-| Hardware Monitoring | OpenHardwareMonitor |
-| System Info | WMI (`System.Management`) |
-| Registry | `Microsoft.Win32.Registry` |
-| Network | `System.Net`, `HttpClient` |
-| Tray Icon | `System.Windows.Forms.NotifyIcon` |
-| UI Components | WPF-UI (`Wpf.Ui`) |
-| Animations | WPF `Storyboard` / `DispatcherTimer` |
-| Threading | `Task`, `CancellationToken`, `SemaphoreSlim` |
+| <img src="docs/images/en/home.jpg" alt="Home" width="100%"> | <img src="docs/images/en/store.jpg" alt="App store" width="100%"> |
+| **Home**: your computer, and the four things to do next | **App store**: choose as many as you like |
+| <img src="docs/images/en/order.jpg" alt="Install list" width="100%"> | <img src="docs/images/en/offline.jpg" alt="Offline installer" width="100%"> |
+| **Install list**: what comes first, and what comes after | **Offline installer**: your own files, by themselves |
+| <img src="docs/images/en/clean.jpg" alt="Cleaning" width="100%"> | <img src="docs/images/en/review.jpg" alt="Review before deleting" width="100%"> |
+| **Cleaning**: the size of everything, before anything goes | **Review**: read the list once more, then agree |
+| <img src="docs/images/en/tweaks.jpg" alt="Tweaks" width="100%"> | <img src="docs/images/en/history.jpg" alt="History" width="100%"> |
+| **Tweaks**: chosen now, applied when you say so | **History**: every change, and the way back |
+| <img src="docs/images/en/dns.jpg" alt="DNS" width="100%"> | <img src="docs/images/en/themes.jpg" alt="Light and dark" width="100%"> |
+| **DNS**: measured from your own computer | **Light and dark**: follows Windows, or as you like |
+
+<p align="center"><a href="docs/images/en/README.md"><img src="https://raw.githubusercontent.com/Diagoo1/Dreams-Software-Collection/badges/screens-en.png" alt="See every screen" height="58"></a></p>
+
+## Good to know
+
+- **Permission from Windows:** Dreams opens without administrator rights, and asks only when a step needs them.
+- **Security stays on:** there is no tweak that turns off Defender, the firewall, UAC, SmartScreen or Windows Update. The few risky tweaks are marked in red.
+- **A new DNS server is tried first.** If it does not answer from your network, nothing is changed.
+- **Some tweaks are seen later:** after signing out, or after a restart. Each one says so.
+- **Offline files:** Dreams knows the usual kinds of installers and runs them silently. An unknown kind runs as it is, and is marked. To give a file its own options, put them in a text file beside it, such as `Steam.args.txt` for `Steam.exe`.
+
+<details>
+<summary><b>Where your data is kept</b></summary>
+
+| What | Where |
+|---|---|
+| History and error log | `%LocalAppData%\Dreams Software Collection` |
+| Settings | `HKEY_CURRENT_USER\Software\Dreams Software Collection` |
+| Offline installers | A folder named `Programs` beside the file, or any folder you choose |
+
+Nothing is collected or sent. Dreams goes online only for what you press: installing an app, checking the connection, measuring DNS, showing your public address or looking for a new version.
+
+</details>
+
+**[What's new, release by release →](CHANGELOG.md)**
+
+## Build
+
+With Visual Studio (.NET desktop tools) and PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\build.ps1         # artifacts\Dreams.exe
+powershell -ExecutionPolicy Bypass -File tools\build.ps1 -Test   # the tests
+```
+
+The version is in `src/Directory.Build.props`. To publish an update, use a higher one and attach `Dreams.exe`, with the same name, to a release tagged `v` + version.
+
+## Project layout
+
+| Path | What it is |
+|---|---|
+| `src/Dreams.App/` | The windows, pages and controls (C#, WPF, .NET Framework 4.6.2) |
+| `src/Dreams.Core/` | The work itself: apps, cleaning, tweaks, network, history |
+| `src/Dreams.Tests/` | The tests. They use folders and registry keys of their own |
+| `src/Dreams.App/Lang/` | One file per language |
+| `tools/` | The scripts for builds, tests and pictures |
+| `docs/images/` | The pictures on this page (their computer is a sample) |
+| `site/` | [The website](https://diagoo1.github.io/Dreams-Software-Collection/): its scenes, texts and build |
+
+## Support
+
+If Dreams is useful to you, a ⭐ on GitHub or a coffee keeps it going.
+
+<p align="center">
+  <a href="https://paypal.me/Diagoo1"><img src="https://raw.githubusercontent.com/Diagoo1/Dreams-Software-Collection/badges/paypal-en.png" alt="PayPal" height="58"></a>
+  <a href="https://ko-fi.com/Diagoo1"><img src="https://raw.githubusercontent.com/Diagoo1/Dreams-Software-Collection/badges/kofi-en.png" alt="Ko-fi" height="58"></a>
+</p>
+
+## Credits
+
+- Interface: [iNKORE.UI.WPF.Modern](https://github.com/iNKORE-NET/UI.WPF.Modern) and [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons)
+- Font: [Sidra Pro](https://github.com/Orvana-Hotels/sidra-pro) (SIL OFL 1.1)
+- App names and icons belong to their owners. Dreams is not connected with them
+- License: [MIT](LICENSE) © 2025–2026 Tarek Sadek. The parts made by others are in [THIRD-PARTY.txt](THIRD-PARTY.txt)
 
 ---
-
-## 🔒 Safety & Reliability
-
-- **Single instance enforcement** — Mutex prevents multiple app instances
-- **Registry backup** before every tweak — safe undo at any time
-- **Protected registry paths** — critical system paths are never touched
-- **Admin detection** — features requiring elevation show appropriate UI
-- **Error logging** — all errors logged to `%LocalAppData%\Dreams\tweaks.log`
-- **Graceful shutdown** — cleanup of tray icon, mutex, and all windows on exit
-
----
-
-## 📋 Requirements
-
-- Windows 10 / Windows 11
-- .NET Framework 4.8
-- Administrator privileges (recommended for full feature access)
-
----
-
-## 👨‍💻 Developer
-
-Made with ❤️ by **Tarek Sadek**
-
-- 🌐 GitHub: [github.com/Diagoo1](https://github.com/Diagoo1)
-- 💌 Email: tarek.sadek44@gmail.com
-- ☕ Support: [paypal.me/Diagoo1](https://paypal.me/Diagoo1)
-
----
-
-## ☕ Support the Project
-
-**Did this project help you?**  
-If you find Dreams Software useful, please consider buying me a coffee to support continued development.
-
-<div align="center">
-
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/diagoo1)
-
-</div>
-
----
-
-## 📄 License
-
-MIT License
-
-Copyright (c) 2026 Tarek Sadek
-
----
-
-<div align="center">
-<sub>Dreams Software — Because your PC deserves better.</sub>
-</div>
-
----
-
-<div align="center">
-<sub>Logo designed by <a href="https://github.com/parcoil/sparkle">Sparkle Project</a> — Used with appreciation and respect. All rights to the original logo belong to their respective owner.</sub>
-</div>
+<p align="center"><a href="https://github.com/Diagoo1"><img src="https://raw.githubusercontent.com/Diagoo1/Dreams-Software-Collection/badges/signature-en.png" alt="Made with love by Tarek Sadek" height="58"></a></p>
