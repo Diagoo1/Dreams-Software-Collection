@@ -17,7 +17,7 @@ namespace Dreams
         public static string Exe { get; } = Assembly.GetExecutingAssembly().Location;
         public static string Version { get; } = Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
         /// <summary>The name of the version for people: 1.00, with a word after it while it is not finished.</summary>
-        public const string VersionName = "1.00 Preview 1";
+        public const string VersionName = "1.00";
         public static string[] Args { get; private set; }
 
         [STAThread]

@@ -406,7 +406,7 @@ internal static class Program
         File.Copy(Environment.SystemDirectory + @"\cmd.exe", cmd);
         File.WriteAllText(o.Root + @"\My own\Real.args.txt", "/c exit 3010");
         string Page(string tag, string date) => "{\"tag_name\":\"" + tag + "\",\"published_at\": \"" + date + "\"}";
-        Check("update: a newer one is found", Release.Read(Page("v1.01", "2027-02-01T10:00:00Z"), "1.00 Preview 1")?.Version == "1.01");
+        Check("update: a newer one is found", Release.Read(Page("v1.01", "2027-02-01T10:00:00Z"), "1.00")?.Version == "1.01");
         Check("update: the old V3 and the same one are not newer", Release.Read(Page("V3.0.0", "2025-10-01T10:00:00Z"), "1.00") == null && Release.Read(Page("1.00", "2027-02-01T10:00:00Z"), "1.00") == null);
         Check("offline: runs to the end and gives the code", Offline.Run(cmd) == 3010 && Offline.Read(3010) == InstallResult.Restart && Offline.Read(5) == InstallResult.Failed);
         Check("offline: runs only installers with a full path", Throws(() => Offline.Run("Real.exe")) && Throws(() => Offline.Run(o.Root + @"\Media\Notes.txt")));
