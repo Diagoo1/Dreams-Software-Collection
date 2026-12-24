@@ -2,7 +2,6 @@
     <s:String x:Key="AppTitle" xml:space="preserve">Dreams</s:String>
     <s:String x:Key="Menu_Home" xml:space="preserve">Home</s:String>
     <s:String x:Key="Menu_Clean" xml:space="preserve">Cleaning</s:String>
-    <s:String x:Key="Menu_Apps" xml:space="preserve">Apps</s:String>
     <s:String x:Key="Menu_Tweaks" xml:space="preserve">Tweaks</s:String>
     <s:String x:Key="Menu_Startup" xml:space="preserve">Startup</s:String>
     <s:String x:Key="Menu_Network" xml:space="preserve">Network</s:String>
@@ -11,23 +10,20 @@
     <s:String x:Key="Menu_Soon" xml:space="preserve">In a later stage</s:String>
     <s:String x:Key="Home_Subtitle" xml:space="preserve">Your computer at a glance</s:String>
     <s:String x:Key="Home_Memory" xml:space="preserve">Memory</s:String>
-    <s:String x:Key="Home_Disk" xml:space="preserve">Disk</s:String>
+    <s:String x:Key="Home_Disk" xml:space="preserve">Disk {0}</s:String>
     <s:String x:Key="Home_Processor" xml:space="preserve">Processor</s:String>
-    <s:String x:Key="Home_Used" xml:space="preserve">{0} of {1}</s:String>
     <s:String x:Key="Home_Uptime" xml:space="preserve">On for {0}</s:String>
-    <s:String x:Key="Home_Device" xml:space="preserve">This computer</s:String>
-    <s:String x:Key="Home_Windows" xml:space="preserve">Windows</s:String>
-    <s:String x:Key="Home_Graphics" xml:space="preserve">Graphics</s:String>
-    <s:String x:Key="Home_Board" xml:space="preserve">Model</s:String>
+    <s:String x:Key="Home_Windows" xml:space="preserve">Operating system</s:String>
+    <s:String x:Key="Home_Graphics" xml:space="preserve">Graphics and display</s:String>
+    <s:String x:Key="Home_Board" xml:space="preserve">Computer and BIOS</s:String>
     <s:String x:Key="Unit_Days">{0} days</s:String>
     <s:String x:Key="Unit_Hours">{0} h</s:String>
     <s:String x:Key="Unit_Minutes">{0} min</s:String>
-    <s:String x:Key="Install_Title" xml:space="preserve">Install on this computer</s:String>
-    <s:String x:Key="Install_Text" xml:space="preserve">The app is running without being installed. Installing adds it to the Start menu and to the list of apps in Windows.</s:String>
+    <s:String x:Key="Install_Title" xml:space="preserve">Install Dreams itself</s:String>
+    <s:String x:Key="Install_Text" xml:space="preserve">Dreams runs now without being installed. Installing adds it to the Start menu and to the list of apps in Windows.</s:String>
     <s:String x:Key="Install_Desktop" xml:space="preserve">Desktop shortcut</s:String>
     <s:String x:Key="Install_Button" xml:space="preserve">Install</s:String>
     <s:String x:Key="Install_Update" xml:space="preserve">Update the installed copy</s:String>
-    <s:String x:Key="Install_Later" xml:space="preserve">Later</s:String>
     <s:String x:Key="Install_Done" xml:space="preserve">Installed</s:String>
     <s:String x:Key="Install_DoneText" xml:space="preserve">You can now open the installed copy and delete this file.</s:String>
     <s:String x:Key="Install_Open" xml:space="preserve">Open the installed copy</s:String>
@@ -46,17 +42,16 @@
     <s:String x:Key="Admin_No" xml:space="preserve">Not allowed. Nothing was changed.</s:String>
     <s:String x:Key="Failed" xml:space="preserve">That did not finish</s:String>
     <s:String x:Key="Settings_Look" xml:space="preserve">Look</s:String>
-    <s:String x:Key="Settings_Theme" xml:space="preserve">Colours</s:String>
-    <s:String x:Key="Settings_ThemeText" xml:space="preserve">Light, dark, or the same as Windows</s:String>
-    <s:String x:Key="Theme_Auto" xml:space="preserve">Same as Windows</s:String>
+    <s:String x:Key="Settings_Theme" xml:space="preserve">Theme</s:String>
+    <s:String x:Key="Settings_ThemeText" xml:space="preserve">Light, dark, or whatever Windows uses</s:String>
+    <s:String x:Key="Theme_Auto" xml:space="preserve">Auto</s:String>
     <s:String x:Key="Theme_Light" xml:space="preserve">Light</s:String>
     <s:String x:Key="Theme_Dark" xml:space="preserve">Dark</s:String>
     <s:String x:Key="Settings_Language" xml:space="preserve">Language</s:String>
-    <s:String x:Key="Settings_LanguageText" xml:space="preserve">Changes at once</s:String>
+    <s:String x:Key="Settings_LanguageText" xml:space="preserve">The language of the app and the way its pages read</s:String>
     <s:String x:Key="Settings_Program" xml:space="preserve">App</s:String>
     <s:String x:Key="Settings_About" xml:space="preserve">About</s:String>
-    <s:String x:Key="About_Text" xml:space="preserve">Free and open source. Made by Tarek Sadek.</s:String>
-    <s:String x:Key="About_Library" xml:space="preserve">Interface: iNKORE.UI.WPF.Modern by iNKORE Studios and contributors</s:String>
+    <s:String x:Key="About_Text" xml:space="preserve">Apps, cleaning and tweaks in one place. Free and open source</s:String>
     <s:String x:Key="Cancel" xml:space="preserve">Cancel</s:String>
     <s:String x:Key="Close" xml:space="preserve">OK</s:String>
     <s:String x:Key="Menu_Toggle">Open or fold the menu</s:String>
@@ -131,18 +126,16 @@
     <s:String x:Key="Section_Files">Files</s:String>
     <s:String x:Key="Section_Taskbar">Taskbar</s:String>
     <s:String x:Key="Section_Looks">Look</s:String>
-    <s:String x:Key="Section_Speed">Speed and use</s:String>
+    <s:String x:Key="Section_Speed" xml:space="preserve">Speed</s:String>
     <s:String x:Key="Section_Privacy">Privacy</s:String>
     <s:String x:Key="Section_System">System</s:String>
     <s:String x:Key="Needs_Explorer">Seen after Explorer restarts</s:String>
     <s:String x:Key="Needs_SignOut">Seen after you sign out</s:String>
     <s:String x:Key="Needs_Restart">Seen after a restart</s:String>
-    <s:String x:Key="Tweaks_Count">{0} of {1} are on. Every change is recorded and can be undone.</s:String>
     <s:String x:Key="Tweaks_Search">Search tweaks</s:String>
     <s:String x:Key="Tweaks_Nothing">Nothing found.</s:String>
     <s:String x:Key="Tweaks_Explorer">Restart Explorer</s:String>
     <s:String x:Key="Tweaks_ExplorerText">To see the last change. Open folder windows close and the taskbar disappears for a moment.</s:String>
-    <s:String x:Key="Tweaks_ExplorerButton">Restart</s:String>
     <s:String x:Key="Settings_Motion">Motion</s:String>
     <s:String x:Key="Settings_MotionText">Stops by itself if Windows turns it off or the computer is slow</s:String>
     <s:String x:Key="CleanSection_Windows">Windows</s:String>
@@ -177,25 +170,16 @@
     <s:String x:Key="Clean_Working">Cleaning {0}…</s:String>
     <s:String x:Key="Clean_Done">Deleted {0}.</s:String>
     <s:String x:Key="Clean_Left">Files still in use: {0}.</s:String>
-    <s:String x:Key="Clean_Sure">Delete {0}?</s:String>
+    <s:String x:Key="Clean_Sure" xml:space="preserve">Review before deleting</s:String>
     <s:String x:Key="Clean_Forever">This is permanent and cannot be undone.</s:String>
     <s:String x:Key="Clean_Delete">Delete</s:String>
     <s:String x:Key="History_Clean">Deleted {0} from “{1}”</s:String>
     <s:String x:Key="History_Gone">Permanent</s:String>
     <s:String x:Key="Clean_Verb">Clean</s:String>
-    <s:String x:Key="Apps_Here">Installed</s:String>
-    <s:String x:Key="Apps_New">Install new</s:String>
     <s:String x:Key="Apps_Search">Search apps</s:String>
-    <s:String x:Key="Apps_Sort">Order</s:String>
-    <s:String x:Key="Apps_ByName">By name</s:String>
-    <s:String x:Key="Apps_BySize">Largest first</s:String>
-    <s:String x:Key="Apps_ByDate">Newest first</s:String>
-    <s:String x:Key="Apps_Reading">Reading…</s:String>
-    <s:String x:Key="Apps_Count">Installed apps: {0}</s:String>
-    <s:String x:Key="Apps_Leaving">Removing…</s:String>
-    <s:String x:Key="Apps_RemoveTitle">Remove {0}?</s:String>
-    <s:String x:Key="Apps_RemoveText">Its own uninstaller will open. Follow its steps.</s:String>
-    <s:String x:Key="Apps_FromMakers">From the maker of each app through winget, after the file is checked.</s:String>
+    <s:String x:Key="Apps_RemoveTitle" xml:space="preserve">Remove these apps?</s:String>
+    <s:String x:Key="Apps_RemoveText" xml:space="preserve">They are removed silently through winget. Windows may ask for permission on the way.</s:String>
+    <s:String x:Key="Apps_FromMakers" xml:space="preserve">From the maker of each app, after the file is checked.</s:String>
     <s:String x:Key="Apps_NoWinget">Installing from here needs App Installer from the Microsoft Store. Until then, open the official site.</s:String>
     <s:String x:Key="Apps_OldWindows">Installing from here needs Windows 10 (1809) or later. These are links to the official sites.</s:String>
     <s:String x:Key="Apps_Site">Official site</s:String>
@@ -221,70 +205,8 @@
     <s:String x:Key="Result_Gone">Not in the source now</s:String>
     <s:String x:Key="Result_Unsure">It finished, but the app was not found</s:String>
     <s:String x:Key="Result_Failed">Did not install</s:String>
-    <s:String x:Key="AppSection_Browsers">Browsers</s:String>
-    <s:String x:Key="AppSection_Chat">Chat</s:String>
-    <s:String x:Key="AppSection_Media">Sound and video</s:String>
-    <s:String x:Key="AppSection_Tools">Tools</s:String>
-    <s:String x:Key="AppSection_Office">Documents and notes</s:String>
-    <s:String x:Key="AppSection_Design">Pictures and design</s:String>
-    <s:String x:Key="AppSection_Games">Games</s:String>
-    <s:String x:Key="AppSection_Work">Programming</s:String>
-    <s:String x:Key="AppSection_Needed">Needed by other apps</s:String>
     <s:String x:Key="History_Installed">Installed {0}</s:String>
     <s:String x:Key="History_Removed">Removed {0}</s:String>
-    <s:String x:Key="App_Google.Chrome">Browser by Google</s:String>
-    <s:String x:Key="App_Mozilla.Firefox">Independent browser that cares for privacy</s:String>
-    <s:String x:Key="App_Brave.Brave">Browser that blocks ads from the start</s:String>
-    <s:String x:Key="App_Opera.Opera">Browser with tools at the side</s:String>
-    <s:String x:Key="App_Vivaldi.Vivaldi">Browser in which everything can be changed</s:String>
-    <s:String x:Key="App_Telegram.TelegramDesktop">Messages, channels and groups</s:String>
-    <s:String x:Key="App_Discord.Discord">Voice and text chat for friends and games</s:String>
-    <s:String x:Key="App_Zoom.Zoom">Video meetings</s:String>
-    <s:String x:Key="App_Microsoft.Teams">Meetings and chat for work and school</s:String>
-    <s:String x:Key="App_VideoLAN.VLC">Plays every kind of video and sound</s:String>
-    <s:String x:Key="App_MPC-BE.MPC-BE">Light video player</s:String>
-    <s:String x:Key="App_Spotify.Spotify">Music and podcasts</s:String>
-    <s:String x:Key="App_OBSProject.OBSStudio">Screen recording and live streaming</s:String>
-    <s:String x:Key="App_HandBrake.HandBrake">Converts video and makes it smaller</s:String>
-    <s:String x:Key="App_Audacity.Audacity">Records and edits sound</s:String>
-    <s:String x:Key="App_ShareX.ShareX">Takes pictures of the screen and shares them</s:String>
-    <s:String x:Key="App_7zip.7zip">Opens compressed files, free</s:String>
-    <s:String x:Key="App_RARLab.WinRAR">Makes and opens RAR files, trial version</s:String>
-    <s:String x:Key="App_voidtools.Everything">Finds any file in a moment</s:String>
-    <s:String x:Key="App_Microsoft.PowerToys">More tools from Microsoft</s:String>
-    <s:String x:Key="App_qBittorrent.qBittorrent">Torrent downloads without ads</s:String>
-    <s:String x:Key="App_AntibodySoftware.WizTree">Shows what fills the disk</s:String>
-    <s:String x:Key="App_Rufus.Rufus">Makes a USB stick that installs Windows</s:String>
-    <s:String x:Key="App_AnyDesk.AnyDesk">Controls another computer from afar</s:String>
-    <s:String x:Key="App_Bitwarden.Bitwarden">Keeps your passwords</s:String>
-    <s:String x:Key="App_CPUID.CPU-Z">Details of processor and memory</s:String>
-    <s:String x:Key="App_CrystalDewWorld.CrystalDiskInfo">Health and heat of the disk</s:String>
-    <s:String x:Key="App_REALiX.HWiNFO">Heat and every detail of the computer</s:String>
-    <s:String x:Key="App_TheDocumentFoundation.LibreOffice">Documents, sheets and slides, free</s:String>
-    <s:String x:Key="App_Adobe.Acrobat.Reader.64-bit">Reads PDF files</s:String>
-    <s:String x:Key="App_SumatraPDF.SumatraPDF">Light and fast PDF reader</s:String>
-    <s:String x:Key="App_Notion.Notion">Shared notes and projects</s:String>
-    <s:String x:Key="App_Obsidian.Obsidian">Notes kept on your computer</s:String>
-    <s:String x:Key="App_dotPDN.PaintDotNet">Easy picture editing</s:String>
-    <s:String x:Key="App_GIMP.GIMP.3">Professional picture editing</s:String>
-    <s:String x:Key="App_KDE.Krita">Digital painting</s:String>
-    <s:String x:Key="App_Inkscape.Inkscape">Draws logos and shapes</s:String>
-    <s:String x:Key="App_BlenderFoundation.Blender">3D design and animation</s:String>
-    <s:String x:Key="App_IrfanSkiljan.IrfanView">Light picture viewer</s:String>
-    <s:String x:Key="App_Valve.Steam">The largest game store</s:String>
-    <s:String x:Key="App_EpicGames.EpicGamesLauncher">Game store that also gives free games</s:String>
-    <s:String x:Key="App_ElectronicArts.EADesktop">Games of EA</s:String>
-    <s:String x:Key="App_Ubisoft.Connect">Games of Ubisoft</s:String>
-    <s:String x:Key="App_GOG.Galaxy">Games without copy protection</s:String>
-    <s:String x:Key="App_Microsoft.VisualStudioCode">Code editor</s:String>
-    <s:String x:Key="App_Notepad++.Notepad++">Light text editor</s:String>
-    <s:String x:Key="App_Git.Git">Keeps versions of projects</s:String>
-    <s:String x:Key="App_GitHub.GitHubDesktop">GitHub without commands</s:String>
-    <s:String x:Key="App_OpenJS.NodeJS.LTS">Runs JavaScript, long-term version</s:String>
-    <s:String x:Key="App_Python.Python.3.14">An easy programming language</s:String>
-    <s:String x:Key="App_Microsoft.VCRedist.2015+.x64">Needed by many games and programs</s:String>
-    <s:String x:Key="App_Microsoft.VCRedist.2015+.x86">For 32-bit programs</s:String>
-    <s:String x:Key="App_Microsoft.DotNet.DesktopRuntime.10">Needed by newer programs made with .NET</s:String>
     <s:String x:Key="Net_Which">Connection</s:String>
     <s:String x:Key="Net_Wireless">Wi-Fi</s:String>
     <s:String x:Key="Net_Cable">Cable</s:String>
@@ -296,9 +218,9 @@
     <s:String x:Key="Net_Checking">Checking...</s:String>
     <s:String x:Key="Net_Router">Router</s:String>
     <s:String x:Key="Net_Internet">Internet</s:String>
-    <s:String x:Key="Net_Names">Site names</s:String>
-    <s:String x:Key="Net_Web">Web pages</s:String>
-    <s:String x:Key="Net_NotChecked">Not checked</s:String>
+    <s:String x:Key="Net_Names" xml:space="preserve">DNS</s:String>
+    <s:String x:Key="Net_Web" xml:space="preserve">Websites</s:String>
+    <s:String x:Key="Net_NotChecked" xml:space="preserve">Not yet</s:String>
     <s:String x:Key="Net_Works">Works</s:String>
     <s:String x:Key="Net_Stopped">No answer</s:String>
     <s:String x:Key="Verdict_Fine">The connection works</s:String>
@@ -319,21 +241,21 @@
     <s:String x:Key="Net_SpeedButton">Measure speed</s:String>
     <s:String x:Key="Net_Use">Use</s:String>
     <s:String x:Key="Net_Write">Enter</s:String>
-    <s:String x:Key="Net_InUse">In use</s:String>
+    <s:String x:Key="Net_InUse" xml:space="preserve">In use now: {0}</s:String>
     <s:String x:Key="Net_NoAnswer">No answer</s:String>
     <s:String x:Key="Net_Fastest">Fastest</s:String>
     <s:String x:Key="Dns_Auto">Automatic</s:String>
-    <s:String x:Key="Dns_Auto_Text">What the router gives</s:String>
-    <s:String x:Key="Dns_Cloudflare_Text">Without blocking</s:String>
-    <s:String x:Key="Dns_Google_Text">Without blocking</s:String>
-    <s:String x:Key="Dns_Quad9_Text">Blocks harmful sites</s:String>
+    <s:String x:Key="Dns_Auto_Text" xml:space="preserve">From the router</s:String>
+    <s:String x:Key="Dns_Cloudflare_Text" xml:space="preserve">Fast and private</s:String>
+    <s:String x:Key="Dns_Google_Text" xml:space="preserve">Steady and everywhere</s:String>
+    <s:String x:Key="Dns_Quad9_Text" xml:space="preserve">Blocks harmful sites</s:String>
     <s:String x:Key="Dns_OpenDNS_Text">Blocks phishing sites</s:String>
-    <s:String x:Key="Dns_AdGuard_Text">Blocks ads and tracking</s:String>
+    <s:String x:Key="Dns_AdGuard_Text" xml:space="preserve">Blocks ads and trackers</s:String>
     <s:String x:Key="Dns_Own">Your own address</s:String>
-    <s:String x:Key="Dns_Own_Text">Enter the address of a server</s:String>
+    <s:String x:Key="Dns_Own_Text" xml:space="preserve">Enter it yourself</s:String>
     <s:String x:Key="Net_First">First address</s:String>
     <s:String x:Key="Net_Second">Second address (optional)</s:String>
-    <s:String x:Key="Net_Wrong">Enter a proper address, such as 1.1.1.1</s:String>
+    <s:String x:Key="Net_Wrong" xml:space="preserve">This address is not complete or not correct. For example: 1.1.1.1</s:String>
     <s:String x:Key="Net_Silent">This server does not answer from your network</s:String>
     <s:String x:Key="Net_SilentText">Nothing was changed. If it were used now, sites would stop opening.</s:String>
     <s:String x:Key="Net_Kept">DNS of this network is set in Windows Settings</s:String>
@@ -353,4 +275,514 @@
     <s:String x:Key="Net_ResetDoneText">Restart the computer to finish it.</s:String>
     <s:String x:Key="History_Dns">Changed DNS to {0}</s:String>
     <s:String x:Key="History_DnsAuto">Set DNS back to automatic</s:String>
+    <s:String x:Key="Menu_Store" xml:space="preserve">App store</s:String>
+    <s:String x:Key="Menu_Offline" xml:space="preserve">Offline installer</s:String>
+    <s:String x:Key="Window_Pin" xml:space="preserve">Keep on top</s:String>
+    <s:String x:Key="Window_Theme" xml:space="preserve">Light or dark</s:String>
+    <s:String x:Key="Home_Morning" xml:space="preserve">Good morning,</s:String>
+    <s:String x:Key="Home_Evening" xml:space="preserve">Good evening,</s:String>
+    <s:String x:Key="Home_Load" xml:space="preserve">CPU load</s:String>
+    <s:String x:Key="Home_Rest" xml:space="preserve">of {0}|{1} free</s:String>
+    <s:String x:Key="Home_Install" xml:space="preserve">Install apps</s:String>
+    <s:String x:Key="Load_Calm" xml:space="preserve">Calm</s:String>
+    <s:String x:Key="Load_Busy" xml:space="preserve">Busy</s:String>
+    <s:String x:Key="Load_Full" xml:space="preserve">Under load</s:String>
+    <s:String x:Key="Clock_Am" xml:space="preserve">AM</s:String>
+    <s:String x:Key="Clock_Pm" xml:space="preserve">PM</s:String>
+    <s:String x:Key="Comma" xml:space="preserve">,</s:String>
+    <s:String x:Key="Day_0" xml:space="preserve">Sunday</s:String>
+    <s:String x:Key="Day_1" xml:space="preserve">Monday</s:String>
+    <s:String x:Key="Day_2" xml:space="preserve">Tuesday</s:String>
+    <s:String x:Key="Day_3" xml:space="preserve">Wednesday</s:String>
+    <s:String x:Key="Day_4" xml:space="preserve">Thursday</s:String>
+    <s:String x:Key="Day_5" xml:space="preserve">Friday</s:String>
+    <s:String x:Key="Day_6" xml:space="preserve">Saturday</s:String>
+    <s:String x:Key="Month_1" xml:space="preserve">January</s:String>
+    <s:String x:Key="Month_2" xml:space="preserve">February</s:String>
+    <s:String x:Key="Month_3" xml:space="preserve">March</s:String>
+    <s:String x:Key="Month_4" xml:space="preserve">April</s:String>
+    <s:String x:Key="Month_5" xml:space="preserve">May</s:String>
+    <s:String x:Key="Month_6" xml:space="preserve">June</s:String>
+    <s:String x:Key="Month_7" xml:space="preserve">July</s:String>
+    <s:String x:Key="Month_8" xml:space="preserve">August</s:String>
+    <s:String x:Key="Month_9" xml:space="preserve">September</s:String>
+    <s:String x:Key="Month_10" xml:space="preserve">October</s:String>
+    <s:String x:Key="Month_11" xml:space="preserve">November</s:String>
+    <s:String x:Key="Month_12" xml:space="preserve">December</s:String>
+    <s:String x:Key="Eye_Open" xml:space="preserve">Show private details</s:String>
+    <s:String x:Key="Eye_Close" xml:space="preserve">Hide private details</s:String>
+    <s:String x:Key="Fact_Warm" xml:space="preserve">Temperature</s:String>
+    <s:String x:Key="Fact_Speed" xml:space="preserve">Base speed</s:String>
+    <s:String x:Key="Fact_Cores" xml:space="preserve">Cores</s:String>
+    <s:String x:Key="Fact_Threads" xml:space="preserve">Threads</s:String>
+    <s:String x:Key="Fact_Memory" xml:space="preserve">Memory</s:String>
+    <s:String x:Key="Fact_Size" xml:space="preserve">Resolution</s:String>
+    <s:String x:Key="Fact_Hertz" xml:space="preserve">Refresh rate</s:String>
+    <s:String x:Key="Fact_Scale" xml:space="preserve">Scale</s:String>
+    <s:String x:Key="Fact_Maker" xml:space="preserve">Maker</s:String>
+    <s:String x:Key="Fact_Model" xml:space="preserve">Model</s:String>
+    <s:String x:Key="Fact_Board" xml:space="preserve">Board</s:String>
+    <s:String x:Key="Fact_BoardSerial" xml:space="preserve">Board serial</s:String>
+    <s:String x:Key="Fact_BiosSerial" xml:space="preserve">Serial number</s:String>
+    <s:String x:Key="Fact_Bios" xml:space="preserve">BIOS version</s:String>
+    <s:String x:Key="Fact_Version" xml:space="preserve">Build</s:String>
+    <s:String x:Key="Fact_Host" xml:space="preserve">Computer name</s:String>
+    <s:String x:Key="Fact_User" xml:space="preserve">User</s:String>
+    <s:String x:Key="Fact_Mac" xml:space="preserve">MAC address</s:String>
+    <s:String x:Key="Fact_Address" xml:space="preserve">Local address</s:String>
+    <s:String x:Key="Fact_Outside" xml:space="preserve">Internet address</s:String>
+    <s:String x:Key="Fact_Asking" xml:space="preserve">Asking…</s:String>
+    <s:String x:Key="Screen_One" xml:space="preserve">Display</s:String>
+    <s:String x:Key="Screen_Many" xml:space="preserve">Main display of {0}</s:String>
+    <s:String x:Key="Tweaks_Text" xml:space="preserve">Every change is recorded and goes back exactly as it was.</s:String>
+    <s:String x:Key="Tweaks_Advice" xml:space="preserve">Our advice</s:String>
+    <s:String x:Key="Tweaks_OnCount" xml:space="preserve">{0} of {1} tweaks are on</s:String>
+    <s:String x:Key="Tweaks_Best" xml:space="preserve">Select recommended</s:String>
+    <s:String x:Key="Tweaks_BestDone" xml:space="preserve">All recommended ones are on</s:String>
+    <s:String x:Key="Tweaks_BestLeft" xml:space="preserve">{0} recommended ones are still off</s:String>
+    <s:String x:Key="Licence_Yes" xml:space="preserve">Activated</s:String>
+    <s:String x:Key="Licence_No" xml:space="preserve">Not activated</s:String>
+    <s:String x:Key="Licence_Unknown" xml:space="preserve">Unknown</s:String>
+    <s:String x:Key="Advice_All" xml:space="preserve">All tweaks</s:String>
+    <s:String x:Key="Advice_Recommended" xml:space="preserve">Recommended</s:String>
+    <s:String x:Key="Advice_Optional" xml:space="preserve">Optional</s:String>
+    <s:String x:Key="Advice_Careful" xml:space="preserve">With care</s:String>
+    <s:String x:Key="Advice_Risky" xml:space="preserve">Risky</s:String>
+    <s:String x:Key="Section_Services" xml:space="preserve">Services</s:String>
+    <s:String x:Key="Section_Network" xml:space="preserve">Network</s:String>
+    <s:String x:Key="Tweak_TickBoxes" xml:space="preserve">Tick boxes on files</s:String>
+    <s:String x:Key="Tweak_TickBoxes_Text" xml:space="preserve">Choose several files with the mouse alone</s:String>
+    <s:String x:Key="Tweak_RestoreFolders" xml:space="preserve">Reopen folders after sign-in</s:String>
+    <s:String x:Key="Tweak_RestoreFolders_Text" xml:space="preserve">Folder windows come back as you left them</s:String>
+    <s:String x:Key="Tweak_DesktopPc" xml:space="preserve">This PC on the desktop</s:String>
+    <s:String x:Key="Tweak_DesktopPc_Text" xml:space="preserve">The icon you know from before</s:String>
+    <s:String x:Key="Tweak_NoExplorerAds" xml:space="preserve">No ads in Explorer</s:String>
+    <s:String x:Key="Tweak_NoExplorerAds_Text" xml:space="preserve">Offers for OneDrive and others inside folders</s:String>
+    <s:String x:Key="Tweak_ClipboardHistory" xml:space="preserve">Clipboard history</s:String>
+    <s:String x:Key="Tweak_ClipboardHistory_Text" xml:space="preserve">Win+V shows all you have copied</s:String>
+    <s:String x:Key="Tweak_TaskbarLabels" xml:space="preserve">Window names on the taskbar</s:String>
+    <s:String x:Key="Tweak_TaskbarLabels_Text" xml:space="preserve">Each window by itself with its name</s:String>
+    <s:String x:Key="Tweak_NoBadges" xml:space="preserve">Hide counts on the taskbar</s:String>
+    <s:String x:Key="Tweak_NoBadges_Text" xml:space="preserve">No numbers on the taskbar icons</s:String>
+    <s:String x:Key="Tweak_TitleColor" xml:space="preserve">Colour on window frames</s:String>
+    <s:String x:Key="Tweak_TitleColor_Text" xml:space="preserve">The colour of Windows on titles and edges</s:String>
+    <s:String x:Key="Tweak_SharpWallpaper" xml:space="preserve">Wallpaper in full quality</s:String>
+    <s:String x:Key="Tweak_SharpWallpaper_Text" xml:space="preserve">Windows no longer compresses it. Choose the wallpaper again after</s:String>
+    <s:String x:Key="Tweak_LessAnimations" xml:space="preserve">Fewer window animations</s:String>
+    <s:String x:Key="Tweak_LessAnimations_Text" xml:space="preserve">Windows and the taskbar do not animate, lighter on a weak computer</s:String>
+    <s:String x:Key="Tweak_WindowedGames" xml:space="preserve">Better windowed games</s:String>
+    <s:String x:Key="Tweak_WindowedGames_Text" xml:space="preserve">Less delay in DirectX 10 and 11 games</s:String>
+    <s:String x:Key="Tweak_HighPerformance" xml:space="preserve">High performance plan</s:String>
+    <s:String x:Key="Tweak_HighPerformance_Text" xml:space="preserve">Steady speed, but more power, heat and less battery</s:String>
+    <s:String x:Key="Tweak_Hags" xml:space="preserve">Graphics card scheduling</s:String>
+    <s:String x:Key="Tweak_Hags_Text" xml:space="preserve">DLSS frame generation needs it. May disagree with old cards</s:String>
+    <s:String x:Key="Tweak_NoThrottling" xml:space="preserve">No power throttling</s:String>
+    <s:String x:Key="Tweak_NoThrottling_Text" xml:space="preserve">Windows does not slow what runs behind. Shorter battery life</s:String>
+    <s:String x:Key="Tweak_NoBackgroundApps" xml:space="preserve">No Store apps in the background</s:String>
+    <s:String x:Key="Tweak_NoBackgroundApps_Text" xml:space="preserve">Less memory, but some may not notify you</s:String>
+    <s:String x:Key="Tweak_NoMemoryIntegrity" xml:space="preserve">Memory integrity off</s:String>
+    <s:String x:Key="Tweak_NoMemoryIntegrity_Text" xml:space="preserve">Some games may run faster; protection gets weaker</s:String>
+    <s:String x:Key="Tweak_NoMemoryIntegrity_Risk" xml:space="preserve">Memory integrity (Core isolation) keeps harmful programs out of the heart of Windows. Without it the computer is easier to attack, and some games with anti-cheat may refuse to start. Use it only if the game matters more, and turn it back afterwards.</s:String>
+    <s:String x:Key="Tweak_NoWebSearch" xml:space="preserve">No web results in Start search</s:String>
+    <s:String x:Key="Tweak_NoWebSearch_Text" xml:space="preserve">Only results from this computer. Some builds of Windows 11 ignore it</s:String>
+    <s:String x:Key="Tweak_NoStartAds" xml:space="preserve">No recommendations in Start</s:String>
+    <s:String x:Key="Tweak_NoStartAds_Text" xml:space="preserve">No suggested apps and no account offers</s:String>
+    <s:String x:Key="Tweak_NoLockTips" xml:space="preserve">No tips on the lock screen</s:String>
+    <s:String x:Key="Tweak_NoLockTips_Text" xml:space="preserve">Only the picture stays</s:String>
+    <s:String x:Key="Tweak_NoFinishSetup" xml:space="preserve">No “finish setting up” screen</s:String>
+    <s:String x:Key="Tweak_NoFinishSetup_Text" xml:space="preserve">The one that comes after updates</s:String>
+    <s:String x:Key="Tweak_NoTailored" xml:space="preserve">No tailored experiences</s:String>
+    <s:String x:Key="Tweak_NoTailored_Text" xml:space="preserve">Diagnostic data is not used for tips and ads</s:String>
+    <s:String x:Key="Tweak_NoFeedback" xml:space="preserve">No feedback requests</s:String>
+    <s:String x:Key="Tweak_NoFeedback_Text" xml:space="preserve">Windows does not ask for your opinion</s:String>
+    <s:String x:Key="Tweak_NoLanguageList" xml:space="preserve">Hide your languages from sites</s:String>
+    <s:String x:Key="Tweak_NoLanguageList_Text" xml:space="preserve">Some sites may open in another language</s:String>
+    <s:String x:Key="Tweak_NoAppTracking" xml:space="preserve">Do not track opened programs</s:String>
+    <s:String x:Key="Tweak_NoAppTracking_Text" xml:space="preserve">Start no longer shows the most used ones</s:String>
+    <s:String x:Key="Tweak_NoInk" xml:space="preserve">No learning from typing</s:String>
+    <s:String x:Key="Tweak_NoInk_Text" xml:space="preserve">Windows does not collect your words. Suggestions get less exact</s:String>
+    <s:String x:Key="Tweak_NoRecentFiles" xml:space="preserve">Hide recent files</s:String>
+    <s:String x:Key="Tweak_NoRecentFiles_Text" xml:space="preserve">From the first page of Explorer</s:String>
+    <s:String x:Key="Tweak_NoLocation" xml:space="preserve">Location off</s:String>
+    <s:String x:Key="Tweak_NoLocation_Text" xml:space="preserve">Maps, local weather and Find my device stop</s:String>
+    <s:String x:Key="Tweak_NoRecall" xml:space="preserve">No Recall</s:String>
+    <s:String x:Key="Tweak_NoRecall_Text" xml:space="preserve">Windows keeps no pictures of your screen</s:String>
+    <s:String x:Key="Tweak_SvcTelemetry" xml:space="preserve">Usage data service</s:String>
+    <s:String x:Key="Tweak_SvcTelemetry_Text" xml:space="preserve">Stops DiagTrack, which sends data to Microsoft</s:String>
+    <s:String x:Key="Tweak_SvcMaps" xml:space="preserve">Downloaded maps service</s:String>
+    <s:String x:Key="Tweak_SvcMaps_Text" xml:space="preserve">Only the Maps app without internet needs it</s:String>
+    <s:String x:Key="Tweak_SvcDemo" xml:space="preserve">Shop demo service</s:String>
+    <s:String x:Key="Tweak_SvcDemo_Text" xml:space="preserve">Only for computers in shops</s:String>
+    <s:String x:Key="Tweak_SvcFax" xml:space="preserve">Fax service</s:String>
+    <s:String x:Key="Tweak_SvcFax_Text" xml:space="preserve">If you do not send faxes</s:String>
+    <s:String x:Key="Tweak_SvcErrors" xml:space="preserve">Error reporting service</s:String>
+    <s:String x:Key="Tweak_SvcErrors_Text" xml:space="preserve">Crash reports are not sent, no solutions offered</s:String>
+    <s:String x:Key="Tweak_SvcMedia" xml:space="preserve">Media library sharing</s:String>
+    <s:String x:Key="Tweak_SvcMedia_Text" xml:space="preserve">TVs no longer see the library of Windows Media Player</s:String>
+    <s:String x:Key="Tweak_SvcInsider" xml:space="preserve">Insider service</s:String>
+    <s:String x:Key="Tweak_SvcInsider_Text" xml:space="preserve">If you are not in Windows Insider</s:String>
+    <s:String x:Key="Tweak_SvcWebDav" xml:space="preserve">Web folders service</s:String>
+    <s:String x:Key="Tweak_SvcWebDav_Text" xml:space="preserve">Opens old WebDAV folders</s:String>
+    <s:String x:Key="Tweak_SvcPrint" xml:space="preserve">Print service</s:String>
+    <s:String x:Key="Tweak_SvcPrint_Text" xml:space="preserve">All printers stop, and printing to PDF</s:String>
+    <s:String x:Key="Tweak_SvcSearch" xml:space="preserve">Search indexing</s:String>
+    <s:String x:Key="Tweak_SvcSearch_Text" xml:space="preserve">Searching files and Outlook gets slower</s:String>
+    <s:String x:Key="Tweak_SvcSysMain" xml:space="preserve">SysMain service</s:String>
+    <s:String x:Key="Tweak_SvcSysMain_Text" xml:space="preserve">May help a busy HDD, but programs usually open slower</s:String>
+    <s:String x:Key="Tweak_SvcBluetooth" xml:space="preserve">Bluetooth services</s:String>
+    <s:String x:Key="Tweak_SvcBluetooth_Text" xml:space="preserve">Bluetooth headphones, mice and others stop</s:String>
+    <s:String x:Key="Tweak_SvcXbox" xml:space="preserve">Xbox services</s:String>
+    <s:String x:Key="Tweak_SvcXbox_Text" xml:space="preserve">Game Pass games, their saves and wireless pads stop</s:String>
+    <s:String x:Key="Tweak_SvcRemote" xml:space="preserve">Remote Desktop services</s:String>
+    <s:String x:Key="Tweak_SvcRemote_Text" xml:space="preserve">Nobody can come into this computer with it</s:String>
+    <s:String x:Key="Tweak_SvcSmartCard" xml:space="preserve">Smart card services</s:String>
+    <s:String x:Key="Tweak_SvcSmartCard_Text" xml:space="preserve">Cards for sign-in and signing at work</s:String>
+    <s:String x:Key="Tweak_SvcFinger" xml:space="preserve">Fingerprint and face service</s:String>
+    <s:String x:Key="Tweak_SvcFinger_Text" xml:space="preserve">Windows Hello stops. Be sure you know your PIN</s:String>
+    <s:String x:Key="Tweak_SvcSensors" xml:space="preserve">Sensor services</s:String>
+    <s:String x:Key="Tweak_SvcSensors_Text" xml:space="preserve">Screen rotation and automatic brightness stop</s:String>
+    <s:String x:Key="Tweak_SvcDevices" xml:space="preserve">Finding devices on the network</s:String>
+    <s:String x:Key="Tweak_SvcDevices_Text" xml:space="preserve">TVs and some network devices may not appear</s:String>
+    <s:String x:Key="Tweak_NoUpdateSharing" xml:space="preserve">Do not upload updates to others</s:String>
+    <s:String x:Key="Tweak_NoUpdateSharing_Text" xml:space="preserve">Updates work, but are not sent from this computer</s:String>
+    <s:String x:Key="Tweak_NoRemoteHelp" xml:space="preserve">Remote Assistance off</s:String>
+    <s:String x:Key="Tweak_NoRemoteHelp_Text" xml:space="preserve">No control of this computer through old invitations</s:String>
+    <s:String x:Key="Tweak_PreferIPv4" xml:space="preserve">Prefer IPv4</s:String>
+    <s:String x:Key="Tweak_PreferIPv4_Text" xml:space="preserve">For slow IPv6 connections. IPv6 stays on</s:String>
+    <s:String x:Key="Tweak_NoTeredo" xml:space="preserve">Teredo off</s:String>
+    <s:String x:Key="Tweak_NoTeredo_Text" xml:space="preserve">Xbox play and chat may suffer</s:String>
+    <s:String x:Key="Tweak_NoLlmnr" xml:space="preserve">LLMNR off</s:String>
+    <s:String x:Key="Tweak_NoLlmnr_Text" xml:space="preserve">Safer on public networks. Old devices may not be found by name</s:String>
+    <s:String x:Key="Tweak_OneDnsPath" xml:space="preserve">Ask DNS over one connection</s:String>
+    <s:String x:Key="Tweak_OneDnsPath_Text" xml:space="preserve">Keeps names inside the VPN. Sites may open slower</s:String>
+    <s:String x:Key="Tweak_NoAutoplay" xml:space="preserve">AutoPlay off</s:String>
+    <s:String x:Key="Tweak_NoAutoplay_Text" xml:space="preserve">Nothing opens by itself when a USB stick goes in</s:String>
+    <s:String x:Key="Tweak_NoHibernate" xml:space="preserve">Hibernation off</s:String>
+    <s:String x:Key="Tweak_NoHibernate_Text" xml:space="preserve">Frees much space; fast startup stops too</s:String>
+    <s:String x:Key="Tweak_NoAutoRestart" xml:space="preserve">Stay on the blue screen</s:String>
+    <s:String x:Key="Tweak_NoAutoRestart_Text" xml:space="preserve">No restart by itself, so you can read the cause</s:String>
+    <s:String x:Key="Tweak_NoWpbt" xml:space="preserve">No programs from the BIOS</s:String>
+    <s:String x:Key="Tweak_NoWpbt_Text" xml:space="preserve">Some computers install the maker's program from it again and again</s:String>
+    <s:String x:Key="Clean_Text" xml:space="preserve">Only what you choose is deleted, and files in use stay.</s:String>
+    <s:String x:Key="Clean_LookAgain" xml:space="preserve">Look again</s:String>
+    <s:String x:Key="Clean_Storage" xml:space="preserve">Storage</s:String>
+    <s:String x:Key="Clean_Startup" xml:space="preserve">Startup programs</s:String>
+    <s:String x:Key="Clean_Manage" xml:space="preserve">Manage</s:String>
+    <s:String x:Key="Clean_StartupCount" xml:space="preserve">On: {0}</s:String>
+    <s:String x:Key="Clean_StartupText" xml:space="preserve">of {0} in the list. Fewer means a faster start</s:String>
+    <s:String x:Key="Clean_What" xml:space="preserve">Ready to clean</s:String>
+    <s:String x:Key="Clean_All" xml:space="preserve">Select all of “{0}”</s:String>
+    <s:String x:Key="Clean_Chosen" xml:space="preserve">Selected: {0} · {1}</s:String>
+    <s:String x:Key="Clean_Program_Text" xml:space="preserve">Temporary copies. Accounts and settings stay</s:String>
+    <s:String x:Key="Clean_Recent" xml:space="preserve">List of recent files</s:String>
+    <s:String x:Key="Clean_Recent_Text" xml:space="preserve">Only links; the files themselves stay</s:String>
+    <s:String x:Key="Clean_Typed" xml:space="preserve">What you typed in Run and the address bar</s:String>
+    <s:String x:Key="Clean_Typed_Text" xml:space="preserve">The list of commands and paths in Windows</s:String>
+    <s:String x:Key="CleanSection_Windows_Text" xml:space="preserve">Left by the system and its updates</s:String>
+    <s:String x:Key="CleanSection_Browsers_Text" xml:space="preserve">Temporary copies of sites</s:String>
+    <s:String x:Key="CleanSection_Programs" xml:space="preserve">Programs</s:String>
+    <s:String x:Key="CleanSection_Programs_Text" xml:space="preserve">Temporary files of everyday programs</s:String>
+    <s:String x:Key="CleanSection_Games" xml:space="preserve">Games</s:String>
+    <s:String x:Key="CleanSection_Games_Text" xml:space="preserve">Graphics cache and game stores</s:String>
+    <s:String x:Key="CleanSection_Privacy" xml:space="preserve">Privacy</s:String>
+    <s:String x:Key="CleanSection_Privacy_Text" xml:space="preserve">Traces of what you opened and typed</s:String>
+    <s:String x:Key="CleanSection_Yours_Text" xml:space="preserve">Look before you delete</s:String>
+    <s:String x:Key="Apps_SiteOnly" xml:space="preserve">From the site only</s:String>
+    <s:String x:Key="Apps_Choose" xml:space="preserve">Choose the apps you want.</s:String>
+    <s:String x:Key="Apps_Ready" xml:space="preserve">Ready to start</s:String>
+    <s:String x:Key="Apps_Chosen" xml:space="preserve">Selected: {0}</s:String>
+    <s:String x:Key="Apps_ChooseNone" xml:space="preserve">Clear selection</s:String>
+    <s:String x:Key="Apps_RemoveCount" xml:space="preserve">Remove ({0})</s:String>
+    <s:String x:Key="Apps_Removing" xml:space="preserve">Removing {0} ({1} of {2})</s:String>
+    <s:String x:Key="Apps_RemovingNow" xml:space="preserve">Removing…</s:String>
+    <s:String x:Key="Apps_RemoveDone" xml:space="preserve">Removed {0} of {1}.</s:String>
+    <s:String x:Key="Result_Removed" xml:space="preserve">Removed</s:String>
+    <s:String x:Key="Result_NotRemoved" xml:space="preserve">Not removed</s:String>
+    <s:String x:Key="AppSection_All" xml:space="preserve">All</s:String>
+    <s:String x:Key="AppSection_Browsers" xml:space="preserve">Browsers</s:String>
+    <s:String x:Key="AppSection_Chat" xml:space="preserve">Chat</s:String>
+    <s:String x:Key="AppSection_Media" xml:space="preserve">Media</s:String>
+    <s:String x:Key="AppSection_Office" xml:space="preserve">Documents</s:String>
+    <s:String x:Key="AppSection_Design" xml:space="preserve">Design</s:String>
+    <s:String x:Key="AppSection_Games" xml:space="preserve">Games</s:String>
+    <s:String x:Key="AppSection_Work" xml:space="preserve">Coding</s:String>
+    <s:String x:Key="AppSection_Tools" xml:space="preserve">Tools</s:String>
+    <s:String x:Key="AppSection_Security" xml:space="preserve">Security</s:String>
+    <s:String x:Key="AppSection_Print" xml:space="preserve">3D print</s:String>
+    <s:String x:Key="AppSection_Needed" xml:space="preserve">Runtimes</s:String>
+    <s:String x:Key="Offline_Text" xml:space="preserve">Your own installers, all installed silently and without internet.</s:String>
+    <s:String x:Key="Offline_Folder" xml:space="preserve">Programs folder</s:String>
+    <s:String x:Key="Offline_Read" xml:space="preserve">Read the folder again</s:String>
+    <s:String x:Key="Offline_Change" xml:space="preserve">Change folder</s:String>
+    <s:String x:Key="Offline_Open" xml:space="preserve">Open folder</s:String>
+    <s:String x:Key="Offline_Create" xml:space="preserve">Create the folders</s:String>
+    <s:String x:Key="Offline_Step" xml:space="preserve">Step {0}</s:String>
+    <s:String x:Key="Offline_Step1" xml:space="preserve">Create the folders</s:String>
+    <s:String x:Key="Offline_Step1_Text" xml:space="preserve">One button makes 12 folders: games, media, design and more.</s:String>
+    <s:String x:Key="Offline_Step2" xml:space="preserve">Put your files in</s:String>
+    <s:String x:Key="Offline_Step2_Text" xml:space="preserve">An exe or msi in the folder of its kind, or a whole folder for a program.</s:String>
+    <s:String x:Key="Offline_Step3" xml:space="preserve">Install them at once</s:String>
+    <s:String x:Key="Offline_Step3_Text" xml:space="preserve">They show here with their icons. Choose and press install.</s:String>
+    <s:String x:Key="Offline_Silent" xml:space="preserve">Silent</s:String>
+    <s:String x:Key="Offline_Window" xml:space="preserve">Runs as it is</s:String>
+    <s:String x:Key="Offline_AsIs" xml:space="preserve">Unknown kind, its window may appear</s:String>
+    <s:String x:Key="Offline_NothingHere" xml:space="preserve">No installers here.</s:String>
+    <s:String x:Key="Offline_AskText" xml:space="preserve">These are your own files, not from a source we know, and they run with administrator rights. Go on only if you trust them. Permission is asked once.</s:String>
+    <s:String x:Key="Offline_Pause" xml:space="preserve">Pause</s:String>
+    <s:String x:Key="Offline_Resume" xml:space="preserve">Resume</s:String>
+    <s:String x:Key="Offline_Paused" xml:space="preserve">Paused</s:String>
+    <s:String x:Key="Offline_Compression" xml:space="preserve">Compression</s:String>
+    <s:String x:Key="Offline_Design" xml:space="preserve">Design</s:String>
+    <s:String x:Key="Offline_Drivers" xml:space="preserve">Drivers</s:String>
+    <s:String x:Key="Offline_Gaming" xml:space="preserve">Games</s:String>
+    <s:String x:Key="Offline_Internet" xml:space="preserve">Internet</s:String>
+    <s:String x:Key="Offline_Media" xml:space="preserve">Media</s:String>
+    <s:String x:Key="Offline_Office" xml:space="preserve">Office</s:String>
+    <s:String x:Key="Offline_PDF" xml:space="preserve">PDF files</s:String>
+    <s:String x:Key="Offline_Security" xml:space="preserve">Security</s:String>
+    <s:String x:Key="Offline_System" xml:space="preserve">System</s:String>
+    <s:String x:Key="Offline_Tools" xml:space="preserve">Tools</s:String>
+    <s:String x:Key="Offline_Utilities" xml:space="preserve">Utilities</s:String>
+    <s:String x:Key="Net_DnsText" xml:space="preserve">Turns names of sites into addresses. We make sure a server answers before it is used.</s:String>
+    <s:String x:Key="Net_NotMeasured" xml:space="preserve">Not measured</s:String>
+    <s:String x:Key="Net_YourAddress" xml:space="preserve">No address yet</s:String>
+    <s:String x:Key="Net_FromRouter" xml:space="preserve">From the router</s:String>
+    <s:String x:Key="Dns_CloudflareSafe_Text" xml:space="preserve">Blocks harmful sites</s:String>
+    <s:String x:Key="Dns_CloudflareFamily_Text" xml:space="preserve">No adult sites</s:String>
+    <s:String x:Key="Dns_AdGuardFamily_Text" xml:space="preserve">No ads or adult content</s:String>
+    <s:String x:Key="Fact_Zone" xml:space="preserve">Board temperature</s:String>
+    <s:String x:Key="Menu_Apps" xml:space="preserve">Apps</s:String>
+    <s:String x:Key="Menu_Care" xml:space="preserve">Care</s:String>
+    <s:String x:Key="Home_Clean" xml:space="preserve">Clean up</s:String>
+    <s:String x:Key="Home_Tweaks" xml:space="preserve">Windows tweaks</s:String>
+    <s:String x:Key="Home_StoreText" xml:space="preserve">{0} apps from their makers</s:String>
+    <s:String x:Key="Home_CleanNever" xml:space="preserve">Not cleaned yet</s:String>
+    <s:String x:Key="Home_CleanLast" xml:space="preserve">Last time {0}</s:String>
+    <s:String x:Key="Home_TweaksText" xml:space="preserve">{0} of {1} are on</s:String>
+    <s:String x:Key="Home_Specs" xml:space="preserve">Your computer</s:String>
+    <s:String x:Key="Fact_Running" xml:space="preserve">Running now</s:String>
+    <s:String x:Key="Fact_RunningText" xml:space="preserve">{0} processes · {1} services</s:String>
+    <s:String x:Key="Settings_Text" xml:space="preserve">Choose what you like, then press Apply.</s:String>
+    <s:String x:Key="Settings_App" xml:space="preserve">App</s:String>
+    <s:String x:Key="Settings_Accent" xml:space="preserve">Accent colour</s:String>
+    <s:String x:Key="Settings_AccentText" xml:space="preserve">One colour or a gradient, across the whole app</s:String>
+    <s:String x:Key="Settings_Ground" xml:space="preserve">Background colour</s:String>
+    <s:String x:Key="Settings_GroundText" xml:space="preserve">One colour or a gradient; it darkens or lightens by itself so text stays clear</s:String>
+    <s:String x:Key="Settings_Font" xml:space="preserve">Font</s:String>
+    <s:String x:Key="Settings_FontText" xml:space="preserve">From the fonts on your computer</s:String>
+    <s:String x:Key="Settings_PinText" xml:space="preserve">The window stays above other programs</s:String>
+    <s:String x:Key="Settings_Data" xml:space="preserve">Data folder</s:String>
+    <s:String x:Key="Settings_DataText" xml:space="preserve">The history of changes and the error log</s:String>
+    <s:String x:Key="Settings_Reset" xml:space="preserve">Default look</s:String>
+    <s:String x:Key="Settings_ResetText" xml:space="preserve">Colours, font and motion go back; nothing else is touched</s:String>
+    <s:String x:Key="Settings_ResetButton" xml:space="preserve">Restore</s:String>
+    <s:String x:Key="Color_Own" xml:space="preserve">Your own colour</s:String>
+    <s:String x:Key="Color_Two" xml:space="preserve">Two colours</s:String>
+    <s:String x:Key="Color_First" xml:space="preserve">First</s:String>
+    <s:String x:Key="Color_Second" xml:space="preserve">Second</s:String>
+    <s:String x:Key="Color_Number" xml:space="preserve">Colour number</s:String>
+    <s:String x:Key="About_Page" xml:space="preserve">Project page</s:String>
+    <s:String x:Key="About_Name" xml:space="preserve">Tarek Sadek</s:String>
+    <s:String x:Key="About_Role" xml:space="preserve">Designer and developer</s:String>
+    <s:String x:Key="About_Made" xml:space="preserve">Made with</s:String>
+    <s:String x:Key="About_By" xml:space="preserve">by</s:String>
+    <s:String x:Key="Clean_Free" xml:space="preserve">{0} free</s:String>
+    <s:String x:Key="Swatch_Gradient" xml:space="preserve">Gradient {0}</s:String>
+    <s:String x:Key="Swatch_Color" xml:space="preserve">Colour {0}</s:String>
+    <s:String x:Key="History_Empty" xml:space="preserve">Tweaks, cleaning and installs show up here, with an undo button where one is possible.</s:String>
+    <s:String x:Key="Menu_Word" xml:space="preserve">Menu</s:String>
+    <s:String x:Key="Menu_App" xml:space="preserve">This app</s:String>
+    <s:String x:Key="Menu_About" xml:space="preserve">About</s:String>
+    <s:String x:Key="Settings_Search" xml:space="preserve">Search settings</s:String>
+    <s:String x:Key="Settings_General" xml:space="preserve">General</s:String>
+    <s:String x:Key="Settings_Use" xml:space="preserve">Use</s:String>
+    <s:String x:Key="Settings_This" xml:space="preserve">This copy</s:String>
+    <s:String x:Key="Color_Ready" xml:space="preserve">Suggested colours</s:String>
+    <s:String x:Key="Color_Gradients" xml:space="preserve">Gradients</s:String>
+    <s:String x:Key="About_Check" xml:space="preserve">Check for updates</s:String>
+    <s:String x:Key="About_Mail" xml:space="preserve">E-mail me</s:String>
+    <s:String x:Key="About_Donate" xml:space="preserve">Support the app</s:String>
+    <s:String x:Key="Update_None" xml:space="preserve">You have the newest version</s:String>
+    <s:String x:Key="Update_NoneText" xml:space="preserve">Version {0} is the newest one.</s:String>
+    <s:String x:Key="Update_New" xml:space="preserve">A newer version: {0}</s:String>
+    <s:String x:Key="Update_NewText" xml:space="preserve">The download page opens in your browser; take the new file from there.</s:String>
+    <s:String x:Key="Update_Open" xml:space="preserve">Open the download page</s:String>
+    <s:String x:Key="Update_Failed" xml:space="preserve">Could not check for updates</s:String>
+    <s:String x:Key="Update_FailedText" xml:space="preserve">Check your internet connection and try again.</s:String>
+    <s:String x:Key="Unit_Apps" xml:space="preserve">{0} apps|{0} apps|1 app|2 apps</s:String>
+    <s:String x:Key="Set_Basics" xml:space="preserve">Every computer</s:String>
+    <s:String x:Key="Set_Basics_Text" xml:space="preserve">Browser, video, PDF, archives</s:String>
+    <s:String x:Key="Set_Games" xml:space="preserve">For games</s:String>
+    <s:String x:Key="Set_Games_Text" xml:space="preserve">Stores, voice and recording</s:String>
+    <s:String x:Key="Set_Study" xml:space="preserve">Study and work</s:String>
+    <s:String x:Key="Set_Study_Text" xml:space="preserve">Documents, notes, meetings</s:String>
+    <s:String x:Key="Set_Code" xml:space="preserve">For coding</s:String>
+    <s:String x:Key="Set_Code_Text" xml:space="preserve">Editor and basic tools</s:String>
+    <s:String x:Key="Clean_AllClean" xml:space="preserve">Your computer is clean</s:String>
+    <s:String x:Key="Clean_Pick" xml:space="preserve">Choose what to delete, then review it before anything goes.</s:String>
+    <s:String x:Key="Clean_Can" xml:space="preserve">can go</s:String>
+    <s:String x:Key="Clean_Now" xml:space="preserve">cleaning</s:String>
+    <s:String x:Key="Clean_Scan" xml:space="preserve">looking</s:String>
+    <s:String x:Key="Net_Device" xml:space="preserve">This PC</s:String>
+    <s:String x:Key="Net_Auto" xml:space="preserve">Automatic</s:String>
+    <s:String x:Key="Net_Own" xml:space="preserve">Your own address</s:String>
+    <s:String x:Key="Net_UseThis" xml:space="preserve">Use this server</s:String>
+    <s:String x:Key="Home_Network" xml:space="preserve">Network</s:String>
+    <s:String x:Key="Home_NetworkText" xml:space="preserve">Check it, faster DNS</s:String>
+    <s:String x:Key="Fact_Active" xml:space="preserve">Activation</s:String>
+    <s:String x:Key="Fact_Installed" xml:space="preserve">Installed on</s:String>
+    <s:String x:Key="Fact_Secure" xml:space="preserve">Secure Boot</s:String>
+    <s:String x:Key="Word_On" xml:space="preserve">On</s:String>
+    <s:String x:Key="Word_Off" xml:space="preserve">Off</s:String>
+    <s:String x:Key="Unit_Items" xml:space="preserve">{0} items|{0} items|1 item|2 items</s:String>
+    <s:String x:Key="Settings_Apply" xml:space="preserve">Apply</s:String>
+    <s:String x:Key="Settings_Applied" xml:space="preserve">Applied</s:String>
+    <s:String x:Key="Settings_Changes" xml:space="preserve">Changes waiting: {0}</s:String>
+    <s:String x:Key="Settings_Undo" xml:space="preserve">Undo</s:String>
+    <s:String x:Key="Settings_UndoAll" xml:space="preserve">Undo all</s:String>
+    <s:String x:Key="Store_Sets" xml:space="preserve">Ready sets</s:String>
+    <s:String x:Key="Tabs_On" xml:space="preserve">More sections</s:String>
+    <s:String x:Key="Tabs_Back" xml:space="preserve">Sections before</s:String>
+    <s:String x:Key="Offline_Place" xml:space="preserve">Programs folder settings</s:String>
+    <s:String x:Key="Tweaks_Share" xml:space="preserve">{0} of {1} on</s:String>
+    <s:String x:Key="Net_Used" xml:space="preserve">In use</s:String>
+    <s:String x:Key="Net_CheckNow" xml:space="preserve">Follows your connection as it is now, step by step: {0}, with the DNS server in use, {1}.</s:String>
+    <s:String x:Key="Net_How" xml:space="preserve">The coloured word says what each server is best for. Measuring asks every server straight from this PC and changes nothing.</s:String>
+    <s:String x:Key="Net_OwnHow" xml:space="preserve">Type only the numbers; each part moves on to the next by itself.</s:String>
+    <s:String x:Key="For_Play" xml:space="preserve">Browsing and games</s:String>
+    <s:String x:Key="For_Private" xml:space="preserve">Privacy</s:String>
+    <s:String x:Key="For_Steady" xml:space="preserve">Reliable</s:String>
+    <s:String x:Key="For_Safe" xml:space="preserve">Protection</s:String>
+    <s:String x:Key="For_Ads" xml:space="preserve">No ads</s:String>
+    <s:String x:Key="For_Family" xml:space="preserve">Kids and family</s:String>
+    <s:String x:Key="History_All" xml:space="preserve">Changes so far</s:String>
+    <s:String x:Key="History_CanUndo" xml:space="preserve">Can be undone</s:String>
+    <s:String x:Key="History_Freed" xml:space="preserve">Space freed</s:String>
+    <s:String x:Key="History_Every" xml:space="preserve">All</s:String>
+    <s:String x:Key="Day_Today" xml:space="preserve">Today</s:String>
+    <s:String x:Key="Day_Yesterday" xml:space="preserve">Yesterday</s:String>
+    <s:String x:Key="Unit_Changes" xml:space="preserve">{0} changes|{0} changes|1 change|2 changes</s:String>
+    <s:String x:Key="Color_Usual" xml:space="preserve">Default colour</s:String>
+    <s:String x:Key="Say_Home" xml:space="preserve">Your power. Your machine.|Know what's under the hood.|Every core. Every byte. Revealed.|Own your battle station.|Everything your PC needs in one place</s:String>
+    <s:String x:Key="Say_Store" xml:space="preserve">Your software, your way|Pick your apps and relax|Silent installs, no interruptions|Save time, install smarter|Straight from the makers</s:String>
+    <s:String x:Key="Say_Offline" xml:space="preserve">No internet? No problem.|Your apps, wherever you go|No clicks, no fuss, just install|A new PC, ready in minutes</s:String>
+    <s:String x:Key="Say_Clean" xml:space="preserve">Your PC, but lighter|More space, less clutter|Smart cleaning, and you decide|Goodbye, unnecessary files</s:String>
+    <s:String x:Key="Say_Tweaks" xml:space="preserve">Windows, your way|Make Windows truly yours|More privacy, less noise|Every tweak has a way back</s:String>
+    <s:String x:Key="Say_Network" xml:space="preserve">Find the fastest DNS for you|Switch DNS in a moment|Private and safe from the first step|Your connection, step by step</s:String>
+    <s:String x:Key="Say_History" xml:space="preserve">Every step is kept here|Changed your mind? One click back.|Nothing happens behind your back</s:String>
+    <s:String x:Key="Say_Settings" xml:space="preserve">Make it look like you|Your colours, your font, your language|Try things: nothing changes until you apply</s:String>
+    <s:String x:Key="Say_About" xml:space="preserve">Made with passion, line by line|Free and open source|Thank you for being here</s:String>
+    <s:String x:Key="Color_Back" xml:space="preserve">Ready colours</s:String>
+    <s:String x:Key="Tweaks_Others" xml:space="preserve">{0} for other versions are hidden.</s:String>
+    <s:String x:Key="Care" xml:space="preserve">Windows care</s:String>
+    <s:String x:Key="Care_Start" xml:space="preserve">Start</s:String>
+    <s:String x:Key="Care_Working" xml:space="preserve">Working quietly; you can go on using the computer</s:String>
+    <s:String x:Key="Care_Done" xml:space="preserve">Done</s:String>
+    <s:String x:Key="Care_DoneRestart" xml:space="preserve">Done. Restart the computer to finish</s:String>
+    <s:String x:Key="Care_Failed" xml:space="preserve">Not finished. Windows says: {0}</s:String>
+    <s:String x:Key="Care_RestartFirst" xml:space="preserve">Windows is waiting for a restart. Restart, then come back</s:String>
+    <s:String x:Key="Care_Components" xml:space="preserve">Clean the update store</s:String>
+    <s:String x:Key="Care_Components_Text" xml:space="preserve">Removes old copies of Windows components, with the tool of Windows</s:String>
+    <s:String x:Key="Care_Components_Go" xml:space="preserve">Clean</s:String>
+    <s:String x:Key="Care_Components_Ask" xml:space="preserve">This can take 5 to 20 minutes. Some old updates can no longer be removed afterwards. Do not switch the computer off meanwhile.</s:String>
+    <s:String x:Key="Care_Repair" xml:space="preserve">Check and repair Windows</s:String>
+    <s:String x:Key="Care_Repair_Text" xml:space="preserve">Helps with repeated errors or parts of Windows that stopped working</s:String>
+    <s:String x:Key="Care_Repair_Go" xml:space="preserve">Check</s:String>
+    <s:String x:Key="Care_Repair_Ask" xml:space="preserve">Windows checks its files and replaces damaged ones; it may need the internet. It takes 10 to 30 minutes and does not touch your files.</s:String>
+    <s:String x:Key="Care_Drives" xml:space="preserve">Optimise the drives</s:String>
+    <s:String x:Key="Care_Drives_Text" xml:space="preserve">Windows picks what suits each drive: SSD or hard disk</s:String>
+    <s:String x:Key="Care_Drives_Go" xml:space="preserve">Optimise</s:String>
+    <s:String x:Key="Care_Drives_Ask" xml:space="preserve">Quick on an SSD, longer on a hard disk. Your files stay as they are.</s:String>
+    <s:String x:Key="Tweak_FollowFolder" xml:space="preserve">Side list follows the open folder</s:String>
+    <s:String x:Key="Tweak_FollowFolder_Text" xml:space="preserve">You always see where you are in Explorer</s:String>
+    <s:String x:Key="Tweak_OwnProcess" xml:space="preserve">Each folder window on its own</s:String>
+    <s:String x:Key="Tweak_OwnProcess_Text" xml:space="preserve">One that stops does not take the others with it; uses a little more memory</s:String>
+    <s:String x:Key="Tweak_DesktopFolder" xml:space="preserve">Your personal folder on the desktop</s:String>
+    <s:String x:Key="Tweak_DesktopFolder_Text" xml:space="preserve">Documents, pictures and downloads in one place</s:String>
+    <s:String x:Key="Tweak_HideGallery" xml:space="preserve">Hide Gallery in Explorer</s:String>
+    <s:String x:Key="Tweak_HideGallery_Text" xml:space="preserve">Your pictures stay in their folders</s:String>
+    <s:String x:Key="Tweak_NoCastMenu" xml:space="preserve">Remove “Cast to Device” from the right-click menu</s:String>
+    <s:String x:Key="Tweak_NoCastMenu_Text" xml:space="preserve">A shorter menu for music and videos</s:String>
+    <s:String x:Key="Tweak_SmallTaskbar" xml:space="preserve">Small taskbar icons</s:String>
+    <s:String x:Key="Tweak_SmallTaskbar_Text" xml:space="preserve">A lower taskbar and more room on the screen</s:String>
+    <s:String x:Key="Tweak_AllTrayIcons" xml:space="preserve">Show every icon beside the clock</s:String>
+    <s:String x:Key="Tweak_AllTrayIcons_Text" xml:space="preserve">Without the arrow that hides them</s:String>
+    <s:String x:Key="Tweak_HideNews" xml:space="preserve">Hide news and weather</s:String>
+    <s:String x:Key="Tweak_HideNews_Text" xml:space="preserve">They leave the taskbar</s:String>
+    <s:String x:Key="Tweak_HideMeetNow" xml:space="preserve">Hide the Meet Now button</s:String>
+    <s:String x:Key="Tweak_HideMeetNow_Text" xml:space="preserve">The Skype button beside the clock</s:String>
+    <s:String x:Key="Tweak_HideCortana" xml:space="preserve">Hide the Cortana button</s:String>
+    <s:String x:Key="Tweak_HideCortana_Text" xml:space="preserve">From the taskbar only</s:String>
+    <s:String x:Key="Tweak_HideChat" xml:space="preserve">Hide the Chat button</s:String>
+    <s:String x:Key="Tweak_HideChat_Text" xml:space="preserve">The Teams button on the taskbar</s:String>
+    <s:String x:Key="Tweak_AltTabWindows" xml:space="preserve">Alt+Tab for windows only</s:String>
+    <s:String x:Key="Tweak_AltTabWindows_Text" xml:space="preserve">Without browser tabs</s:String>
+    <s:String x:Key="Tweak_NoSnapFlyout" xml:space="preserve">Hide snap layout hints</s:String>
+    <s:String x:Key="Tweak_NoSnapFlyout_Text" xml:space="preserve">Not over the maximise button or at the top; snapping by dragging still works</s:String>
+    <s:String x:Key="Tweak_FullScrollbars" xml:space="preserve">Always show scroll bars</s:String>
+    <s:String x:Key="Tweak_FullScrollbars_Text" xml:space="preserve">In Settings and Windows apps</s:String>
+    <s:String x:Key="Tweak_ClearSignIn" xml:space="preserve">Clear background when signing in</s:String>
+    <s:String x:Key="Tweak_ClearSignIn_Text" xml:space="preserve">Without the blur over the picture</s:String>
+    <s:String x:Key="Tweak_NoStartDelay" xml:space="preserve">Start startup apps at once</s:String>
+    <s:String x:Key="Tweak_NoStartDelay_Text" xml:space="preserve">Skips the short wait of Windows before them. Best with an SSD</s:String>
+    <s:String x:Key="Tweak_NoGameBarButton" xml:space="preserve">Controller does not open Game Bar</s:String>
+    <s:String x:Key="Tweak_NoGameBarButton_Text" xml:space="preserve">The Xbox button is left to the game or Steam</s:String>
+    <s:String x:Key="Tweak_NoOverlayPlanes" xml:space="preserve">Fix for flickering with graphics cards</s:String>
+    <s:String x:Key="Tweak_NoOverlayPlanes_Text" xml:space="preserve">Turns off MPO layers. Only if you see flicker or black screens</s:String>
+    <s:String x:Key="Tweak_NoEdgeBackground" xml:space="preserve">Keep Edge from running in the background</s:String>
+    <s:String x:Key="Tweak_NoEdgeBackground_Text" xml:space="preserve">Saves memory. Edge will say it is “managed”, which is normal</s:String>
+    <s:String x:Key="Tweak_NoBrowserModels" xml:space="preserve">No AI model download in Chrome and Edge</s:String>
+    <s:String x:Key="Tweak_NoBrowserModels_Text" xml:space="preserve">Saves several gigabytes. Features that run on it stop</s:String>
+    <s:String x:Key="Tweak_NoSearchHighlights" xml:space="preserve">No pictures and news in search</s:String>
+    <s:String x:Key="Tweak_NoSearchHighlights_Text" xml:space="preserve">The search box stays plain</s:String>
+    <s:String x:Key="Tweak_NoSearchHistory" xml:space="preserve">Do not keep what I search for</s:String>
+    <s:String x:Key="Tweak_NoSearchHistory_Text" xml:space="preserve">The search history of Windows on this computer</s:String>
+    <s:String x:Key="Tweak_NoCloudSearch" xml:space="preserve">Search this computer only</s:String>
+    <s:String x:Key="Tweak_NoCloudSearch_Text" xml:space="preserve">Without results from OneDrive, Outlook and your account</s:String>
+    <s:String x:Key="Tweak_NoSilentApps" xml:space="preserve">No apps installed by themselves</s:String>
+    <s:String x:Key="Tweak_NoSilentApps_Text" xml:space="preserve">Such as suggested games that Windows adds</s:String>
+    <s:String x:Key="Tweak_NoTypingInsights" xml:space="preserve">No typing insights</s:String>
+    <s:String x:Key="Tweak_NoTypingInsights_Text" xml:space="preserve">Windows does not count your words and corrections</s:String>
+    <s:String x:Key="Tweak_NoCloudClipboard" xml:space="preserve">Keep the clipboard on this computer</s:String>
+    <s:String x:Key="Tweak_NoCloudClipboard_Text" xml:space="preserve">What you copy is not synced to your other devices</s:String>
+    <s:String x:Key="Tweak_NoEdgePersonal" xml:space="preserve">Edge does not use your browsing for ads</s:String>
+    <s:String x:Key="Tweak_NoEdgePersonal_Text" xml:space="preserve">No ads or news based on your history. Edge will say it is “managed”</s:String>
+    <s:String x:Key="Tweak_NoEdgeSidebar" xml:space="preserve">Hide the Edge sidebar</s:String>
+    <s:String x:Key="Tweak_NoEdgeSidebar_Text" xml:space="preserve">Edge will say it is “managed”, which is normal</s:String>
+    <s:String x:Key="Tweak_NoClickToDo" xml:space="preserve">Turn off Click to Do</s:String>
+    <s:String x:Key="Tweak_NoClickToDo_Text" xml:space="preserve">Text and pictures on your screen are not analysed</s:String>
+    <s:String x:Key="Tweak_NoPaintAI" xml:space="preserve">Paint without AI</s:String>
+    <s:String x:Key="Tweak_NoPaintAI_Text" xml:space="preserve">Removes image creation and generative fill from Paint</s:String>
+    <s:String x:Key="Tweak_RegistryCopies" xml:space="preserve">Automatic backup of the registry</s:String>
+    <s:String x:Key="Tweak_RegistryCopies_Text" xml:space="preserve">An old feature that Microsoft turned off to save about 100 MB</s:String>
+    <s:String x:Key="Tweak_CallVolume" xml:space="preserve">Keep the volume during calls</s:String>
+    <s:String x:Key="Tweak_CallVolume_Text" xml:space="preserve">Windows lowers other sounds by itself</s:String>
+    <s:String x:Key="Tweak_QuietNotices" xml:space="preserve">Notifications without a sound</s:String>
+    <s:String x:Key="Tweak_QuietNotices_Text" xml:space="preserve">They show as usual, but quietly</s:String>
+    <s:String x:Key="Tweak_NoStartSound" xml:space="preserve">No startup sound</s:String>
+    <s:String x:Key="Tweak_NoStartSound_Text" xml:space="preserve">The computer starts quietly</s:String>
+    <s:String x:Key="Step_On" xml:space="preserve">Turn on</s:String>
+    <s:String x:Key="Step_Off" xml:space="preserve">Turn off</s:String>
+    <s:String x:Key="Step_WillOn" xml:space="preserve">Will turn on</s:String>
+    <s:String x:Key="Step_WillOff" xml:space="preserve">Will turn off</s:String>
+    <s:String x:Key="Step_Waiting" xml:space="preserve">Waiting for review: {0}</s:String>
+    <s:String x:Key="Step_NotYet" xml:space="preserve">Nothing on your computer has changed yet.</s:String>
+    <s:String x:Key="Step_Review" xml:space="preserve">Review and apply</s:String>
+    <s:String x:Key="Step_Title" xml:space="preserve">Review the changes</s:String>
+    <s:String x:Key="Step_Note" xml:space="preserve">Only what is in this list will be done. You can take any of it back now, or later from the history.</s:String>
+    <s:String x:Key="Step_Now" xml:space="preserve">Applying {0} ({1} of {2})</s:String>
+    <s:String x:Key="Step_Done" xml:space="preserve">{0} of {1} applied</s:String>
+    <s:String x:Key="Clean_Total" xml:space="preserve">{0} in all.</s:String>
+    <s:String x:Key="Clean_Review" xml:space="preserve">Review and clean</s:String>
+    <s:String x:Key="Clean_NotYet" xml:space="preserve">Nothing has been deleted yet.</s:String>
+    <s:String x:Key="Clean_Already" xml:space="preserve">Already clean: {0}</s:String>
+    <s:String x:Key="Clean_Busy" xml:space="preserve">In use</s:String>
+    <s:String x:Key="Clean_Suggested" xml:space="preserve">Suggested</s:String>
+    <s:String x:Key="Clean_Busy_Now" xml:space="preserve">Cleaning now</s:String>
+    <s:String x:Key="Clean_Wait" xml:space="preserve">What is found shows here when the look is done.</s:String>
+    <s:String x:Key="Turn_List" xml:space="preserve">Install list</s:String>
+    <s:String x:Key="Turn_Note" xml:space="preserve">Apps are installed from top to bottom. Drag any of them to its place.</s:String>
+    <s:String x:Key="Turn_First" xml:space="preserve">Install first</s:String>
+    <s:String x:Key="Turn_Remove" xml:space="preserve">Remove from the list</s:String>
+    <s:String x:Key="Turn_Drag" xml:space="preserve">Drag to change the order</s:String>
 </ResourceDictionary>

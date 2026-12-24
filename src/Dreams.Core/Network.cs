@@ -13,9 +13,13 @@ using Microsoft.Win32;
 
 namespace Dreams.Core
 {
+    /// <summary>What a server leaves out: nothing, harmful sites, advertisements, or also what is not for children.</summary>
+    public enum DnsKind { Open, Safe, Ads, Family }
+
     public sealed class DnsProvider
     {
         public string Id, Name;
+        public DnsKind Kind;
         public string[] V4, V6;
     }
 
@@ -52,9 +56,12 @@ namespace Dreams.Core
         {
             new DnsProvider { Id = "Cloudflare", Name = "Cloudflare", V4 = new[] { "1.1.1.1", "1.0.0.1" }, V6 = new[] { "2606:4700:4700::1111", "2606:4700:4700::1001" } },
             new DnsProvider { Id = "Google", Name = "Google", V4 = new[] { "8.8.8.8", "8.8.4.4" }, V6 = new[] { "2001:4860:4860::8888", "2001:4860:4860::8844" } },
-            new DnsProvider { Id = "Quad9", Name = "Quad9", V4 = new[] { "9.9.9.9", "149.112.112.112" }, V6 = new[] { "2620:fe::fe", "2620:fe::9" } },
-            new DnsProvider { Id = "OpenDNS", Name = "OpenDNS", V4 = new[] { "208.67.222.222", "208.67.220.220" }, V6 = new[] { "2620:119:35::35", "2620:119:53::53" } },
-            new DnsProvider { Id = "AdGuard", Name = "AdGuard", V4 = new[] { "94.140.14.14", "94.140.15.15" }, V6 = new[] { "2a10:50c0::ad1:ff", "2a10:50c0::ad2:ff" } },
+            new DnsProvider { Id = "Quad9", Name = "Quad9", Kind = DnsKind.Safe, V4 = new[] { "9.9.9.9", "149.112.112.112" }, V6 = new[] { "2620:fe::fe", "2620:fe::9" } },
+            new DnsProvider { Id = "OpenDNS", Name = "OpenDNS", Kind = DnsKind.Safe, V4 = new[] { "208.67.222.222", "208.67.220.220" }, V6 = new[] { "2620:119:35::35", "2620:119:53::53" } },
+            new DnsProvider { Id = "CloudflareSafe", Name = "Cloudflare Security", Kind = DnsKind.Safe, V4 = new[] { "1.1.1.2", "1.0.0.2" }, V6 = new[] { "2606:4700:4700::1112", "2606:4700:4700::1002" } },
+            new DnsProvider { Id = "AdGuard", Name = "AdGuard", Kind = DnsKind.Ads, V4 = new[] { "94.140.14.14", "94.140.15.15" }, V6 = new[] { "2a10:50c0::ad1:ff", "2a10:50c0::ad2:ff" } },
+            new DnsProvider { Id = "CloudflareFamily", Name = "Cloudflare Family", Kind = DnsKind.Family, V4 = new[] { "1.1.1.3", "1.0.0.3" }, V6 = new[] { "2606:4700:4700::1113", "2606:4700:4700::1003" } },
+            new DnsProvider { Id = "AdGuardFamily", Name = "AdGuard Family", Kind = DnsKind.Family, V4 = new[] { "94.140.14.15", "94.140.15.16" }, V6 = new[] { "2a10:50c0::bad1:ff", "2a10:50c0::bad2:ff" } },
         };
 
         // Replaced in tests

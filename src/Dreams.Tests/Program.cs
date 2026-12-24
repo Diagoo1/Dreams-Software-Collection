@@ -18,10 +18,9 @@ internal static class Program
         if (args.Length == 3 && args[0] == "--worker") return AdminWorker.Run(args[1], int.Parse(args[2]), me, "1.0.0");
         if (args.Length == 1 && args[0] == "--sleep") { Thread.Sleep(4000); return 0; }
 
-        // Plays winget, and an uninstaller, for the tests and for pictures of the window
-        if (args.Length > 2 && (args[0] == "install" || args[0] == "list")) { File.AppendAllText(me + ".log", string.Join(" ", args) + "\r\n"); Thread.Sleep(args[0] == "install" ? 600 : 50); Console.WriteLine(new string('x', 100000)); return FakeWinget(args[0], args[2]); }
+        // Plays winget for the tests and for pictures of the window
+        if (args.Length > 2 && (args[0] == "install" || args[0] == "list" || args[0] == "uninstall")) { File.AppendAllText(me + ".log", string.Join(" ", args) + "\r\n"); Thread.Sleep(args[0] == "install" ? 600 : 50); Console.WriteLine(new string('x', 100000)); return FakeWinget(args[0], args[2]); }
         if (args.Length > 2 && args[0] == "export") { File.WriteAllText(args[2], "{ \"Sources\": [ { \"Packages\": [ { \"PackageIdentifier\": \"7zip.7zip\" }, {\"PackageIdentifier\":\"Git.Git\"} ] } ] }"); return 1; }
-        if (args.Length == 2 && args[0] == "--fake-uninstall") { Thread.Sleep(500); Registry.CurrentUser.DeleteSubKeyTree(args[1]); return 0; }
 
         string root = Path.Combine(Path.GetTempPath(), "DreamsTest-" + Guid.NewGuid().ToString("N"));
         string key = @"Software\DreamsTest-" + Guid.NewGuid().ToString("N");
@@ -73,8 +72,10 @@ internal static class Program
 
             foreach (bool marks in new[] { true, false }) TestStartup(root, key, marks);
             TestTweaks(key);
-            TestCleaner(Path.Combine(root, "clean"));
-            TestPrograms(key, me);
+            TestCare();
+            TestHardware();
+            TestOffline(Path.Combine(root, "offline"));
+            TestCleaner(Path.Combine(root, "clean"), key);
             TestWinget(me, root);
             TestNetwork(key);
             TestHistory(Path.Combine(root, "history.txt"));
@@ -139,18 +140,27 @@ internal static class Program
     private static void Cmd(string line) { using (var p = Process.Start(new ProcessStartInfo("cmd.exe", "/c " + line) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true })) p.WaitForExit(); }
 
     /// <summary>Everything in a folder of its own; the real places are never given to the cleaner here, and neither is the real recycle bin.</summary>
-    private static void TestCleaner(string root)
+    private static void TestCleaner(string root, string key)
     {
         int binItems = 3;
         string running = "";
         var c = new Cleaner
         {
-            Local = root + @"\local", Windows = root + @"\windows", ProgramData = root + @"\data", IsRunning = n => n == running, WaitsForRestart = () => false,
+            Local = root + @"\local", Roaming = root + @"\roaming", TypedRoot = () => Registry.CurrentUser.CreateSubKey(key + @"\typed"), Windows = root + @"\windows", ProgramData = root + @"\data", IsRunning = n => n == running, WaitsForRestart = () => false,
             AskBin = () => new CleanResult { Files = binItems, Bytes = binItems * 10 }, EmptyBin = () => binItems = 0,
         };
         CleanResult Scan(string id) => c.Scan(Cleaner.Get(id));
         CleanResult Clean(string id) => c.Clean(Cleaner.Get(id));
         foreach (var job in Cleaner.All) if (job.Id != "Bin") { var r = c.Clean(job); if (r.Files + r.Left > 0 || r.Hidden) Check("clean: nothing there, " + job.Id, false); }
+
+        // What was typed, and the links to recent files
+        using (var k = Registry.CurrentUser.CreateSubKey(key + @"\typed\RunMRU")) { k.SetValue("a", "cmd"); k.SetValue("MRUList", "a"); }
+        using (var k = Registry.CurrentUser.CreateSubKey(key + @"\typed\TypedPaths")) k.SetValue("url1", "C:\\");
+        Check("clean: typed words are counted, then gone", Scan("Typed").Files == 2 && Clean("Typed").Files == 2 && Scan("Typed").Files == 0);
+        string link = Put(c.Roaming + @"\Microsoft\Windows\Recent\a.lnk"), pinned = Put(c.Roaming + @"\Microsoft\Windows\Recent\AutomaticDestinations\pin.bin");
+        Check("clean: recent links go, pinned ones stay", Clean("Recent").Files == 1 && !File.Exists(link) && File.Exists(pinned));
+        string page = Put(c.Roaming + @"\discord\Cache\Cache_Data\1"), login = Put(c.Roaming + @"\discord\Local Storage\login");
+        Check("clean: a program loses its copies, not its login", !c.Exists(Cleaner.Get("Slack")) && c.Exists(Cleaner.Get("Discord")) && Clean("Discord").Files == 1 && !File.Exists(page) && File.Exists(login));
 
         // Temp
         string temp = c.Local + @"\Temp", outside = Put(root + @"\outside\victim.txt"), outFolder = Path.GetDirectoryName(outside);
@@ -305,6 +315,7 @@ internal static class Program
         Check("winget: reads what is installed", here.Count == 2 && here.Contains("7zip.7zip") && here.Contains("git.git"));
         Check("winget: a real yes, and one that is not true", w.Install("VideoLAN.VLC", out int code) == InstallResult.Done && code == 0 && w.Install("Opera.Opera", out _) == InstallResult.Unsure);
         Check("winget: no network, and the user said no", w.Install("Google.Chrome", out code) == InstallResult.NoNetwork && (uint)code == 0x8A150107 && w.Install("Zoom.Zoom", out _) == InstallResult.Cancelled);
+        Check("winget: takes a program away", w.Remove("7zip.7zip", out code) == InstallResult.Done && w.Remove("Google.Chrome", out _) != InstallResult.Done && File.ReadAllText(exe + ".log").Contains("uninstall --id 7zip.7zip -e --source winget --silent"));
         string said = File.ReadAllText(exe + ".log");
         Check("winget: only its own source, exact names, and no terms of a source accepted", said.Contains("install --id VideoLAN.VLC -e --source winget") && !said.Contains("--accept-source"));
         Check("winget: an unknown code is a failure", Winget.Read(5) == InstallResult.Failed && Winget.Read(unchecked((int)0x8A150011)) == InstallResult.NotSafe);
@@ -313,37 +324,31 @@ internal static class Program
         Check("catalogue: every name once, nothing in it that a command line could misread, every site safe", Array.TrueForAll(Catalogue.All, c => ids.Add(c.Id) && System.Text.RegularExpressions.Regex.IsMatch(c.Id, @"^[A-Za-z0-9.+-]+$") && !c.Id.StartsWith("-") && c.Site.StartsWith("https://")));
     }
 
-    private static void TestPrograms(string key, string me)
-    {
-        const string list = @"\Software\Microsoft\Windows\CurrentVersion\Uninstall\";
-        string Place(bool machine, RegistryView view) => key + @"\programs\" + (machine ? "machine" + (view == RegistryView.Registry32 ? "32" : "") : "user");
-        var s = new Programs { Root = (machine, view) => Registry.CurrentUser.CreateSubKey(Place(machine, view)) };
-        void Put(string place, string name, params object[] values) { using (var k = Registry.CurrentUser.CreateSubKey(key + @"\programs\" + place + list + name)) for (int i = 0; i < values.Length; i += 2) k.SetValue((string)values[i], values[i + 1]); }
-        const string guid = "{12345678-1234-1234-1234-123456789ABC}";
-        Put("machine", "App", "DisplayName", " Zeta ", "UninstallString", "\"C:\\A b\\un.exe\" /x \"y z\"", "EstimatedSize", 2048, "InstallDate", "20260131", "DisplayIcon", "\"C:\\A b\\app.exe\",-3", "Publisher", "P", "DisplayVersion", "1.2");
-        Put("machine", guid, "DisplayName", "Msi", "WindowsInstaller", 1, "UninstallString", "MsiExec.exe /I" + guid, "InstallDate", "nonsense");
-        Put("machine32", "Old", "DisplayName", "Msi two", "UninstallString", "MsiExec.exe /I" + guid);
-        Put("user", "Mine", "DisplayName", "alpha", "UninstallString", "\"" + me + "\" --fake-uninstall \"" + key + @"\programs\user" + list + "Mine\"");
-        Put("machine", "Hidden", "DisplayName", "H", "UninstallString", "x.exe", "SystemComponent", 1);
-        Put("machine", "Part", "DisplayName", "H", "UninstallString", "x.exe", "ParentKeyName", "App");
-        Put("machine", "Kb", "DisplayName", "H", "UninstallString", "x.exe", "ReleaseType", "Security Update");
-        Put("machine", "Stuck", "DisplayName", "H"); Put("machine", "NoName", "UninstallString", "x.exe"); Put("machine", "Keep", "DisplayName", "H", "UninstallString", "x.exe", "NoRemove", 1);
-        var all = s.Read();
-        Check("programs: what Windows shows, by name", string.Join(",", all.ConvertAll(p => p.Name)) == "alpha,Msi,Msi two,Zeta");
-        var z = all[3];
-        Check("programs: all facts", z.File == @"C:\A b\un.exe" && z.Arguments == "/x \"y z\"" && z.Bytes == 2097152 && z.Date == new DateTime(2026, 1, 31) && z.IconFile == @"C:\A b\app.exe" && z.IconIndex == -3 && z.Publisher == "P" && z.Version == "1.2" && all[1].Date == null);
-        Check("programs: Windows Installer is told to remove, not to change", all[1].Arguments == "/x " + guid && all[2].Arguments == "/x" + guid && File.Exists(all[1].File) && all[2].File == all[1].File);
-        Check("programs: the uninstaller runs and the program goes", s.Exists(all[0].Id) && s.Remove(all[0], out _) && Until(() => !s.Exists(all[0].Id)) && s.Read().Count == 3);
-    }
-
     private static void TestTweaks(string key)
     {
         RegistryKey Root(bool machine) => Registry.CurrentUser.CreateSubKey(key + @"\tweaks\" + (machine ? "machine" : "user"));
-        var w7 = new Tweaks { Build = 7601, Root = Root };
+        var live = new System.Collections.Generic.Dictionary<string, object>();
+        foreach (var v in System.Linq.Enumerable.SelectMany(Tweaks.All, x => x.Values)) if (v.Live != null) live[v.Live] = v.Off;
+        live.Remove("service:Fax");       // not on this computer: its tweak must not be there
+        live.Remove("service:XboxGipSvc"); // one of four is missing: the others still count
+        Func<string, object> read = n => live.TryGetValue(n, out var x) ? x : null;
+        Action<string, object> write = (n, x) => { if (!live.ContainsKey(n)) throw new InvalidOperationException(); live[n] = x; };
+        foreach (var v in System.Linq.Enumerable.SelectMany(Tweaks.All, x => x.Values)) if (v.Live == null && (v.Path.StartsWith("\\") || v.Path.Contains("HKEY") || (v.Name == "" && v.OwnKey == null))) Check("tweaks: path of " + v.Name, false);
+        // Each Windows from 7 to 11 gets what it knows, and only that
+        string Ids(int build, bool home = false) => " " + string.Join(" ", System.Linq.Enumerable.Select(new Tweaks { Build = build, Home = home, Root = Root, ReadLive = read }.Fitting, x => x.Id)) + " ";
+        foreach (int b in new[] { 7601, 9200, 9600, 10240, 19045, 22000, 22631, 26100 }) Console.WriteLine("     Windows build " + b + ": " + (Ids(b).Split(' ').Length - 2) + " tweaks");
+        Check("tweaks: Windows 7 sees nothing of 10 and 11", !System.Text.RegularExpressions.Regex.IsMatch(Ids(7601), " (DarkMode|NoWidgets|HideNews|NoRecall|TaskbarLeft|NoEdgeBackground|NoSearchHighlights) ") && Ids(7601).Contains(" SmallTaskbar ") && Ids(7601).Contains(" CallVolume "));
+        Check("tweaks: what left with Windows 11 is only in 10", Ids(19045).Contains(" HideNews ") && Ids(19045).Contains(" HideMeetNow ") && !Ids(22000).Contains(" HideNews ") && !Ids(26100).Contains(" SmallTaskbar ") && Ids(22000).Contains(" HideChat ") && !Ids(22631).Contains(" HideChat "));
+        Check("tweaks: the Home edition is not offered what it does not obey", Ids(26100).Contains(" NoRecall ") && !Ids(26100, true).Contains(" NoRecall ") && !Ids(26100, true).Contains(" NoClickToDo "));
+        var w7 = new Tweaks { Build = 7601, Root = Root, ReadLive = read, WriteLive = write };
         int few = System.Linq.Enumerable.Count(w7.Fitting);
-        Check("tweaks: Windows 7 gets its own few (" + few + "), and refuses the rest", few >= 5 && few < 10 && Throws(() => w7.Set("ClassicMenu", true)));
-        var t = new Tweaks { Build = 26200, Root = Root };
+        Check("tweaks: Windows 7 gets its own few (" + few + "), and refuses the rest", few >= 20 && few < 50 && Throws(() => w7.Set("ClassicMenu", true)));
+        var t = new Tweaks { Build = 26200, Home = false, Root = Root, ReadLive = read, WriteLive = write };
+        Check("tweaks: only what this computer has", !System.Linq.Enumerable.Any(t.Fitting, x => x.Id == "SvcFax") && System.Linq.Enumerable.Any(t.Fitting, x => x.Id == "SvcXbox"));
+        Check("tweaks: labels on the taskbar not in the first Windows 11", !System.Linq.Enumerable.Any(new Tweaks { Build = 22621, Root = Root, ReadLive = read }.Fitting, x => x.Id == "TaskbarLabels") && System.Linq.Enumerable.Any(t.Fitting, x => x.Id == "TaskbarLabels"));
         string failed = "";
+        var ten = new Tweaks { Build = 19045, Root = Root, ReadLive = read, WriteLive = write };
+        foreach (var tweak in ten.Fitting) if (tweak.To < 22000) { string was = ten.Save(tweak.Id); ten.Set(tweak.Id, true); bool on = ten.IsOn(tweak); ten.Set(tweak.Id, false); if (!on || ten.IsOn(tweak)) failed += " ten:" + tweak.Id; ten.Restore(tweak.Id, was); if (ten.Save(tweak.Id) != was) failed += " tenback:" + tweak.Id; }
         foreach (var tweak in t.Fitting)
         {
             // From nothing, from the default of Windows, and from something else that a person has set
@@ -352,6 +357,7 @@ internal static class Program
                 using (var root = Root(tweak.Machine))
                     foreach (var v in tweak.Values)
                     {
+                        if (v.Live != null) { if (live.ContainsKey(v.Live)) live[v.Live] = start == 2 && v.On is int ? 3 : v.Off; continue; }
                         if (start == 0) { using (var k = root.OpenSubKey(v.Path, true)) k?.DeleteValue(v.Name, false); if (v.OwnKey != null) root.DeleteSubKeyTree(v.OwnKey, false); continue; }
                         object put = start == 1 ? v.Off : v.On is int ? (object)7 : "x|%y";
                         if (put != null) using (var k = root.CreateSubKey(v.Path)) k.SetValue(v.Name, put);
@@ -374,6 +380,61 @@ internal static class Program
         Check("tweaks: broken saved text is refused", Throws(() => t.Restore("LongPaths", "")) && Throws(() => t.Restore("LongPaths", "d1|d2")) && Throws(() => t.Restore("LongPaths", "q1")));
         var ids = new System.Collections.Generic.HashSet<string>();
         Check("tweaks: every name once", Array.TrueForAll(Tweaks.All, x => ids.Add(x.Id)));
+    }
+
+    private static void TestOffline(string folder)
+    {
+        var o = new Offline(folder + @"\Programs");
+        Check("offline: nothing before the folders are made", !o.IsHere && o.Read().Count == 0);
+        o.Create();
+        Check("offline: twelve folders and a page of help", Directory.GetDirectories(o.Root).Length == 12 && File.Exists(o.Root + @"\README.txt"));
+        File.WriteAllText(o.Root + @"\Media\Player.exe", "MZ ... Nullsoft.NSIS.exehead");
+        File.WriteAllText(o.Root + @"\Media\Notes.txt", "no");
+        File.WriteAllText(o.Root + @"\Office\Writer.msi", "x");
+        Directory.CreateDirectory(o.Root + @"\Design\Big Draw");
+        File.WriteAllText(o.Root + @"\Design\Big Draw\a-helper.exe", "MZ");
+        File.WriteAllText(o.Root + @"\Design\Big Draw\Setup.exe", "MZ This installation was built with Inno Setup.");
+        Directory.CreateDirectory(o.Root + @"\My own");
+        File.WriteAllText(o.Root + @"\My own\Quiet.exe", "MZ");
+        File.WriteAllText(o.Root + @"\My own\Odd.exe", "MZ");
+        File.WriteAllText(o.Root + @"\My own\Odd.args.txt", "--quiet  \r\nsecond line");
+        var all = o.Read();
+        Setup Get(string name) => all.Find(x => x.Name == name);
+        Check("offline: each program once, in its folder", all.Count == 5 && Get("Big Draw").File.EndsWith("Setup.exe") && Get("Quiet").Category == "My own");
+        Check("offline: knows how to keep each kind silent", Get("Player").Arguments == "/S" && Get("Writer").Arguments.Contains("/qn") && Get("Big Draw").Kind == SetupKind.Inno && Get("Quiet").Arguments == "" && Get("Odd").Arguments == "--quiet");
+        string cmd = o.Root + @"\My own\Real.exe";
+        File.Copy(Environment.SystemDirectory + @"\cmd.exe", cmd);
+        File.WriteAllText(o.Root + @"\My own\Real.args.txt", "/c exit 3010");
+        string Page(string tag, string date) => "{\"tag_name\":\"" + tag + "\",\"published_at\": \"" + date + "\"}";
+        Check("update: a newer one is found", Release.Read(Page("v1.01", "2027-02-01T10:00:00Z"), "1.00 Preview 1")?.Version == "1.01");
+        Check("update: the old V3 and the same one are not newer", Release.Read(Page("V3.0.0", "2025-10-01T10:00:00Z"), "1.00") == null && Release.Read(Page("1.00", "2027-02-01T10:00:00Z"), "1.00") == null);
+        Check("offline: runs to the end and gives the code", Offline.Run(cmd) == 3010 && Offline.Read(3010) == InstallResult.Restart && Offline.Read(5) == InstallResult.Failed);
+        Check("offline: runs only installers with a full path", Throws(() => Offline.Run("Real.exe")) && Throws(() => Offline.Run(o.Root + @"\Media\Notes.txt")));
+    }
+
+    private static void TestCare()
+    {
+        var old = new Care { Build = 7601 }; var eight = new Care { Build = 9600 };
+        Check("care: Windows 7 has only the check of its files", !old.Fits(CareJob.Components) && !old.Fits(CareJob.Drives) && old.Fits(CareJob.Repair) && old.Steps(CareJob.Repair).Length == 1 && eight.Steps(CareJob.Repair).Length == 2);
+        Check("care: takes only its own names", Throws(() => old.Begin("Components")) && Throws(() => eight.Begin("7")) && Throws(() => eight.Begin("cmd")));
+        Check("care: reads how far a tool is", Care.Percent("[===   20.5%  ]\r[==== 43.0% ]") == 43 && Care.Percent("Verification 7% complete.") == 7 && Care.Percent("none") == null);
+        string End(string first, string second)
+        {
+            var c = new Care { Build = 9600, Commands = j => new[] { ("cmd.exe", "/c " + first), ("cmd.exe", "/c " + second) } };
+            c.Begin("Repair"); bool busy = Throws(() => c.Begin("Repair")); c.Wait(); return busy ? c.Look() : "not busy";
+        }
+        Check("care: done, restart and failure are told apart, and one job at a time", End("ping -n 2 127.0.0.1", "echo 100%") == "d" && End("exit 3010", "ping -n 2 127.0.0.1") == "s" && End("exit 87", "ping -n 2 127.0.0.1") == "f 87");
+        Console.WriteLine("     restart waiting: " + Care.RestartWaiting());
+    }
+
+    private static void TestHardware()
+    {
+        var h = Hardware.Read();
+        Check("hardware: cores, screen and Windows are known (" + h.Cores + "/" + h.Threads + ", " + h.Width + "x" + h.Height + "@" + h.Hertz + " " + h.Bits + " bit, " + h.Cards.Count + " cards, licence " + Hardware.IsGenuine() + ")", h.Cores > 0 && h.Cores <= h.Threads && h.Width >= 640 && h.Height >= 480 && h.Version.Length > 3);
+        Check("hardware: memory of the first card " + (h.Cards.Count > 0 ? h.Cards[0].Bytes >> 20 : 0) + " MB, serials read " + (h.BiosSerial.Length > 0) + "/" + (h.BoardSerial.Length > 0), true);
+        using (var w = new Warmth()) { int b = w.Board(); Thread.Sleep(50); Check("hardware: warmth board " + b + ", cards " + string.Join(",", Warmth.Graphics().Values), true); }
+        Check("hardware: services counted " + Hardware.RunningServices(), Hardware.RunningServices() > 5);
+        foreach (string live in new[] { "hibernate", "plan", "windowed", "service:Spooler" }) Console.WriteLine("     " + live + " = " + (Tweaks.Real.ReadLive(live) ?? "not here"));
     }
 
     private static void TestHistory(string file)

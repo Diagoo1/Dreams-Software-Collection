@@ -42,14 +42,44 @@ namespace Dreams
             Menu.OpennessChanged += FollowMenu;
             Fit(new Size(Width, Height), true);
             string start = Program.Option("--page");
-            Menu.SelectedItem = start == "settings" ? SettingsItem : start == "startup" ? StartupItem : start == "clean" ? CleanItem : start == "apps" ? AppsItem : start == "tweaks" ? TweaksItem : start == "network" ? NetworkItem : start == "history" ? HistoryItem : HomeItem;
+            Menu.SelectedItem = start == "settings" ? SettingsItem : start == "about" ? AboutItem : start == "clean" ? CleanItem : start == "store" ? StoreItem : start == "offline" ? OfflineItem : start == "tweaks" ? TweaksItem : start == "network" ? NetworkItem : start == "history" ? HistoryItem : HomeItem;
             SizeChanged += (s, e) => Fit(e.NewSize, false);
             StateChanged += (s, e) => FitScreen();
-            Activated += (s, e) => Header.Opacity = 1;
+            SayLine();
+            Look.LanguageChanged += SayLine;
+            Topmost = Settings.OnTop;
+            ShowButtons();
+            Look.ColorsChanged += ShowButtons;
+            Activated += (s, e) => { Header.Opacity = 1; ShowDisk(); };
+            Look.LanguageChanged += ShowDisk;
+            SizeChanged += (s, e) => ShowRoom();
             Deactivated += (s, e) => Header.Opacity = 0.6;
             // The other pages are made ready one by one while nothing else happens, so opening one does not stop the motion
-            ContentRendered += (s, e) => Prepare(new System.Collections.Generic.Queue<object>(new object[] { SettingsItem, CleanItem, AppsItem, StartupItem, TweaksItem, NetworkItem, HistoryItem }));
+            Seen += () => Prepare(new System.Collections.Generic.Queue<object>(new object[] { CleanItem, StoreItem, TweaksItem, OfflineItem, NetworkItem, SettingsItem, HistoryItem, AboutItem }));
         }
+
+        /// <summary>In a low window the entries need the room more than the card does.</summary>
+        private void ShowRoom()
+        {
+            var seen = ActualHeight / _zoom.ScaleY >= 750 ? Visibility.Visible : Visibility.Collapsed;
+            if (MenuDisk.Visibility != seen) MenuDisk.Visibility = seen;
+        }
+
+        internal void ShowDisk()
+        {
+            try
+            {
+                var disk = SystemInfo.SystemDisk();
+                double full = 100.0 * disk.Used / Math.Max(1, disk.Total);
+                MenuDiskName.Text = Look.Text("Home_Disk", "\u200E" + disk.Name + "\u200E");
+                MenuDiskFree.Text = Look.Text("Clean_Free", Look.Size((long)(disk.Total - disk.Used)));
+                MenuDiskBar.Hue = full >= 90 ? Hue.Amber : Hue.Accent;
+                MenuDiskBar.Show(full);
+                System.Windows.Automation.AutomationProperties.SetName(MenuDisk, MenuDiskName.Text + " " + MenuDiskFree.Text);
+            }
+            catch (System.IO.IOException ex) { Log.Error("Disk", ex); }
+        }
+        private void MenuDisk_Click(object sender, RoutedEventArgs e) => Menu.SelectedItem = CleanItem;
 
         private void Prepare(System.Collections.Generic.Queue<object> items) => Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() =>
         {
@@ -69,7 +99,7 @@ namespace Dreams
         private FrameworkElement PageOf(object item)
         {
             if (_pages.TryGetValue(item, out var page)) return page;
-            page = item == SettingsItem ? new SettingsPage() : item == StartupItem ? new StartupPage() : item == CleanItem ? new CleanPage() : item == AppsItem ? new AppsPage() : item == TweaksItem ? new TweaksPage() : item == NetworkItem ? new NetworkPage() : item == HistoryItem ? (FrameworkElement)new HistoryPage() : new HomePage();
+            page = item == SettingsItem ? new SettingsPage() : item == AboutItem ? new AboutPage() : item == CleanItem ? new CleanPage() : item == StoreItem ? new StorePage() : item == OfflineItem ? new OfflinePage() : item == TweaksItem ? new TweaksPage() : item == NetworkItem ? new NetworkPage() : item == HistoryItem ? (FrameworkElement)new HistoryPage() : new HomePage();
             ((IPage)page).Sheet.Margin = _room;
             if (item != HomeItem) page.Visibility = Visibility.Collapsed;
             Pages.Children.Add(page);
@@ -89,8 +119,10 @@ namespace Dreams
                 _zoom.ScaleX = _zoom.ScaleY = zoom;
                 WindowChrome.GetWindowChrome(this).CaptionHeight = 52 * zoom;
             }
+            Look.Zoom = zoom;
             Look.Scale = zoom * (PresentationSource.FromVisual(this)?.CompositionTarget.TransformToDevice.M11 ?? 1);
             bool wide = window.Width / zoom >= RoomForMenu;
+            Look.SetRoom(window.Width / zoom - SideMenu.Narrow - (wide ? SideMenu.Slide : 0) - 64);
             if (wide == _wide && !first) return;
             _wide = wide;
             Fold(!wide || Settings.MenuFolded, false);
@@ -115,7 +147,7 @@ namespace Dreams
             void Room()
             {
                 _room = new Thickness(_wide && !fold ? SideMenu.Slide : 0, 0, 0, 0);
-                foreach (var page in _pages.Values) ((IPage)page).Sheet.Margin = _room;
+                ((IPage)_page).Sheet.Margin = _room; // the hidden pages take it when they show: laying them all out here held the motion back
             }
             _from = Menu.Openness;
             if (move && _wide && Look.CanMove) Flow.Begin(_page, Room);
@@ -131,6 +163,7 @@ namespace Dreams
             double open = Menu.Openness, to = Menu.IsOpen ? 1 : 0;
             _cover.X = -Look.Pixel(SideMenu.Slide * (1 - open));
             _coverBody.X = -_cover.X;
+            MenuLine.ScaleX = 1 - 0.45 * open; // three lines while it is closed, two and a half while it is open
             Flow.Step(to == _from || open == to ? 1 : (open - _from) / (to - _from));
             Shade.Opacity = _wide ? 0 : open;
             Shade.IsHitTestVisible = !_wide && Menu.IsOpen;
@@ -146,11 +179,16 @@ namespace Dreams
             Flow.Step(1);
             _page.Visibility = Visibility.Collapsed;
             _page = page;
+            SayLine();
+            ((IPage)page).Sheet.Margin = _room;
             page.Visibility = Visibility.Visible;
             Look.Watch(180);
             Look.Enter(page);
             if (!_wide) Fold(true, true);
         }
+
+        /// <summary>The line in the header speaks about the page that is open.</summary>
+        private void SayLine() => Line.Say("Say_" + ((FrameworkElement)Menu.SelectedItem).Name.Replace("Item", ""));
 
         private void MenuButton_Click(object sender, RoutedEventArgs e)
         {
@@ -158,6 +196,27 @@ namespace Dreams
             if (_wide) Settings.MenuFolded = !Menu.IsOpen;
         }
 
+        /// <summary>Another page of the app, by the name of its entry in the menu.</summary>
+        internal void Open(string entry) { Menu.SelectedItem = FindName(entry); }
+        /// <summary>Settings has a switch for it too.</summary>
+        internal void KeepOnTop(bool on)
+        {
+            Settings.OnTop = Topmost = on;
+            // WPF alone writes it down but does not always tell Windows
+            SetWindowPos(new WindowInteropHelper(this).Handle, (IntPtr)(on ? -1 : -2), 0, 0, 0, 0, 0x13);
+            ShowButtons();
+        }
+        [DllImport("user32.dll")] private static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
+
+        private void ShowButtons()
+        {
+            PinButton.IsOn = Settings.OnTop;
+            PinButton.Icon = Settings.OnTop ? iNKORE.UI.WPF.Modern.Common.IconKeys.SegoeFluentIcons.Pinned : iNKORE.UI.WPF.Modern.Common.IconKeys.SegoeFluentIcons.Pin;
+            ThemeButton.Icon = Look.IsDark ? iNKORE.UI.WPF.Modern.Common.IconKeys.SegoeFluentIcons.Brightness : iNKORE.UI.WPF.Modern.Common.IconKeys.SegoeFluentIcons.QuietHours;
+        }
+
+        private void Pin_Click(object sender, RoutedEventArgs e) => KeepOnTop(!Settings.OnTop);
+        private void Theme_Click(object sender, RoutedEventArgs e) => Look.SetTheme(Settings.Theme = Look.IsDark ? "light" : "dark");
         private void Minimize_Click(object sender, RoutedEventArgs e) => SystemCommands.MinimizeWindow(this);
         private void Maximize_Click(object sender, RoutedEventArgs e) { if (WindowState == WindowState.Maximized) SystemCommands.RestoreWindow(this); else SystemCommands.MaximizeWindow(this); }
         private void Close_Click(object sender, RoutedEventArgs e) => Close();
@@ -167,9 +226,51 @@ namespace Dreams
             base.OnSourceInitialized(e);
             var source = (HwndSource)PresentationSource.FromVisual(this);
             source.CompositionTarget.BackgroundColor = ((SolidColorBrush)FindResource("WindowBrush")).Color; // no white flash before the first frame
-            iNKORE.UI.WPF.Modern.ThemeManager.Current.ActualApplicationThemeChanged += (s, a) => source.CompositionTarget.BackgroundColor = ((SolidColorBrush)FindResource("WindowBrush")).Color;
+            Look.ColorsChanged += () => source.CompositionTarget.BackgroundColor = ((SolidColorBrush)FindResource("WindowBrush")).Color;
             source.AddHook(Messages);
+            HideUntilDrawn(source.Handle);
         }
+
+        private bool _drawn;
+        /// <summary>The window is on the screen with its first picture.</summary>
+        private event Action Seen;
+        /// <summary>
+        /// Windows shows a window before anything is drawn in it, and that empty moment is white. So the window stays unseen until its first picture is there.
+        /// Windows 7 cannot hide it that way; there the empty window has at least the colour of the app.
+        /// </summary>
+        private void HideUntilDrawn(IntPtr handle)
+        {
+            int on = 1, off = 0;
+            bool hidden = Environment.OSVersion.Version >= new Version(6, 2) && DwmSetWindowAttribute(handle, Cloak, ref on, 4) == 0;
+            void Show()
+            {
+                if (_drawn) return;
+                _drawn = true;
+#if MEASURE
+                Program.Mark("seen", true);
+#endif
+                if (hidden) DwmSetWindowAttribute(handle, Cloak, ref off, 4);
+                Seen?.Invoke();
+            }
+            ContentRendered += (s, e) =>
+            {
+                // The first picture is on its way to the screen; two frames later it has arrived
+                int frames = 0;
+                EventHandler tick = null;
+                tick = (a, b) => { if (++frames < 3) return; CompositionTarget.Rendering -= tick; Show(); };
+                CompositionTarget.Rendering += tick;
+            };
+            // Whatever happens, a window that nobody can see must not remain
+            var late = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
+            late.Tick += (s, e) => { late.Stop(); Show(); };
+            late.Start();
+        }
+        private const int Cloak = 13;
+        [DllImport("dwmapi.dll")] private static extern int DwmSetWindowAttribute(IntPtr window, int what, ref int value, int size);
+        [DllImport("user32.dll")] private static extern bool GetClientRect(IntPtr window, out Rect4 rect);
+        [DllImport("user32.dll")] private static extern int FillRect(IntPtr dc, ref Rect4 rect, IntPtr brush);
+        [DllImport("gdi32.dll")] private static extern IntPtr CreateSolidBrush(int color);
+        [DllImport("gdi32.dll")] private static extern bool DeleteObject(IntPtr thing);
 
         /// <summary>Windows makes a maximised window larger than the screen by its hidden edges. This much of it must stay empty.</summary>
         private void FitScreen()
@@ -192,11 +293,20 @@ namespace Dreams
         /// <summary>Windows 11 shows its window layouts over the middle button only if it is told that the button is there.</summary>
         private IntPtr Messages(IntPtr window, int message, IntPtr w, IntPtr l, ref bool handled)
         {
+            if (message == 0x14 && !_drawn && GetClientRect(window, out Rect4 all)) // the ground, before the first picture
+            {
+                Color c = ((SolidColorBrush)FindResource("WindowBrush")).Color;
+                IntPtr brush = CreateSolidBrush(c.R | c.G << 8 | c.B << 16);
+                FillRect(w, ref all, brush);
+                DeleteObject(brush);
+                handled = true;
+                return (IntPtr)1;
+            }
             const int HitTest = 0x84, Moved = 0xA0, Down = 0xA1, Up = 0xA2, Left = 0x2A2, OnMaximize = 9;
             if (message == HitTest && Environment.OSVersion.Version.Build >= 22000)
             {
-                var point = PointFromScreen(new Point(unchecked((short)(long)l), unchecked((short)((long)l >> 16))));
-                bool on = InputHitTest(point) is DependencyObject hit && (hit == MaximizeButton || MaximizeButton.IsAncestorOf(hit));
+                // The place alone answers it. Asking what stands there gave a word of a text at times, which is no picture on the screen, and the app fell
+                bool on = PresentationSource.FromVisual(MaximizeButton) != null && new Rect(MaximizeButton.RenderSize).Contains(MaximizeButton.PointFromScreen(new Point(unchecked((short)(long)l), unchecked((short)((long)l >> 16)))));
                 MaximizeButton.Hot = on;
                 if (on) { handled = true; return (IntPtr)OnMaximize; }
             }
@@ -346,11 +456,27 @@ namespace Dreams
         internal System.Threading.Tasks.Task Say(string title, string text) =>
             Ask(title, text.Length == 0 ? null : new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap }, Look.Text("Close"), "AccentButtonStyle", null);
 
+        /// <summary>What was chosen, one under the other, before anything is done; each can still be taken out, and an empty list closes itself.</summary>
+        internal System.Threading.Tasks.Task<bool> Review(string title, string note, StepList list, string main, string style, Func<string> total = null, bool asks = true)
+        {
+            var words = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 14) };
+            words.SetResourceReference(StyleProperty, "Muted");
+            void Say() => words.Text = total == null ? note : total() + " " + note;
+            Say();
+            list.Changed += Say;
+            list.Emptied += () => CloseAsk();
+            return Ask(title, new StackPanel { Children = { words, new ScrollViewer { MaxHeight = 340, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = list } } }, main, style, asks ? Look.Text("Cancel") : null);
+        }
+
+        /// <summary>Closes the open question with "no".</summary>
+        internal Action CloseAsk { get; private set; }
+
         /// <summary>The one question window of the app: buttons as wide as their words, at the end, the main one last. Esc is always "no".</summary>
         internal async System.Threading.Tasks.Task<bool> Ask(string title, UIElement body, string main, string style, string cancel, Control first = null)
         {
             bool yes = false;
             var dialog = new ContentDialog { Owner = this, FlowDirection = Look.Direction, IsShadowEnabled = false, CornerRadius = new CornerRadius(16), BorderThickness = new Thickness(0) };
+            Look.Letters(dialog);
             var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 24, 0, 0) };
             var content = new StackPanel { MinWidth = 360, MaxWidth = 480, LayoutTransform = _zoom };
             content.Children.Add(new TextBlock { Text = title, FontSize = 19, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10) });
@@ -364,11 +490,12 @@ namespace Dreams
             }
             var go = new Button { Content = main, IsCancel = cancel == null, IsDefault = first != null, Padding = new Thickness(18, 8, 18, 8) };
             go.SetResourceReference(StyleProperty, style);
-            System.Windows.Automation.AutomationProperties.SetAutomationId(go, "AskGo");
+            System.Windows.Automation.AutomationProperties.SetAutomationId(go, cancel == null ? "AskClose" : "AskGo");
             go.Click += (s, e) => { yes = true; dialog.Hide(); };
             buttons.Children.Add(go);
             content.Children.Add(buttons);
             dialog.Content = content;
+            CloseAsk = dialog.Hide;
             await dialog.ShowAsync();
             return yes;
         }

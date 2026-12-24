@@ -1,30 +1,46 @@
 <UserControl x:Class="Dreams.Views.TweaksPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:Dreams.Controls" xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern">
-    <Grid>
+    <Grid x:Name="Sheet">
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition /></Grid.RowDefinitions>
-        <!-- The name and the buttons stay while the list moves under them; they take the same room as the list -->
-        <Grid Margin="{Binding Margin, ElementName=Sheet}">
-            <Grid Margin="32,28,32,12" MaxWidth="1400">
-                <DockPanel>
-                    <Grid DockPanel.Dock="Right" c:Flow.Part="True" VerticalAlignment="Center">
-                        <TextBox x:Name="Search" Width="240" ui:ControlHelper.PlaceholderText="{DynamicResource Tweaks_Search}" AutomationProperties.Name="{DynamicResource Tweaks_Search}" TextChanged="Search_Changed" />
+        <StackPanel Margin="32,24,32,6" MaxWidth="1760">
+            <c:PageHead x:Name="Head" Title="{DynamicResource Menu_Tweaks}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBox x:Name="Search" Tag="Search" Width="260" VerticalAlignment="Center" ui:ControlHelper.PlaceholderText="{DynamicResource Tweaks_Search}" AutomationProperties.Name="{DynamicResource Tweaks_Search}" TextChanged="Search_Changed" />
+                    <Grid Margin="10,0,0,0">
+                        <Button x:Name="FilterButton" Style="{StaticResource RoundButton}" Width="36" Height="36" ToolTip="{DynamicResource Tweaks_Advice}" AutomationProperties.Name="{DynamicResource Tweaks_Advice}" Click="Filter_Click"><ui:FontIcon Icon="{x:Static ui:SegoeFluentIcons.Filter}" FontSize="16" /></Button>
+                        <!-- Something is left out of the list now -->
+                        <Ellipse x:Name="FilterDot" Width="10" Height="10" Fill="{DynamicResource BrandBrush}" HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False" Visibility="Collapsed" />
                     </Grid>
-                    <StackPanel>
-                        <TextBlock Text="{DynamicResource Menu_Tweaks}" c:Flow.Part="True" FontSize="30" FontWeight="Bold" />
-                        <TextBlock x:Name="Summary" c:Flow.Part="True" Style="{StaticResource Muted}" Margin="0,4,12,0" />
-                    </StackPanel>
-                </DockPanel>
-            </Grid>
-        </Grid>
-    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-        <Grid x:Name="Sheet">
-            <StackPanel Margin="32,0,32,28" MaxWidth="1400">
-                <c:RowCard x:Name="ExplorerCard" Visibility="Collapsed" Margin="0,8,0,0" Icon="{x:Static ui:SegoeFluentIcons.Refresh}" Header="{DynamicResource Tweaks_Explorer}" Description="{DynamicResource Tweaks_ExplorerText}">
-                    <Button Content="{DynamicResource Tweaks_ExplorerButton}" Style="{DynamicResource AccentButtonStyle}" Click="Explorer_Click" />
-                </c:RowCard>
+                </StackPanel>
+            </c:PageHead>
+            <c:Tabs x:Name="Sections" Shape="Chips" Margin="0,18,0,8" />
+        </StackPanel>
+        <ScrollViewer x:Name="Scroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="32,6,32,112" MaxWidth="1760">
+                <c:Card x:Name="Summary" Padding="18,14,20,14">
+                    <DockPanel>
+                        <Grid DockPanel.Dock="Left" Width="62" Height="62" Margin="0,0,18,0">
+                            <c:Donut x:Name="OnRing" Thickness="6" />
+                            <TextBlock x:Name="OnPercent" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                        <Button x:Name="BestButton" DockPanel.Dock="Right" c:Flow.Part="True" Style="{DynamicResource AccentButtonStyle}" VerticalAlignment="Center" Margin="16,0,0,0" Content="{DynamicResource Tweaks_Best}" Click="Best_Click" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="OnText" FontSize="18" FontWeight="Bold" />
+                            <TextBlock x:Name="LeftText" Style="{StaticResource Muted}" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </DockPanel>
+                </c:Card>
                 <StackPanel x:Name="List" />
                 <TextBlock x:Name="Nothing" Text="{DynamicResource Tweaks_Nothing}" Style="{StaticResource Muted}" Visibility="Collapsed" Margin="2,24" />
             </StackPanel>
+        </ScrollViewer>
+        <!-- What is chosen waits here; nothing is changed before it has been looked at -->
+        <Grid x:Name="Foot" Grid.Row="1" VerticalAlignment="Bottom">
+            <Border Background="{DynamicResource FootFadeBrush}" Opacity="{Binding Opacity, ElementName=Job}" IsHitTestVisible="False" />
+            <c:JobPanel x:Name="Job" Margin="32,30,32,18" MaxWidth="1760">
+                <Button x:Name="BackButton" Margin="0,0,8,0" Click="Back_Click" />
+                <Button x:Name="ExplorerButton" Content="{DynamicResource Tweaks_Explorer}" Margin="0,0,8,0" Click="Explorer_Click" />
+                <Button x:Name="ReviewButton" Style="{DynamicResource AccentButtonStyle}" Click="Review_Click" />
+            </c:JobPanel>
         </Grid>
-    </ScrollViewer>
     </Grid>
 </UserControl>

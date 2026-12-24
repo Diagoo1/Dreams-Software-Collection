@@ -7,7 +7,7 @@ using System.Windows.Media;
 namespace Dreams.Controls
 {
     /// <summary>
-    /// An on-off switch that asks before it changes: it moves at once, and goes back if the change did not happen.
+    /// An on-off switch. With "Asked" the change happens at once, and the switch goes back if it did not; with "Turned" it only says what is wanted.
     /// Two grounds and one knob, so dozens of them on a page weigh next to nothing.
     /// </summary>
     public sealed class Switch : ToggleButton
@@ -20,6 +20,8 @@ namespace Dreams.Controls
         public bool IsOn { get; private set; }
         /// <summary>Does the work and says whether it is done.</summary>
         public Func<bool, Task<bool>> Asked;
+        /// <summary>It was turned, and that is all: the work comes later.</summary>
+        public Action Turned;
 
         /// <summary>Shows a state that was read, without asking.</summary>
         public void Show(bool on) { if (_busy) return; IsOn = on; IsChecked = on; Draw(false); }
@@ -31,6 +33,7 @@ namespace Dreams.Controls
             base.OnToggle();
             bool on = IsChecked == true;
             Draw(true);
+            if (Turned != null) { IsOn = on; Turned(); return; }
             _busy = true;
             bool done = false;
             try { done = Asked != null && await Asked(on); }

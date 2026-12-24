@@ -11,7 +11,7 @@ using Microsoft.Win32.SafeHandles;
 
 namespace Dreams.Core
 {
-    public enum CleanSection { Windows, Browsers, Yours }
+    public enum CleanSection { Windows, Browsers, Programs, Games, Privacy, Yours }
 
     /// <summary>One folder. Only what is in it can go, never the folder itself.</summary>
     public sealed class CleanPlace
@@ -62,7 +62,7 @@ namespace Dreams.Core
             new CleanJob { Id = "Temp", Suggested = true, Places = c => new[] { new CleanPlace { Folder = c.Local + @"\Temp", Age = Day, Whole = true } } },
             new CleanJob { Id = "Crashes", Suggested = true, Places = c => new[] { In(c.Local + @"\CrashDumps", "*.dmp"), In(c.Local + @"\Microsoft\Windows\WER\ReportArchive"), In(c.Local + @"\Microsoft\Windows\WER\ReportQueue") } },
             new CleanJob { Id = "Thumbnails", Places = c => new[] { Flat(c.Local + @"\Microsoft\Windows\Explorer", "thumbcache_*.db"), Flat(c.Local + @"\Microsoft\Windows\Explorer", "iconcache_*.db") } },
-            new CleanJob { Id = "Shaders", Places = c => new[] { In(c.Local + @"\D3DSCache"), In(c.Local + @"\NVIDIA\DXCache"), In(c.Local + @"\NVIDIA\GLCache"), In(c.Local + @"\AMD\DxCache"), In(c.Local + @"\AMD\DxcCache") } },
+            new CleanJob { Id = "Shaders", Section = CleanSection.Games, Places = c => new[] { In(c.Local + @"\D3DSCache"), In(c.Local + @"\NVIDIA\DXCache"), In(c.Local + @"\NVIDIA\GLCache"), In(c.Local + @"\AMD\DxCache"), In(c.Local + @"\AMD\DxcCache") } },
             new CleanJob { Id = "WindowsTemp", Machine = true, Suggested = true, Places = c => new[] { new CleanPlace { Folder = c.Windows + @"\Temp", Age = Day, Whole = true } } },
             new CleanJob { Id = "Updates", Machine = true, Places = c => new[] { new CleanPlace { Folder = c.Windows + @"\SoftwareDistribution\Download", Age = TimeSpan.FromDays(10), Whole = true } } },
             new CleanJob { Id = "Reports", Machine = true, Suggested = true, Places = c => new[] { Flat(c.Windows, "MEMORY.DMP"), In(c.Windows + @"\Minidump", "*.dmp"), In(c.Windows + @"\LiveKernelReports", "*.dmp"), Flat(c.Windows + @"\Logs\CBS", "CbsPersist_*"), In(c.ProgramData + @"\Microsoft\Windows\WER\ReportArchive"), In(c.ProgramData + @"\Microsoft\Windows\WER\ReportQueue") } },
@@ -74,6 +74,16 @@ namespace Dreams.Core
             Browser("Opera", "Opera", "opera", c => c.Local + @"\Opera Software"),
             new CleanJob { Id = "Firefox", Section = CleanSection.Browsers, Program = "Mozilla Firefox", Process = "firefox", Places = c => Below(c.Local + @"\Mozilla\Firefox\Profiles").Select(p => In(p + @"\cache2")) },
 
+            Program("Discord", "Discord", "discord", c => Chromium(c.Roaming + @"\discord")),
+            Program("Slack", "Slack", "slack", c => Chromium(c.Roaming + @"\Slack")),
+            Program("TeamsOld", "Microsoft Teams", "teams", c => Chromium(c.Roaming + @"\Microsoft\Teams")),
+            Program("Code", "Visual Studio Code", "code", c => Chromium(c.Roaming + @"\Code").Concat(new[] { In(c.Roaming + @"\Code\CachedData"), In(c.Roaming + @"\Code\CachedExtensionVSIXs") })),
+            Program("Acrobat", "Adobe Acrobat", "acrobat", c => Below(c.Local + @"\Adobe\Acrobat").Select(p => In(p + @"\Cache"))),
+            Game("Steam", "Steam", "steam", c => new[] { In(c.Local + @"\Steam\htmlcache") }),
+            Game("Epic", "Epic Games", "EpicGamesLauncher", c => Below(c.Local + @"\EpicGamesLauncher\Saved").Where(p => Path.GetFileName(p).StartsWith("webcache", StringComparison.OrdinalIgnoreCase)).Select(p => In(p))),
+
+            new CleanJob { Id = "Recent", Section = CleanSection.Privacy, Places = c => new[] { Flat(c.Roaming + @"\Microsoft\Windows\Recent", "*.lnk") } },
+            new CleanJob { Id = "Typed", Section = CleanSection.Privacy },
             new CleanJob { Id = "Bin", Section = CleanSection.Yours },
         };
 
@@ -85,6 +95,11 @@ namespace Dreams.Core
             Places = c => Below(data(c)).SelectMany(p => new[] { In(p + @"\Cache"), In(p + @"\Code Cache"), In(p + @"\GPUCache") }),
         };
 
+        private static CleanJob Program(string id, string name, string process, Func<Cleaner, IEnumerable<CleanPlace>> places) => new CleanJob { Id = id, Section = CleanSection.Programs, Program = name, Process = process, Places = places };
+        private static CleanJob Game(string id, string name, string process, Func<Cleaner, IEnumerable<CleanPlace>> places) { var job = Program(id, name, process, places); job.Section = CleanSection.Games; return job; }
+        // Programs built like a browser keep their copies of pages in these three
+        private static IEnumerable<CleanPlace> Chromium(string folder) => new[] { In(folder + @"\Cache"), In(folder + @"\Code Cache"), In(folder + @"\GPUCache") };
+
         private static string[] Below(string folder)
         {
             try { return Directory.Exists(folder) ? Directory.GetDirectories(folder) : new string[0]; }
@@ -95,6 +110,7 @@ namespace Dreams.Core
 
         // The tests put their own places here. TEMP itself is not asked: people point it at all sorts of folders
         public string Local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        public string Roaming = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
         public string Windows = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
         public string ProgramData = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
         public Func<string, bool> IsRunning = name => { var all = Process.GetProcessesByName(name); foreach (var p in all) p.Dispose(); return all.Length > 0; };
@@ -107,19 +123,36 @@ namespace Dreams.Core
         public Func<CleanResult> AskBin = Bin.Ask;
         public Action EmptyBin = Bin.Empty;
 
+        /// <summary>What was typed into the Run box and into the address line of Explorer.</summary>
+        public Func<RegistryKey> TypedRoot = () => Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer", true);
+        private CleanResult Typed(bool delete)
+        {
+            var result = new CleanResult();
+            using (var root = TypedRoot())
+                foreach (string name in new[] { "RunMRU", "TypedPaths" })
+                    using (var key = root?.OpenSubKey(name, delete))
+                        foreach (string value in key?.GetValueNames() ?? new string[0])
+                        {
+                            if (delete) key.DeleteValue(value, false);
+                            if (value != "MRUList") result.Files++;
+                        }
+            return result;
+        }
+
         public static CleanJob Get(string id) => Array.Find(All, j => j.Id == id) ?? throw new InvalidOperationException("Unknown place.");
 
-        /// <summary>A browser that is not on this computer has no place.</summary>
-        public bool Exists(CleanJob job) => job.Section != CleanSection.Browsers || job.Places(this).Any(p => Directory.Exists(p.Folder));
+        /// <summary>A program that is not on this computer has no place.</summary>
+        public bool Exists(CleanJob job) => job.Program == null || job.Places(this).Any(p => Directory.Exists(p.Folder));
 
         /// <summary>Only looks.</summary>
         public CleanResult Scan(CleanJob job, CancellationToken stop = default) => Go(job, false, stop);
 
         /// <summary>Deletes, and says what is really gone.</summary>
-        public CleanResult Clean(CleanJob job, CancellationToken stop = default) => Go(job, true, stop);
+        public CleanResult Clean(CleanJob job, CancellationToken stop = default, Action<long> gone = null) => Go(job, true, stop, gone);
 
-        private CleanResult Go(CleanJob job, bool delete, CancellationToken stop)
+        private CleanResult Go(CleanJob job, bool delete, CancellationToken stop, Action<long> gone = null)
         {
+            if (job.Id == "Typed") return Typed(delete);
             if (job.Id == "Bin")
             {
                 var bin = AskBin();
@@ -130,7 +163,7 @@ namespace Dreams.Core
             }
             var result = new CleanResult { Busy = job.Process != null && IsRunning(job.Process) || job.Id == "Updates" && WaitsForRestart() };
             if (delete && result.Busy) return result;
-            foreach (var place in job.Places(this)) if (Directory.Exists(place.Folder)) new Walk(place, result, delete, stop).Run();
+            foreach (var place in job.Places(this)) if (Directory.Exists(place.Folder)) new Walk(place, result, delete, stop) { Gone = gone }.Run();
             return result;
         }
 
@@ -143,6 +176,7 @@ namespace Dreams.Core
             private readonly CancellationToken _stop;
             private readonly DateTime _newest;
             private string _root;
+            public Action<long> Gone;
 
             public Walk(CleanPlace place, CleanResult result, bool delete, CancellationToken stop)
             {
@@ -201,6 +235,7 @@ namespace Dreams.Core
                 long size = file.Length;
                 if (_delete && !Files.Remove(_root, file.FullName, false)) { _result.Left++; return; }
                 _result.Bytes += size;
+                Gone?.Invoke(size);
                 _result.Files++;
             }
 

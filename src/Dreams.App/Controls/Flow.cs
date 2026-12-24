@@ -28,6 +28,7 @@ namespace Dreams.Controls
         /// <summary>The page is what stays; what is in it moves.</summary>
         public static void Begin(FrameworkElement page, Action change)
         {
+            _drive = null; // whoever begins last drives
             var before = new List<Item>();
             Collect(page, page, page, before);
             foreach (var i in before) i.Shift.X = i.Shift.Y = 0;
@@ -38,6 +39,7 @@ namespace Dreams.Controls
             page.UpdateLayout();
             foreach (var i in before)
             {
+                if (!i.Parent.IsAncestorOf(i.Element)) continue; // a long list has let go of it
                 i.Way = i.From - Place(i);
                 Items.Add(i);
             }
@@ -60,6 +62,26 @@ namespace Dreams.Controls
             foreach (var i in Items) if (i.Element is Card card) card.Drawn = card.RenderSize;
             IsMoving = false;
             Items.Clear();
+        }
+
+        private sealed class Drive : UIElement
+        {
+            public static readonly DependencyProperty PartProperty = DependencyProperty.Register("Part", typeof(double), typeof(Drive), new PropertyMetadata(1.0, (d, e) => { if (d == _drive) Step((double)e.NewValue); }));
+        }
+        private static Drive _drive;
+
+        /// <summary>Changes a page and takes every part to its new place, such as when a card opens and the others make room.</summary>
+        public static void Run(FrameworkElement page, Action change)
+        {
+            if (IsMoving) Step(1);
+            if (!Look.CanMove) { change(); return; }
+            Begin(page, change);
+            _drive = null;
+            var drive = new Drive();
+            drive.SetValue(Drive.PartProperty, 0.0);
+            // The value jumps to its end before the motion takes it over; nobody should see that
+            Look.Move(drive, Drive.PartProperty, 1, 200);
+            _drive = drive;
         }
 
         private static void Collect(DependencyObject at, FrameworkElement page, FrameworkElement parent, List<Item> items)
@@ -87,7 +109,10 @@ namespace Dreams.Controls
         private static Point Place(Item i) => i.Element.TransformToAncestor(i.Parent).Transform(new Point());
     }
 
-    /// <summary>The one card of the app: a rounded ground, no frame and no shadow. It can be drawn in another size than it is laid out in.</summary>
+    /// <summary>
+    /// The one card of the app: a rounded ground with a soft edge under it and no line around it, all drawn in one go, without the
+    /// shadow effect of WPF, which costs a weak computer more than the rest of the page. It can be drawn in another size than it is laid out in.
+    /// </summary>
     [ContentProperty(nameof(Child))]
     public class Card : Decorator
     {
@@ -96,10 +121,36 @@ namespace Dreams.Controls
         public Brush Fill { get => (Brush)GetValue(FillProperty); set => SetValue(FillProperty, value); }
         public Thickness Padding { get => (Thickness)GetValue(PaddingProperty); set => SetValue(PaddingProperty, value); }
 
-        private readonly RectangleGeometry _shape = new RectangleGeometry { RadiusX = 16, RadiusY = 16 };
-        internal Size Drawn { get => _shape.Rect.Size; set => _shape.Rect = new Rect(value); }
+        public static readonly DependencyProperty EdgeProperty = DependencyProperty.Register(nameof(Edge), typeof(Brush), typeof(Card), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
+        public Brush Edge { get => (Brush)GetValue(EdgeProperty); set => SetValue(EdgeProperty, value); }
 
-        public Card() { SetResourceReference(FillProperty, "CardBrush"); }
+        private readonly RectangleGeometry _under = new RectangleGeometry(), _shape = new RectangleGeometry();
+        /// <summary>The outline as it is drawn now, also on the way to another size.</summary>
+        protected Geometry Shape => _shape;
+        private double _radius;
+        public double Radius { get => _radius; set => _under.RadiusX = _under.RadiusY = _shape.RadiusX = _shape.RadiusY = _radius = value; }
+        private Size _drawn;
+        internal Size Drawn
+        {
+            get => _drawn;
+            set
+            {
+                _drawn = value;
+                _under.Rect = new Rect(0, 2 / Look.Scale, value.Width, value.Height);
+                _shape.Rect = new Rect(value);
+            }
+        }
+
+        /// <summary>The card in use, or a chosen one, has a breath of the accent in its ground. No frame around it.</summary>
+        public bool Marked { set => SetResourceReference(FillProperty, value ? "MarkedBrush" : Rest); }
+        /// <summary>The ground it has while it is not chosen.</summary>
+        public string Rest { get; set; } = "CardBrush";
+
+        /// <summary>How much it answers to the mouse now, 0 to 1. Only the ground is drawn again on the way.</summary>
+        private static readonly DependencyProperty WarmProperty = DependencyProperty.Register("Warm", typeof(double), typeof(Card), new FrameworkPropertyMetadata(0.0, FrameworkPropertyMetadataOptions.AffectsRender));
+        public void Answer() { MouseEnter += (s, e) => Look.Move(this, WarmProperty, 1, 120); MouseLeave += (s, e) => Look.Move(this, WarmProperty, 0, 120); }
+
+        public Card() { Radius = 16; SetResourceReference(FillProperty, "CardBrush"); SetResourceReference(EdgeProperty, "EdgeBrush"); }
 
         protected override Size MeasureOverride(Size space)
         {
@@ -116,7 +167,16 @@ namespace Dreams.Controls
             return size;
         }
 
-        protected override void OnRender(DrawingContext dc) => dc.DrawGeometry(Fill, null, _shape);
+        protected override void OnRender(DrawingContext dc)
+        {
+            if (Edge != null) dc.DrawGeometry(Edge, null, _under);
+            dc.DrawGeometry(Fill, null, _shape);
+            double warm = (double)GetValue(WarmProperty);
+            if (warm <= 0) return;
+            dc.PushOpacity(warm);
+            dc.DrawGeometry((Brush)TryFindResource("InsetBrush"), null, _shape);
+            dc.Pop();
+        }
     }
 
     /// <summary>
@@ -150,31 +210,61 @@ namespace Dreams.Controls
         public string Header { get => (string)GetValue(HeaderProperty); set => SetValue(HeaderProperty, value); }
         public string Description { get => (string)GetValue(DescriptionProperty); set => SetValue(DescriptionProperty, value); }
 
-        private readonly FontIcon _icon = new FontIcon { FontSize = 20, Width = 24, Margin = new Thickness(0, 0, 18, 0), VerticalAlignment = VerticalAlignment.Center };
+        private readonly FontIcon _icon = new FontIcon { FontSize = 20, Width = 24, Margin = new Thickness(0, 0, 16, 0), VerticalAlignment = VerticalAlignment.Center };
+        private readonly Image _picture = new Image { Width = 38, Height = 38, Margin = new Thickness(0, 0, 14, 0), VerticalAlignment = VerticalAlignment.Center, Visibility = Visibility.Collapsed };
+        private Hue _hue;
+        private readonly WrapPanel _top = new WrapPanel();
         private readonly ContentPresenter _action = new ContentPresenter();
         private readonly Steady _end = new Steady { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(18, 0, 0, 0) };
         public FontIconData Icon { get => _icon.Icon ?? default; set => _icon.Icon = value; }
+        /// <summary>Only for a state that means something, such as red for what does not work.</summary>
+        public Hue Hue { get => _hue; set { _hue = value; _icon.SetResourceReference(IconElement.ForegroundProperty, value == Hue.Quiet ? "IconBrush" : "Hue_" + value); } }
         public object Action { get => _action.Content; set => _action.Content = value; }
 
         /// <summary>A picture instead of the drawn icon, such as the icon of a program.</summary>
-        public UIElement Picture { set { var row = (DockPanel)Child; row.Children.RemoveAt(0); DockPanel.SetDock(value, Dock.Left); row.Children.Insert(0, value); } }
+        public ImageSource Picture { set { _picture.Source = value; _picture.Visibility = value == null ? Visibility.Collapsed : Visibility.Visible; _icon.Visibility = value == null ? Visibility.Visible : Visibility.Collapsed; } }
+
+        /// <summary>One of several rows on a card that is there already.</summary>
+        public bool Plain { set { if (!value) return; Fill = Brushes.Transparent; Edge = null; MinHeight = 64; Padding = new Thickness(18, 11, 18, 12); } }
+        public bool NoIcon { set { if (value) _icon.Visibility = Visibility.Collapsed; } }
+        /// <summary>One line only; the rest shows under the mouse.</summary>
+        public bool Short { set { _text.TextWrapping = value ? TextWrapping.NoWrap : TextWrapping.Wrap; _text.TextTrimming = TextTrimming.CharacterEllipsis; } }
+        private readonly TextBlock _text = new TextBlock { Margin = new Thickness(0, 3, 0, 0) };
+
+        /// <summary>Coloured words after the name.</summary>
+        public void Tags(params (string Text, Hue Hue)[] tags)
+        {
+            while (_top.Children.Count > 1) _top.Children.RemoveAt(1);
+            foreach (var t in tags) _top.Children.Add(new Tag { Text = t.Text, Hue = t.Hue, Margin = new Thickness(0, 0, 6, 0) });
+        }
 
         public RowCard()
         {
-            Padding = new Thickness(18, 14, 16, 14);
-            MinHeight = 70;
+            Padding = new Thickness(18, 14, 18, 14);
+            MinHeight = 68;
+            Radius = 12;
+            Hue = Hue.Quiet;
+            RenderOptions.SetBitmapScalingMode(_picture, BitmapScalingMode.HighQuality);
             _end.Child = _action;
             Flow.SetPart(_end, true);
-            _icon.SetResourceReference(IconElement.ForegroundProperty, "IconBrush");
-            var header = new TextBlock { FontSize = 14, TextWrapping = TextWrapping.Wrap };
+            var header = new TextBlock { FontSize = 15, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 8, 0) };
             header.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             header.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding(nameof(Header)) { Source = this });
-            var text = new TextBlock { Margin = new Thickness(0, 3, 0, 0) };
-            text.SetResourceReference(StyleProperty, "Muted");
-            text.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding(nameof(Description)) { Source = this });
+            _text.SetResourceReference(StyleProperty, "Muted");
+            _text.SetBinding(VisibilityProperty, new System.Windows.Data.Binding(nameof(Description)) { Source = this, Converter = Seen });
+            _text.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding(nameof(Description)) { Source = this });
+            _top.Children.Add(header);
             DockPanel.SetDock(_icon, Dock.Left);
+            DockPanel.SetDock(_picture, Dock.Left);
             DockPanel.SetDock(_end, Dock.Right);
-            Child = new DockPanel { Children = { _icon, _end, new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { new Steady { Child = header }, new Steady { Child = text } } } } };
+            Child = new DockPanel { Children = { _icon, _picture, _end, new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { new Steady { Child = _top }, new Steady { Child = _text } } } } };
+        }
+
+        private static readonly System.Windows.Data.IValueConverter Seen = new WordsSeen();
+        private sealed class WordsSeen : System.Windows.Data.IValueConverter
+        {
+            public object Convert(object value, Type type, object p, System.Globalization.CultureInfo c) => string.IsNullOrEmpty(value as string) ? Visibility.Collapsed : Visibility.Visible;
+            public object ConvertBack(object value, Type type, object p, System.Globalization.CultureInfo c) => throw new NotSupportedException();
         }
     }
 }

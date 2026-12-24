@@ -47,6 +47,12 @@ namespace Dreams.Core
             return result;
         }
 
+        public InstallResult Remove(string id, out int code)
+        {
+            code = Run($"uninstall --id {id} -e --source winget --silent --disable-interactivity");
+            return code == 0 ? InstallResult.Done : Read(code);
+        }
+
         /// <summary>From the list of return codes in the winget sources.</summary>
         public static InstallResult Read(int code)
         {

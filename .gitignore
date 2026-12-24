@@ -3,4 +3,7 @@ obj/
 artifacts/
 .vs/
 *.user
-packages/*/
+
+.work/
+
+node_modules/

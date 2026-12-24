@@ -26,7 +26,7 @@ namespace Dreams
                         log.WriteLine(await Watch(window, "fold           ", () => window.Fold(true, true)));
                         log.WriteLine(await Watch(window, "unfold         ", () => window.Fold(false, true)));
                     }
-                var all = new[] { window.HomeItem, window.TweaksItem, window.StartupItem, window.HistoryItem, window.SettingsItem };
+                var all = new[] { window.HomeItem, window.TweaksItem, window.StoreItem, window.HistoryItem, window.SettingsItem };
                 window.Menu.SelectedItem = window.HomeItem;
                 await Task.Delay(500);
                 foreach (var item in all)

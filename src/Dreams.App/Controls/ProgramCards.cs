@@ -55,16 +55,12 @@ namespace Dreams.Controls
     {
         private bool _done;
 
-        /// <summary>On the first page it can be put away; in Settings it always stays.</summary>
-        public bool CanHide { get; set; }
-
         public InstallCard() : base(SegoeFluentIcons.Download) { }
 
         protected override void Draw()
         {
             var place = InstallPlace.Machine;
             bool installed = Installer.IsInstalled(place), here = Installer.RunsFrom(place, Program.Exe);
-            Visibility = CanHide && !_done && (installed || Settings.HideInstallCard) ? Visibility.Collapsed : Visibility.Visible;
 
             if (_done && installed)
             {
@@ -84,10 +80,7 @@ namespace Dreams.Controls
                 Header = Look.Text("Install_Title");
                 Description = Look.Text("Install_Text");
                 var desktop = new CheckBox { Content = Look.Text("Install_Desktop"), VerticalAlignment = VerticalAlignment.Center };
-                var row = Row(desktop);
-                if (CanHide) row.Children.Add(Press("Install_Later", () => { Settings.HideInstallCard = true; Draw(); }));
-                row.Children.Add(Press("Install_Button", () => Install(desktop.IsChecked == true), true));
-                Action = row;
+                Action = Row(desktop, Press("Install_Button", () => Install(desktop.IsChecked == true), true));
             }
         }
 

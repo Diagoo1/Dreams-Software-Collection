@@ -8,7 +8,7 @@ namespace Dreams.Controls
     /// <summary>A ring that shows 0 to 100.</summary>
     public sealed class Ring : FrameworkElement
     {
-        private const double Thickness = 9;
+        public double Thickness { get; set; } = 9;
 
         public static readonly DependencyProperty ShownProperty = Register<double>(nameof(Shown));
         public static readonly DependencyProperty StrokeProperty = Register<Brush>(nameof(Stroke));
@@ -48,7 +48,6 @@ namespace Dreams.Controls
         }
     }
 
-    /// <summary>The fine lines of the banner. They stand still, so they cost nothing after they are drawn.</summary>
     /// <summary>
     /// Keeps a drawing as a picture, so that what moves over it or with it does not draw it again in every frame.
     /// Without a graphics card this is most of the work. Not for text: letters are drawn best by themselves.
@@ -71,6 +70,102 @@ namespace Dreams.Controls
         public static void SetDrawing(DependencyObject d, bool value) => d.SetValue(DrawingProperty, value);
     }
 
+    /// <summary>For what moves without end: it moves only while it can be seen and the window is in use.</summary>
+    internal static class Awake
+    {
+        public static void Follow(FrameworkElement what, Action<bool> run)
+        {
+            Window window = null;
+            bool on = false;
+#if MEASURE
+            bool Used(Window w) => w.IsActive || Program.Option("--awake") != null; // the desktop of the tests has no window in use
+#else
+            bool Used(Window w) => w.IsActive;
+#endif
+            void Check()
+            {
+                bool now = what.IsVisible && Look.CanMove && window != null && Used(window) && window.WindowState != WindowState.Minimized;
+                if (now != on) run(on = now);
+            }
+            what.IsVisibleChanged += (s, e) => Check();
+            what.Loaded += (s, e) =>
+            {
+                if (window == null && (window = Window.GetWindow(what)) != null) { window.StateChanged += (a, b) => Check(); window.Activated += (a, b) => Check(); window.Deactivated += (a, b) => Check(); }
+                Check();
+            };
+        }
+    }
+
+    /// <summary>
+    /// The ring around the picture of the designer, with a light that runs round in five seconds.
+    /// The circle itself stands still and only its colours turn, so its edge stays smooth.
+    /// </summary>
+    public sealed class TurningRing : FrameworkElement
+    {
+        private const double Side = 116, Thick = 5;
+        private readonly RotateTransform _turn = new RotateTransform(0, 0.5, 0.5);
+
+        public TurningRing()
+        {
+            Width = Height = Side;
+            IsHitTestVisible = false;
+            Look.ColorsChanged += InvalidateVisual;
+            Awake.Follow(this, on =>
+            {
+                double from = _turn.Angle % 360;
+                _turn.BeginAnimation(RotateTransform.AngleProperty, null);
+                _turn.Angle = from;
+                if (!on) return;
+                var turn = new DoubleAnimation(from, from + 360, TimeSpan.FromSeconds(5)) { RepeatBehavior = RepeatBehavior.Forever };
+                Timeline.SetDesiredFrameRate(turn, 60); // a fast screen would draw it 165 times a second, for nothing
+                _turn.BeginAnimation(RotateTransform.AngleProperty, turn);
+            });
+        }
+
+        protected override void OnRender(DrawingContext dc)
+        {
+            var main = (LinearGradientBrush)FindResource("MainBrush");
+            Color a = main.GradientStops[0].Color, b = main.GradientStops[1].Color, light = Look.IsDark ? Colors.White : b;
+            var stops = new GradientStopCollection { new GradientStop(b, 0), new GradientStop(a, 0.6), new GradientStop(a, 0.86), new GradientStop(light, 1) };
+            var colours = new LinearGradientBrush(stops, new Point(0, 0.5), new Point(1, 0.5)) { RelativeTransform = _turn };
+            dc.DrawEllipse(null, new Pen(colours, Thick), new Point(Side / 2, Side / 2), (Side - Thick) / 2, (Side - Thick) / 2);
+        }
+    }
+
+    /// <summary>A heart that beats: two quick beats, then a rest, like a real one.</summary>
+    public sealed class Heart : FrameworkElement
+    {
+        private static readonly Geometry Shape = Geometry.Parse("M12,21.3 L10.6,20 C5.4,15.4 2,12.3 2,8.5 C2,5.4 4.4,3 7.5,3 C9.2,3 10.9,3.8 12,5.1 C13.1,3.8 14.8,3 16.5,3 C19.6,3 22,5.4 22,8.5 C22,12.3 18.6,15.4 13.4,20 Z");
+        private static readonly Brush Red = new LinearGradientBrush(Color.FromRgb(0xFB, 0x71, 0x85), Color.FromRgb(0xE1, 0x1D, 0x48), new Point(0, 0), new Point(1, 1));
+        private readonly ScaleTransform _beat = new ScaleTransform(1, 1, 12, 12.15);
+
+        static Heart() { Shape.Freeze(); Red.Freeze(); }
+
+        public Heart()
+        {
+            IsHitTestVisible = false;
+            var beat = new DoubleAnimationUsingKeyFrames { RepeatBehavior = RepeatBehavior.Forever };
+            foreach (var (at, size) in new[] { (0.0, 1.0), (0.14, 1.22), (0.28, 1.0), (0.42, 1.14), (0.62, 1.0), (1.7, 1.0) }) beat.KeyFrames.Add(new LinearDoubleKeyFrame(size, KeyTime.FromTimeSpan(TimeSpan.FromSeconds(at))));
+            Timeline.SetDesiredFrameRate(beat, 60);
+            beat.Freeze();
+            Awake.Follow(this, on =>
+            {
+                _beat.BeginAnimation(ScaleTransform.ScaleXProperty, on ? beat : null);
+                _beat.BeginAnimation(ScaleTransform.ScaleYProperty, on ? beat : null);
+            });
+        }
+
+        protected override void OnRender(DrawingContext dc)
+        {
+            dc.PushTransform(new ScaleTransform(ActualWidth / 24, ActualHeight / 24));
+            dc.PushTransform(_beat);
+            dc.DrawGeometry(Red, null, Shape);
+            dc.Pop();
+            dc.Pop();
+        }
+    }
+
+    /// <summary>The fine lines of the banner. They stand still, so they cost nothing after they are drawn.</summary>
     public sealed class Waves : FrameworkElement
     {
         public static readonly DependencyProperty StrokeProperty = DependencyProperty.Register(nameof(Stroke), typeof(Brush), typeof(Waves), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));

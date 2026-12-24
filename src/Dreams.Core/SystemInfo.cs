@@ -8,21 +8,28 @@ namespace Dreams.Core
     /// <summary>Facts about the computer. Everything here works from Windows 7 on and needs no rights.</summary>
     public static class SystemInfo
     {
-        public static string Processor { get; } = Clean(Read(@"HARDWARE\DESCRIPTION\System\CentralProcessor\0", "ProcessorNameString"));
+        public static string Processor { get; set; } = Clean(Read(@"HARDWARE\DESCRIPTION\System\CentralProcessor\0", "ProcessorNameString"));
         public static string Graphics { get; } = ReadGraphics();
         public static string Windows { get; } = ReadWindows();
-        public static string Board { get; } = ReadBoard();
+        public static string Board { get; set; } = ReadBoard();
 
+        public static string User { get; set; } = Environment.UserName;
+
+        // The pictures of the app show a sample computer, not somebody's own
+        public static Func<(ulong Used, ulong Total)> AskMemory;
+        public static Func<(string Name, ulong Used, ulong Total)> AskDisk;
         public static TimeSpan Uptime => TimeSpan.FromMilliseconds(GetTickCount64());
 
         public static (ulong Used, ulong Total) Memory()
         {
+            if (AskMemory != null) return AskMemory();
             var m = new MemoryStatus { Length = (uint)Marshal.SizeOf(typeof(MemoryStatus)) };
             return GlobalMemoryStatusEx(ref m) ? (m.TotalPhys - m.AvailPhys, m.TotalPhys) : (0, 0);
         }
 
         public static (string Name, ulong Used, ulong Total) SystemDisk()
         {
+            if (AskDisk != null) return AskDisk();
             var drive = new DriveInfo(Path.GetPathRoot(Environment.SystemDirectory));
             return (drive.Name.TrimEnd('\\'), (ulong)(drive.TotalSize - drive.TotalFreeSpace), (ulong)drive.TotalSize);
         }
@@ -66,7 +73,7 @@ namespace Dreams.Core
         }
 
         private static string First(params string[] values) => Array.Find(values, v => v.Length > 0) ?? "";
-        private static string Clean(string text) => System.Text.RegularExpressions.Regex.Replace(text.Replace("(R)", "").Replace("(TM)", ""), @"\s+", " ").Trim();
+        internal static string Clean(string text) => System.Text.RegularExpressions.Regex.Replace(text.Replace("(R)", "").Replace("(TM)", ""), @"\s+", " ").Trim();
 
         [StructLayout(LayoutKind.Sequential)]
         private struct MemoryStatus { public uint Length, Load; public ulong TotalPhys, AvailPhys, TotalPage, AvailPage, TotalVirtual, AvailVirtual, AvailExtended; }

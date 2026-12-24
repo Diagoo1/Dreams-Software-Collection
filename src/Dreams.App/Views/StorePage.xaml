@@ -1,0 +1,33 @@
+<UserControl x:Class="Dreams.Views.StorePage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:Dreams.Controls" xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern">
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition /></Grid.RowDefinitions>
+        <Grid x:Name="Sheet">
+            <StackPanel Margin="32,24,32,6" MaxWidth="1760">
+                <c:PageHead x:Name="Head" Title="{DynamicResource Menu_Store}">
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="SetsButton" Margin="0,0,10,0" Click="Sets_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{DynamicResource Store_Sets}" />
+                                <Path Data="M1,1 L5.5,5.5 10,1" Stroke="{DynamicResource TextBrush}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="11" Height="7" Margin="10,1,0,0" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5"><Path.RenderTransform><RotateTransform x:Name="SetsArrow" /></Path.RenderTransform></Path>
+                            </StackPanel>
+                        </Button>
+                        <TextBox x:Name="Search" Tag="Search" Width="240" VerticalAlignment="Center" ui:ControlHelper.PlaceholderText="{DynamicResource Apps_Search}" AutomationProperties.Name="{DynamicResource Apps_Search}" TextChanged="Search_Changed" />
+                    </StackPanel>
+                </c:PageHead>
+                <c:Tabs x:Name="Sections" Shape="Chips" Margin="0,18,0,8" />
+                <c:Columns x:Name="SetCards" Most="4" Least="170" Margin="0,8,0,8" Visibility="Collapsed" />
+            </StackPanel>
+        </Grid>
+        <c:PairList x:Name="List" Grid.Row="1" End="112" Padding="{Binding Margin, ElementName=Sheet}" />
+        <!-- It stands over the end of the list, and only when there is something to do with it -->
+        <Grid x:Name="Foot" Grid.Row="1" VerticalAlignment="Bottom" Margin="{Binding Margin, ElementName=Sheet}">
+            <Border Background="{DynamicResource FootFadeBrush}" Opacity="{Binding Opacity, ElementName=Job}" IsHitTestVisible="False" />
+            <c:JobPanel x:Name="Job" Margin="32,30,32,18" MaxWidth="1760">
+                <Button x:Name="ListButton" Content="{DynamicResource Turn_List}" Margin="0,0,8,0" Click="List_Click" />
+                <Button x:Name="NoneButton" Content="{DynamicResource Apps_ChooseNone}" Margin="0,0,8,0" Click="None_Click" />
+                <Button x:Name="RemoveButton" Margin="0,0,8,0" Click="Remove_Click" />
+                <Button x:Name="GoButton" Style="{DynamicResource AccentButtonStyle}" Click="Go_Click" />
+            </c:JobPanel>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -2,101 +2,46 @@
              xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern" xmlns:c="clr-namespace:Dreams.Controls">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <Grid>
-            <Grid Height="222" VerticalAlignment="Top" c:Kept.Drawing="True">
+            <Grid Height="250" VerticalAlignment="Top" c:Kept.Drawing="True">
                 <Border Background="{DynamicResource BannerBrush}" CornerRadius="16,0,0,0" />
-                <c:Waves Stroke="{DynamicResource BrandBrush}" Margin="0,40,0,0" FlowDirection="LeftToRight" />
+                <c:Waves Opacity="0.55" Stroke="{DynamicResource MainBrush}" Margin="0,92,0,0" FlowDirection="LeftToRight" />
                 <Border Background="{DynamicResource BannerFadeBrush}" />
             </Grid>
             <Grid x:Name="Sheet">
-            <StackPanel Margin="32,30,32,20" MaxWidth="1400">
-                <TextBlock Text="{DynamicResource Home_Subtitle}" FontSize="16" c:Flow.Part="True" />
-                <TextBlock Text="{DynamicResource AppTitle}" c:Flow.Part="True" FontSize="38" FontWeight="Bold" Margin="0,2,0,22" />
-                <Grid>
-                    <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="12" /><ColumnDefinition /><ColumnDefinition Width="12" /><ColumnDefinition /></Grid.ColumnDefinitions>
-                <c:Card Grid.Column="0">
-                    <Grid>
-                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                        <StackPanel VerticalAlignment="Center">
-                            <c:Steady><TextBlock Text="{DynamicResource Home_Memory}" FontSize="15" FontWeight="SemiBold" /></c:Steady>
-                            <c:Steady><TextBlock x:Name="MemoryText" Style="{StaticResource Muted}" Margin="0,6,8,0" /></c:Steady>
+                <StackPanel Margin="32,28,32,28" MaxWidth="1400">
+                    <DockPanel Margin="0,0,0,26">
+                        <StackPanel DockPanel.Dock="Right" c:Flow.Part="True" VerticalAlignment="Center" Margin="16,0,0,0">
+                            <TextBlock x:Name="ClockText" FontSize="22" FontWeight="SemiBold" MinWidth="104" TextAlignment="Right" />
+                            <TextBlock x:Name="DateText" Style="{StaticResource Muted}" TextWrapping="NoWrap" HorizontalAlignment="Right" />
                         </StackPanel>
-                        <Grid Grid.Column="1" c:Flow.Part="True"><Grid Width="88" Height="88" FlowDirection="LeftToRight">
-                            <c:Ring c:Kept.Drawing="True" x:Name="MemoryRing" Stroke="{DynamicResource BrandBrush}" Track="{DynamicResource TrackBrush}" />
-                            <TextBlock x:Name="MemoryPercent" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Grid></Grid>
-                    </Grid>
-                </c:Card>
-                <c:Card Grid.Column="2">
-                    <Grid>
-                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                        <StackPanel VerticalAlignment="Center">
-                            <c:Steady><TextBlock Text="{DynamicResource Home_Disk}" FontSize="15" FontWeight="SemiBold" /></c:Steady>
-                            <c:Steady><TextBlock x:Name="DiskText" Style="{StaticResource Muted}" Margin="0,6,8,0" /></c:Steady>
-                        </StackPanel>
-                        <Grid Grid.Column="1" c:Flow.Part="True"><Grid Width="88" Height="88" FlowDirection="LeftToRight">
-                            <c:Ring c:Kept.Drawing="True" x:Name="DiskRing" Stroke="{DynamicResource BrandBrush}" Track="{DynamicResource TrackBrush}" />
-                            <TextBlock x:Name="DiskPercent" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Grid></Grid>
-                    </Grid>
-                </c:Card>
-                <c:Card Grid.Column="4">
-                    <Grid>
-                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                        <StackPanel VerticalAlignment="Center">
-                            <c:Steady><TextBlock Text="{DynamicResource Home_Processor}" FontSize="15" FontWeight="SemiBold" /></c:Steady>
-                            <c:Steady><TextBlock x:Name="ProcessorText" Style="{StaticResource Muted}" Margin="0,6,8,0" /></c:Steady>
-                        </StackPanel>
-                        <Grid Grid.Column="1" c:Flow.Part="True"><Grid Width="88" Height="88" FlowDirection="LeftToRight">
-                            <c:Ring c:Kept.Drawing="True" x:Name="ProcessorRing" Stroke="{DynamicResource BrandBrush}" Track="{DynamicResource TrackBrush}" />
-                            <TextBlock x:Name="ProcessorPercent" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Grid></Grid>
-                    </Grid>
-                </c:Card>
-                </Grid>
-                <c:Steady><TextBlock Text="{DynamicResource Home_Device}" Style="{StaticResource Section}" /></c:Steady>
-                <Grid>
-                    <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="12" /><ColumnDefinition /></Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions><RowDefinition /><RowDefinition Height="12" /><RowDefinition /></Grid.RowDefinitions>
-                <c:Card Grid.Row="0" Grid.Column="0" Padding="16,14">
-                    <DockPanel>
-                        <Border Style="{StaticResource Chip}" Margin="0,0,14,0"><ui:FontIcon Icon="{x:Static ui:SegoeFluentIcons.ThisPC}" FontSize="18" Foreground="{DynamicResource IconBrush}" /></Border>
-                        <StackPanel VerticalAlignment="Center">
-                            <c:Steady><TextBlock Text="{DynamicResource Home_Windows}" Style="{StaticResource Muted}" /></c:Steady>
-                            <c:Steady><TextBlock x:Name="WindowsName" Style="{StaticResource Fact}" Margin="0,2,0,0" /></c:Steady>
+                        <StackPanel c:Flow.Part="True" HorizontalAlignment="Left">
+                            <WrapPanel>
+                                <TextBlock x:Name="Greeting" FontSize="30" FontWeight="Bold" Margin="0,0,9,0" />
+                                <TextBlock x:Name="UserName" FontSize="30" FontWeight="Bold" Foreground="{DynamicResource MainBrush}" />
+                            </WrapPanel>
+                            <TextBlock Text="{DynamicResource Home_Subtitle}" Style="{StaticResource Muted}" FontSize="15" />
                         </StackPanel>
                     </DockPanel>
-                </c:Card>
-                <c:Card Grid.Row="0" Grid.Column="2" Padding="16,14">
-                    <DockPanel>
-                        <Border Style="{StaticResource Chip}" Margin="0,0,14,0"><ui:FontIcon Icon="{x:Static ui:SegoeFluentIcons.Component}" FontSize="18" Foreground="{DynamicResource IconBrush}" /></Border>
-                        <StackPanel VerticalAlignment="Center">
-                            <c:Steady><TextBlock Text="{DynamicResource Home_Processor}" Style="{StaticResource Muted}" /></c:Steady>
-                            <c:Steady><TextBlock x:Name="ChipName" Style="{StaticResource Fact}" Margin="0,2,0,0" /></c:Steady>
-                        </StackPanel>
-                    </DockPanel>
-                </c:Card>
-                <c:Card Grid.Row="2" Grid.Column="0" Padding="16,14">
-                    <DockPanel>
-                        <Border Style="{StaticResource Chip}" Margin="0,0,14,0"><ui:FontIcon Icon="{x:Static ui:SegoeFluentIcons.TVMonitor}" FontSize="18" Foreground="{DynamicResource IconBrush}" /></Border>
-                        <StackPanel VerticalAlignment="Center">
-                            <c:Steady><TextBlock Text="{DynamicResource Home_Graphics}" Style="{StaticResource Muted}" /></c:Steady>
-                            <c:Steady><TextBlock x:Name="GraphicsName" Style="{StaticResource Fact}" Margin="0,2,0,0" /></c:Steady>
-                        </StackPanel>
-                    </DockPanel>
-                </c:Card>
-                <c:Card Grid.Row="2" Grid.Column="2" Padding="16,14">
-                    <DockPanel>
-                        <Border Style="{StaticResource Chip}" Margin="0,0,14,0"><ui:FontIcon Icon="{x:Static ui:SegoeFluentIcons.DeviceLaptopNoPic}" FontSize="18" Foreground="{DynamicResource IconBrush}" /></Border>
-                        <StackPanel VerticalAlignment="Center">
-                            <c:Steady><TextBlock Text="{DynamicResource Home_Board}" Style="{StaticResource Muted}" /></c:Steady>
-                            <c:Steady><TextBlock x:Name="BoardName" Style="{StaticResource Fact}" Margin="0,2,0,0" /></c:Steady>
-                        </StackPanel>
-                    </DockPanel>
-                </c:Card>
-                </Grid>
-                <c:Steady><TextBlock Text="{DynamicResource Settings_Program}" Style="{StaticResource Section}" /></c:Steady>
-                <StackPanel x:Name="Cards" />
-            </StackPanel>
+                    <c:Columns Most="4" Least="160">
+                        <c:LinkCard x:Name="StoreLink" Place="0" Icon="{x:Static ui:SegoeFluentIcons.Shop}" Title="{DynamicResource Home_Install}" Tag="StoreItem" Click="Go_Click" />
+                        <c:LinkCard x:Name="CleanLink" Place="1" Icon="{x:Static ui:SegoeFluentIcons.Broom}" Title="{DynamicResource Home_Clean}" Tag="CleanItem" Click="Go_Click" />
+                        <c:LinkCard x:Name="TweaksLink" Place="2" Icon="{x:Static ui:SegoeFluentIcons.Repair}" Title="{DynamicResource Home_Tweaks}" Tag="TweaksItem" Click="Go_Click" />
+                        <c:LinkCard x:Name="NetworkLink" Place="3" Icon="{x:Static ui:SegoeFluentIcons.Globe}" Title="{DynamicResource Home_Network}" Tag="NetworkItem" Click="Go_Click" />
+                    </c:Columns>
+                    <c:Columns Most="3" Least="220" Margin="0,12,0,0">
+                        <c:GaugeCard x:Name="MemoryCard" Icon="{x:Static ui:SegoeFluentIcons.Equalizer}" Title="{DynamicResource Home_Memory}" />
+                        <c:GaugeCard x:Name="DiskCard" Icon="{x:Static ui:SegoeFluentIcons.HardDrive}" />
+                        <c:GaugeCard x:Name="LoadCard" Icon="{x:Static ui:SegoeFluentIcons.Processing}" Title="{DynamicResource Home_Load}" />
+                    </c:Columns>
+                    <TextBlock Text="{DynamicResource Home_Specs}" Style="{StaticResource Section}" Margin="2,22,2,10" />
+                    <!-- The long ones stand beside each other, and so do the short ones -->
+                    <c:Columns Least="330">
+                        <c:FactCard x:Name="ChipCard" Icon="{x:Static ui:SegoeFluentIcons.Processing}" Title="{DynamicResource Home_Processor}" />
+                        <c:FactCard x:Name="BoardCard" Icon="{x:Static ui:SegoeFluentIcons.PC1}" Title="{DynamicResource Home_Board}" />
+                        <c:FactCard x:Name="GraphicsCards" Icon="{x:Static ui:SegoeFluentIcons.TVMonitor}" Title="{DynamicResource Home_Graphics}" />
+                        <c:FactCard x:Name="WindowsCard" Icon="{x:Static ui:SegoeFluentIcons.ContactInfo}" Title="{DynamicResource Home_Windows}" />
+                    </c:Columns>
+                </StackPanel>
             </Grid>
         </Grid>
     </ScrollViewer>

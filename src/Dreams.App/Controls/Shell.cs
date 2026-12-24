@@ -16,15 +16,20 @@ namespace Dreams.Controls
         public SoftGround() { Opacity = 0; }
     }
 
-    /// <summary>One of the three buttons of the window. The shapes are cut from the star of the logo.</summary>
+    /// <summary>One of the buttons of the window: a drawn line, or a sign from the icons.</summary>
     public sealed class CaptionButton : Button
     {
         public static readonly DependencyProperty HotProperty = DependencyProperty.Register(nameof(Hot), typeof(bool), typeof(CaptionButton));
         public static readonly DependencyProperty ShapeProperty = DependencyProperty.Register(nameof(Shape), typeof(Geometry), typeof(CaptionButton));
+        public static readonly DependencyProperty IconProperty = DependencyProperty.Register(nameof(Icon), typeof(FontIconData), typeof(CaptionButton));
+        public static readonly DependencyProperty IsOnProperty = DependencyProperty.Register(nameof(IsOn), typeof(bool), typeof(CaptionButton));
+        /// <summary>What it does is switched on now, such as the pin.</summary>
+        public bool IsOn { get => (bool)GetValue(IsOnProperty); set => SetValue(IsOnProperty, value); }
         public static readonly DependencyProperty IsCloseProperty = DependencyProperty.Register(nameof(IsClose), typeof(bool), typeof(CaptionButton));
 
         /// <summary>The mouse is on it. Windows 11 keeps the mouse of the middle button for itself, so the window sets that one.</summary>
         public bool Hot { get => (bool)GetValue(HotProperty); set => SetValue(HotProperty, value); }
+        public FontIconData Icon { get => (FontIconData)GetValue(IconProperty); set => SetValue(IconProperty, value); }
         public Geometry Shape { get => (Geometry)GetValue(ShapeProperty); set => SetValue(ShapeProperty, value); }
         public bool IsClose { get => (bool)GetValue(IsCloseProperty); set => SetValue(IsCloseProperty, value); }
 
@@ -38,13 +43,26 @@ namespace Dreams.Controls
         public FontIconData Icon { get => (FontIconData)GetValue(IconProperty); set => SetValue(IconProperty, value); }
     }
 
-    /// <summary>One under the other, with the last one at the bottom.</summary>
+    /// <summary>The small name over a group of entries. In the narrow menu, and in a low window, only a short line is left of it.</summary>
+    public sealed class MenuHead : ListBoxItem
+    {
+        public static readonly DependencyProperty TextProperty = DependencyProperty.Register(nameof(Text), typeof(string), typeof(MenuHead));
+        public string Text { get => (string)GetValue(TextProperty); set => SetValue(TextProperty, value); }
+        internal const double Low = 13;
+        public MenuHead() { IsEnabled = false; IsHitTestVisible = false; ClipToBounds = true; }
+    }
+
+    /// <summary>One under the other. In a low window the names of the groups become short lines.</summary>
     public sealed class MenuPanel : Panel
     {
+        private bool _low;
+        private double High(UIElement child) => _low && child is MenuHead ? MenuHead.Low : child.DesiredSize.Height;
+
         protected override Size MeasureOverride(Size space)
         {
             double height = 0;
             foreach (UIElement child in InternalChildren) { child.Measure(new Size(space.Width, double.PositiveInfinity)); height += child.DesiredSize.Height; }
+            _low = height > space.Height;
             return new Size(0, double.IsInfinity(space.Height) ? height : Math.Min(height, space.Height));
         }
 
@@ -54,8 +72,7 @@ namespace Dreams.Controls
             for (int i = 0; i < InternalChildren.Count; i++)
             {
                 var child = InternalChildren[i];
-                double height = child.DesiredSize.Height;
-                if (i == InternalChildren.Count - 1) y = Math.Max(y, space.Height - height);
+                double height = High(child);
                 child.Arrange(new Rect(0, y, space.Width, height));
                 y += height;
             }

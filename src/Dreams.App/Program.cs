@@ -24,6 +24,9 @@ namespace Dreams
         private static int Main(string[] args)
         {
             Args = args;
+#if MEASURE
+            Mark("main");
+#endif
             // An older .NET 4 would start the app and break somewhere in the middle
             using (var key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full"))
                 if (!(key?.GetValue("Release") is int release) || release < 394802)
@@ -59,11 +62,24 @@ namespace Dreams
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { }
                 var app = new App();
                 app.InitializeComponent();
+#if MEASURE
+                Mark("app");
+#endif
                 int code = app.Run(show, remove, uninstall);
                 GC.KeepAlive(one);
                 return code;
             }
         }
+
+#if MEASURE
+        private static readonly System.Text.StringBuilder _marks = new System.Text.StringBuilder();
+        /// <summary>How long after the start of the process something is reached.</summary>
+        internal static void Mark(string what, bool last = false)
+        {
+            _marks.Append(what).Append(' ').Append((int)(DateTime.Now - Process.GetCurrentProcess().StartTime).TotalMilliseconds).Append("  ");
+            if (last && Option("--marks") is string file) File.AppendAllText(file, _marks + "\r\n");
+        }
+#endif
 
         public static string Option(string name)
         {

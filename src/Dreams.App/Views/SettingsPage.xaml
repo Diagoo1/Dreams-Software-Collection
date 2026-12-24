@@ -1,42 +1,78 @@
 <UserControl x:Class="Dreams.Views.SettingsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern" xmlns:c="clr-namespace:Dreams.Controls">
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <Grid x:Name="Sheet">
-        <StackPanel Margin="32,28" MaxWidth="1400">
-            <TextBlock Text="{DynamicResource Menu_Settings}" c:Flow.Part="True" FontSize="30" FontWeight="Bold" />
-            <TextBlock Text="{DynamicResource Settings_Look}" Style="{StaticResource Section}" />
-            <c:RowCard Header="{DynamicResource Settings_Theme}" Description="{DynamicResource Settings_ThemeText}" Margin="0,0,0,8" Icon="{x:Static ui:SegoeFluentIcons.Personalize}">
-                <ComboBox x:Name="ThemeBox" MinWidth="170" SelectionChanged="Theme_Changed">
-                    <ComboBoxItem Tag="" Content="{DynamicResource Theme_Auto}" />
-                    <ComboBoxItem Tag="light" Content="{DynamicResource Theme_Light}" />
-                    <ComboBoxItem Tag="dark" Content="{DynamicResource Theme_Dark}" />
-                </ComboBox>
-            </c:RowCard>
-            <c:RowCard Header="{DynamicResource Settings_Language}" Description="{DynamicResource Settings_LanguageText}" Icon="{x:Static ui:SegoeFluentIcons.Globe}">
-                <ComboBox x:Name="LanguageBox" MinWidth="170" SelectionChanged="Language_Changed">
-                    <ComboBoxItem Tag="ar" Content="العربية" />
-                    <ComboBoxItem Tag="en" Content="English" />
-                </ComboBox>
-            </c:RowCard>
-            <c:RowCard Header="{DynamicResource Settings_Motion}" Description="{DynamicResource Settings_MotionText}" Icon="{x:Static ui:SegoeFluentIcons.LightningBolt}" Margin="0,8,0,0">
-                <c:Switch x:Name="MotionSwitch" AutomationProperties.Name="{DynamicResource Settings_Motion}" />
-            </c:RowCard>
-            <TextBlock Text="{DynamicResource Settings_Program}" Style="{StaticResource Section}" />
-            <c:AdminCard Margin="0,0,0,8" />
-            <c:InstallCard />
-            <TextBlock Text="{DynamicResource Settings_About}" Style="{StaticResource Section}" />
-            <c:Card>
-                <DockPanel>
-                    <Image Source="/Assets/Logo.png" Width="56" Height="56" Margin="0,0,18,0" RenderOptions.BitmapScalingMode="HighQuality" />
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="Dreams Software Collection" FontSize="16" FontWeight="SemiBold" />
-                        <TextBlock x:Name="VersionText" Style="{StaticResource Muted}" Margin="0,2,0,0" />
-                        <TextBlock Text="{DynamicResource About_Text}" Style="{StaticResource Muted}" Margin="0,8,0,0" />
-                        <TextBlock Style="{StaticResource Muted}" Margin="0,2,0,0"><Hyperlink NavigateUri="https://github.com/iNKORE-NET/UI.WPF.Modern" RequestNavigate="Open_Link"><Run Text="{DynamicResource About_Library}" /></Hyperlink></TextBlock>
-                    </StackPanel>
-                </DockPanel>
-            </c:Card>
+    <!-- The tabs and the button that carries the changes out stay in sight; only the cards move -->
+    <Grid x:Name="Sheet">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition /></Grid.RowDefinitions>
+        <StackPanel Margin="32,24,32,8" MaxWidth="1400">
+            <c:PageHead x:Name="Head" Title="{DynamicResource Menu_Settings}">
+                <TextBox x:Name="Search" Tag="Search" Width="300" VerticalAlignment="Center" ui:ControlHelper.PlaceholderText="{DynamicResource Settings_Search}" AutomationProperties.Name="{DynamicResource Settings_Search}" />
+            </c:PageHead>
+            <DockPanel Margin="0,18,0,0">
+                <StackPanel DockPanel.Dock="Right" c:Flow.Part="True" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="ChangesButton" Style="{StaticResource RoundButton}" Width="38" Height="38" Margin="0,0,8,0" Visibility="Collapsed" Click="Changes_Click"><ui:FontIcon Icon="{x:Static ui:SegoeFluentIcons.List}" FontSize="15" /></Button>
+                    <Button x:Name="ApplyButton" Style="{DynamicResource AccentButtonStyle}" MinWidth="112" IsEnabled="False" Click="Apply_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:FontIcon x:Name="ApplyIcon" Icon="{x:Static ui:SegoeFluentIcons.CheckMark}" FontSize="13" Foreground="{DynamicResource OnMainBrush}" Margin="0,1,9,0" Visibility="Collapsed" />
+                            <TextBlock x:Name="ApplyText" VerticalAlignment="Center" />
+                            <Border x:Name="CountBubble" MinWidth="20" Height="20" Padding="6,0" CornerRadius="10" Margin="9,0,-6,0" Background="{DynamicResource OnMainBrush}" Visibility="Collapsed">
+                                <TextBlock x:Name="CountText" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource BrandBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <c:Tabs x:Name="Parts" HorizontalAlignment="Left" />
+            </DockPanel>
         </StackPanel>
-        </Grid>
-    </ScrollViewer>
+        <ScrollViewer x:Name="Scroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="32,0,32,28" MaxWidth="1400">
+                <StackPanel x:Name="All">
+                    <StackPanel x:Name="Colours" Tag="General">
+                        <TextBlock Text="{DynamicResource Settings_Look}" Style="{StaticResource Section}" />
+                        <c:RowCard Header="{DynamicResource Settings_Theme}" Description="{DynamicResource Settings_ThemeText}" Icon="{x:Static ui:SegoeFluentIcons.QuietHours}">
+                            <c:Choice x:Name="ThemeBox" Width="200" AutomationProperties.Name="{DynamicResource Settings_Theme}">
+                                <ComboBoxItem Tag="light" Content="{DynamicResource Theme_Light}" />
+                                <ComboBoxItem Tag="dark" Content="{DynamicResource Theme_Dark}" />
+                                <ComboBoxItem Tag="" Content="{DynamicResource Theme_Auto}" />
+                            </c:Choice>
+                        </c:RowCard>
+                        <c:RowCard Header="{DynamicResource Settings_Accent}" Description="{DynamicResource Settings_AccentText}" Icon="{x:Static ui:SegoeFluentIcons.Color}" Margin="0,10,0,0">
+                            <c:ColorButton x:Name="AccentButton" AutomationProperties.Name="{DynamicResource Settings_Accent}" />
+                        </c:RowCard>
+                        <c:RowCard Header="{DynamicResource Settings_Ground}" Description="{DynamicResource Settings_GroundText}" Icon="{x:Static ui:SegoeFluentIcons.Personalize}" Margin="0,10,0,0">
+                            <c:ColorButton x:Name="GroundButton" AutomationProperties.Name="{DynamicResource Settings_Ground}" />
+                        </c:RowCard>
+                        <c:RowCard Header="{DynamicResource Settings_Font}" Description="{DynamicResource Settings_FontText}" Icon="{x:Static ui:SegoeFluentIcons.Font}" Margin="0,10,0,0">
+                            <c:Choice x:Name="FontBox" Width="200" AutomationProperties.Name="{DynamicResource Settings_Font}" />
+                        </c:RowCard>
+                        <c:RowCard Header="{DynamicResource Settings_Reset}" Description="{DynamicResource Settings_ResetText}" Icon="{x:Static ui:SegoeFluentIcons.Undo}" Margin="0,10,0,0">
+                            <Button Content="{DynamicResource Settings_ResetButton}" Click="Reset_Click" />
+                        </c:RowCard>
+                    </StackPanel>
+                    <StackPanel Tag="General">
+                        <TextBlock Text="{DynamicResource Settings_Use}" Style="{StaticResource Section}" Margin="2,22,2,8" />
+                        <c:RowCard Header="{DynamicResource Settings_Language}" Description="{DynamicResource Settings_LanguageText}" Icon="{x:Static ui:SegoeFluentIcons.LocaleLanguage}">
+                            <c:Choice x:Name="LanguageBox" Width="200" AutomationProperties.Name="{DynamicResource Settings_Language}">
+                                <ComboBoxItem Tag="ar" Content="العربية" />
+                                <ComboBoxItem Tag="en" Content="English" />
+                            </c:Choice>
+                        </c:RowCard>
+                        <c:RowCard Header="{DynamicResource Settings_Motion}" Description="{DynamicResource Settings_MotionText}" Icon="{x:Static ui:SegoeFluentIcons.LightningBolt}" Margin="0,10,0,0">
+                            <c:Switch x:Name="MotionSwitch" AutomationProperties.Name="{DynamicResource Settings_Motion}" />
+                        </c:RowCard>
+                        <c:RowCard Header="{DynamicResource Window_Pin}" Description="{DynamicResource Settings_PinText}" Icon="{x:Static ui:SegoeFluentIcons.Pin}" Margin="0,10,0,0">
+                            <c:Switch x:Name="PinSwitch" AutomationProperties.Name="{DynamicResource Window_Pin}" />
+                        </c:RowCard>
+                    </StackPanel>
+                    <StackPanel Tag="App" Visibility="Collapsed">
+                        <TextBlock Text="{DynamicResource Settings_This}" Style="{StaticResource Section}" />
+                        <c:InstallCard />
+                        <c:AdminCard Margin="0,10,0,0" />
+                        <c:RowCard Margin="0,10,0,0" Header="{DynamicResource Settings_Data}" Description="{DynamicResource Settings_DataText}" Icon="{x:Static ui:SegoeFluentIcons.FolderOpen}">
+                            <Button Content="{DynamicResource Offline_Open}" Click="Data_Click" />
+                        </c:RowCard>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
 </UserControl>

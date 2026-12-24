@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 namespace Dreams.Core
 {
     /// <summary>What the copy with administrator rights can be asked to do. Nothing outside this list exists for it.</summary>
-    public enum AdminTask { Hello, Install, InstallWithDesktop, Uninstall, StartupOn, StartupOff, TweakOn, TweakOff, TweakBack, CleanScan, Clean, DnsSet, DnsFlush, NetReset }
+    public enum AdminTask { Hello, Install, InstallWithDesktop, Uninstall, StartupOn, StartupOff, TweakOn, TweakOff, TweakBack, CleanScan, Clean, DnsSet, DnsFlush, NetReset, RunSetup, CareBegin, CareLook }
 
     public sealed class AdminException : Exception { public AdminException(string message) : base(message) { } }
 
@@ -119,6 +119,7 @@ namespace Dreams.Core
                     for (string line; (line = reader.ReadLine()) != null;) writer.WriteLine(Do(line, exe, version));
                 }
                 catch (IOException) { } // the window closed
+                Care.Real.Wait();
                 return 0;
             }
         }
@@ -156,6 +157,11 @@ namespace Dreams.Core
                         break;
                     case AdminTask.DnsFlush: if (!Network.Real.Flush()) throw new InvalidOperationException("Windows did not clear it."); break;
                     case AdminTask.NetReset: Network.Real.Reset(); break;
+                    // Begin takes only the names of its own three jobs
+                    case AdminTask.CareBegin: Care.Real.Begin(subject); break;
+                    case AdminTask.CareLook: answer = Care.Real.Look(); break;
+                    // One installer from the user's own folder, after the user has chosen it in the window
+                    case AdminTask.RunSetup: answer = Offline.Run(subject).ToString(); break;
                     case AdminTask.Uninstall: Installer.Uninstall(InstallPlace.Machine); break;
                 }
                 return answer.Length == 0 ? "ok" : "ok " + answer;

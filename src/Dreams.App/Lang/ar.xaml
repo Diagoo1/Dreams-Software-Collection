@@ -2,7 +2,6 @@
     <s:String x:Key="AppTitle" xml:space="preserve">Dreams</s:String>
     <s:String x:Key="Menu_Home" xml:space="preserve">الرئيسية</s:String>
     <s:String x:Key="Menu_Clean" xml:space="preserve">التنظيف</s:String>
-    <s:String x:Key="Menu_Apps" xml:space="preserve">البرامج</s:String>
     <s:String x:Key="Menu_Tweaks" xml:space="preserve">التعديلات</s:String>
     <s:String x:Key="Menu_Startup" xml:space="preserve">بدء التشغيل</s:String>
     <s:String x:Key="Menu_Network" xml:space="preserve">الشبكة</s:String>
@@ -11,23 +10,20 @@
     <s:String x:Key="Menu_Soon" xml:space="preserve">في مرحلة قادمة</s:String>
     <s:String x:Key="Home_Subtitle" xml:space="preserve">جهازك في لمحة</s:String>
     <s:String x:Key="Home_Memory" xml:space="preserve">الذاكرة</s:String>
-    <s:String x:Key="Home_Disk" xml:space="preserve">القرص</s:String>
+    <s:String x:Key="Home_Disk" xml:space="preserve">القرص {0}</s:String>
     <s:String x:Key="Home_Processor" xml:space="preserve">المعالج</s:String>
-    <s:String x:Key="Home_Used" xml:space="preserve">{0} من {1}</s:String>
     <s:String x:Key="Home_Uptime" xml:space="preserve">يعمل منذ {0}</s:String>
-    <s:String x:Key="Home_Device" xml:space="preserve">الجهاز</s:String>
-    <s:String x:Key="Home_Windows" xml:space="preserve">ويندوز</s:String>
-    <s:String x:Key="Home_Graphics" xml:space="preserve">كرت الشاشة</s:String>
-    <s:String x:Key="Home_Board" xml:space="preserve">الطراز</s:String>
+    <s:String x:Key="Home_Windows" xml:space="preserve">نظام التشغيل</s:String>
+    <s:String x:Key="Home_Graphics" xml:space="preserve">الرسوم والشاشة</s:String>
+    <s:String x:Key="Home_Board" xml:space="preserve">الجهاز وBIOS</s:String>
     <s:String x:Key="Unit_Days">{0} يومًا|{0} أيام</s:String>
     <s:String x:Key="Unit_Hours">{0} ساعة|{0} ساعات</s:String>
     <s:String x:Key="Unit_Minutes">{0} دقيقة|{0} دقائق</s:String>
-    <s:String x:Key="Install_Title" xml:space="preserve">تثبيت على هذا الجهاز</s:String>
-    <s:String x:Key="Install_Text" xml:space="preserve">يعمل البرنامج الآن بدون تثبيت. التثبيت يضيفه إلى قائمة ابدأ وقائمة برامج ويندوز.</s:String>
+    <s:String x:Key="Install_Title" xml:space="preserve">تثبيت Dreams نفسه</s:String>
+    <s:String x:Key="Install_Text" xml:space="preserve">البرنامج يعمل الآن بدون تثبيت. التثبيت يضيفه إلى قائمة ابدأ وقائمة برامج ويندوز.</s:String>
     <s:String x:Key="Install_Desktop" xml:space="preserve">اختصار على سطح المكتب</s:String>
     <s:String x:Key="Install_Button" xml:space="preserve">تثبيت</s:String>
     <s:String x:Key="Install_Update" xml:space="preserve">تحديث النسخة المثبتة</s:String>
-    <s:String x:Key="Install_Later" xml:space="preserve">لاحقًا</s:String>
     <s:String x:Key="Install_Done" xml:space="preserve">تم التثبيت</s:String>
     <s:String x:Key="Install_DoneText" xml:space="preserve">يمكنك الآن فتح النسخة المثبتة وحذف هذا الملف.</s:String>
     <s:String x:Key="Install_Open" xml:space="preserve">فتح النسخة المثبتة</s:String>
@@ -46,17 +42,16 @@
     <s:String x:Key="Admin_No" xml:space="preserve">لم يُمنح الإذن، ولم يتغير شيء.</s:String>
     <s:String x:Key="Failed" xml:space="preserve">لم تكتمل العملية</s:String>
     <s:String x:Key="Settings_Look" xml:space="preserve">المظهر</s:String>
-    <s:String x:Key="Settings_Theme" xml:space="preserve">الألوان</s:String>
-    <s:String x:Key="Settings_ThemeText" xml:space="preserve">فاتح أو داكن أو مثل ويندوز</s:String>
-    <s:String x:Key="Theme_Auto" xml:space="preserve">مثل ويندوز</s:String>
+    <s:String x:Key="Settings_Theme" xml:space="preserve">السمة</s:String>
+    <s:String x:Key="Settings_ThemeText" xml:space="preserve">فاتح أو داكن، أو حسب إعداد ويندوز</s:String>
+    <s:String x:Key="Theme_Auto" xml:space="preserve">تلقائي</s:String>
     <s:String x:Key="Theme_Light" xml:space="preserve">فاتح</s:String>
     <s:String x:Key="Theme_Dark" xml:space="preserve">داكن</s:String>
     <s:String x:Key="Settings_Language" xml:space="preserve">اللغة</s:String>
-    <s:String x:Key="Settings_LanguageText" xml:space="preserve">تتغير فورًا</s:String>
+    <s:String x:Key="Settings_LanguageText" xml:space="preserve">لغة البرنامج واتجاه صفحاته</s:String>
     <s:String x:Key="Settings_Program" xml:space="preserve">البرنامج</s:String>
     <s:String x:Key="Settings_About" xml:space="preserve">حول</s:String>
-    <s:String x:Key="About_Text" xml:space="preserve">مجاني ومفتوح المصدر. صُنع بواسطة طارق صادق.</s:String>
-    <s:String x:Key="About_Library" xml:space="preserve">الواجهة: iNKORE.UI.WPF.Modern من iNKORE Studios والمساهمين</s:String>
+    <s:String x:Key="About_Text" xml:space="preserve">كل ما يحتاجه جهازك: برامج وتنظيف وتعديلات، مجانًا ومفتوح المصدر</s:String>
     <s:String x:Key="Cancel" xml:space="preserve">إلغاء</s:String>
     <s:String x:Key="Close" xml:space="preserve">حسنًا</s:String>
     <s:String x:Key="Menu_Toggle">فتح القائمة أو طيّها</s:String>
@@ -131,18 +126,16 @@
     <s:String x:Key="Section_Files">الملفات</s:String>
     <s:String x:Key="Section_Taskbar">شريط المهام</s:String>
     <s:String x:Key="Section_Looks">المظهر</s:String>
-    <s:String x:Key="Section_Speed">الأداء والاستخدام</s:String>
+    <s:String x:Key="Section_Speed" xml:space="preserve">الأداء</s:String>
     <s:String x:Key="Section_Privacy">الخصوصية</s:String>
     <s:String x:Key="Section_System">النظام</s:String>
     <s:String x:Key="Needs_Explorer">يظهر بعد إعادة تشغيل المستكشف</s:String>
     <s:String x:Key="Needs_SignOut">يظهر بعد تسجيل الخروج</s:String>
     <s:String x:Key="Needs_Restart">يظهر بعد إعادة تشغيل الجهاز</s:String>
-    <s:String x:Key="Tweaks_Count">{0} من {1} مفعّلة. كل تغيير يُسجَّل ويمكن التراجع عنه.</s:String>
     <s:String x:Key="Tweaks_Search">بحث في التعديلات</s:String>
     <s:String x:Key="Tweaks_Nothing">لا توجد نتائج.</s:String>
     <s:String x:Key="Tweaks_Explorer">إعادة تشغيل المستكشف</s:String>
     <s:String x:Key="Tweaks_ExplorerText">ليظهر التغيير الأخير. ستُغلق نوافذ المجلدات المفتوحة ويختفي شريط المهام لحظات.</s:String>
-    <s:String x:Key="Tweaks_ExplorerButton">إعادة التشغيل</s:String>
     <s:String x:Key="Settings_Motion">الحركة</s:String>
     <s:String x:Key="Settings_MotionText">تتوقف تلقائيًا إذا أوقفها ويندوز أو كان الجهاز بطيئًا</s:String>
     <s:String x:Key="CleanSection_Windows">ويندوز</s:String>
@@ -177,25 +170,16 @@
     <s:String x:Key="Clean_Working">جارٍ تنظيف {0}…</s:String>
     <s:String x:Key="Clean_Done">حُذف {0}.</s:String>
     <s:String x:Key="Clean_Left">بقيت ملفات قيد الاستخدام: {0}.</s:String>
-    <s:String x:Key="Clean_Sure">حذف {0}؟</s:String>
+    <s:String x:Key="Clean_Sure" xml:space="preserve">مراجعة قبل الحذف</s:String>
     <s:String x:Key="Clean_Forever">الحذف نهائي ولا يمكن التراجع عنه.</s:String>
     <s:String x:Key="Clean_Delete">حذف</s:String>
     <s:String x:Key="History_Clean">حذف {0} من «{1}»</s:String>
     <s:String x:Key="History_Gone">حذف نهائي</s:String>
     <s:String x:Key="Clean_Verb">تنظيف</s:String>
-    <s:String x:Key="Apps_Here">المثبتة</s:String>
-    <s:String x:Key="Apps_New">تثبيت جديد</s:String>
     <s:String x:Key="Apps_Search">بحث في البرامج</s:String>
-    <s:String x:Key="Apps_Sort">الترتيب</s:String>
-    <s:String x:Key="Apps_ByName">حسب الاسم</s:String>
-    <s:String x:Key="Apps_BySize">الأكبر أولًا</s:String>
-    <s:String x:Key="Apps_ByDate">الأحدث أولًا</s:String>
-    <s:String x:Key="Apps_Reading">جارٍ القراءة…</s:String>
-    <s:String x:Key="Apps_Count">عدد البرامج المثبتة: {0}</s:String>
-    <s:String x:Key="Apps_Leaving">جارٍ الإزالة…</s:String>
-    <s:String x:Key="Apps_RemoveTitle">إزالة {0}؟</s:String>
-    <s:String x:Key="Apps_RemoveText">سيفتح برنامج الإزالة الخاص به. أكمل الخطوات فيه.</s:String>
-    <s:String x:Key="Apps_FromMakers">من المصدر الرسمي لكل برنامج عبر winget، بعد التأكد من سلامة الملف.</s:String>
+    <s:String x:Key="Apps_RemoveTitle" xml:space="preserve">إزالة هذه البرامج؟</s:String>
+    <s:String x:Key="Apps_RemoveText" xml:space="preserve">تُزال بصمت عبر winget. قد يطلب ويندوز الإذن أثناء ذلك.</s:String>
+    <s:String x:Key="Apps_FromMakers" xml:space="preserve">من المصدر الرسمي لكل برنامج، بعد فحصه.</s:String>
     <s:String x:Key="Apps_NoWinget">التثبيت من هنا يحتاج App Installer من متجر مايكروسوفت. إلى حينها افتح الموقع الرسمي.</s:String>
     <s:String x:Key="Apps_OldWindows">التثبيت المباشر يحتاج ويندوز 10 (1809) أو أحدث. هنا روابط المواقع الرسمية.</s:String>
     <s:String x:Key="Apps_Site">الموقع الرسمي</s:String>
@@ -221,70 +205,8 @@
     <s:String x:Key="Result_Gone">غير متاح في المصدر الآن</s:String>
     <s:String x:Key="Result_Unsure">انتهى التثبيت لكننا لم نجده</s:String>
     <s:String x:Key="Result_Failed">لم ينجح التثبيت</s:String>
-    <s:String x:Key="AppSection_Browsers">المتصفحات</s:String>
-    <s:String x:Key="AppSection_Chat">التواصل</s:String>
-    <s:String x:Key="AppSection_Media">الصوت والفيديو</s:String>
-    <s:String x:Key="AppSection_Tools">أدوات</s:String>
-    <s:String x:Key="AppSection_Office">المستندات والملاحظات</s:String>
-    <s:String x:Key="AppSection_Design">الصور والتصميم</s:String>
-    <s:String x:Key="AppSection_Games">الألعاب</s:String>
-    <s:String x:Key="AppSection_Work">البرمجة</s:String>
-    <s:String x:Key="AppSection_Needed">تحتاجها برامج أخرى</s:String>
     <s:String x:Key="History_Installed">تثبيت {0}</s:String>
     <s:String x:Key="History_Removed">إزالة {0}</s:String>
-    <s:String x:Key="App_Google.Chrome">متصفح جوجل</s:String>
-    <s:String x:Key="App_Mozilla.Firefox">متصفح مستقل يهتم بالخصوصية</s:String>
-    <s:String x:Key="App_Brave.Brave">متصفح يحجب الإعلانات من البداية</s:String>
-    <s:String x:Key="App_Opera.Opera">متصفح بأدوات جانبية</s:String>
-    <s:String x:Key="App_Vivaldi.Vivaldi">متصفح يمكن تغيير كل شيء فيه</s:String>
-    <s:String x:Key="App_Telegram.TelegramDesktop">رسائل وقنوات ومجموعات</s:String>
-    <s:String x:Key="App_Discord.Discord">محادثات صوتية وكتابية للأصدقاء والألعاب</s:String>
-    <s:String x:Key="App_Zoom.Zoom">اجتماعات بالفيديو</s:String>
-    <s:String x:Key="App_Microsoft.Teams">اجتماعات ومحادثات العمل والدراسة</s:String>
-    <s:String x:Key="App_VideoLAN.VLC">يشغّل كل أنواع الفيديو والصوت</s:String>
-    <s:String x:Key="App_MPC-BE.MPC-BE">مشغل فيديو خفيف</s:String>
-    <s:String x:Key="App_Spotify.Spotify">موسيقى وبودكاست</s:String>
-    <s:String x:Key="App_OBSProject.OBSStudio">تسجيل الشاشة والبث المباشر</s:String>
-    <s:String x:Key="App_HandBrake.HandBrake">تحويل الفيديو وتصغيره</s:String>
-    <s:String x:Key="App_Audacity.Audacity">تسجيل الصوت وتعديله</s:String>
-    <s:String x:Key="App_ShareX.ShareX">تصوير الشاشة ومشاركتها</s:String>
-    <s:String x:Key="App_7zip.7zip">فتح الملفات المضغوطة، مجاني</s:String>
-    <s:String x:Key="App_RARLab.WinRAR">ضغط وفتح ملفات RAR، نسخة تجريبية</s:String>
-    <s:String x:Key="App_voidtools.Everything">يجد أي ملف في لحظة</s:String>
-    <s:String x:Key="App_Microsoft.PowerToys">أدوات إضافية من مايكروسوفت</s:String>
-    <s:String x:Key="App_qBittorrent.qBittorrent">تنزيل ملفات التورنت بدون إعلانات</s:String>
-    <s:String x:Key="App_AntibodySoftware.WizTree">يعرض ما يملأ القرص</s:String>
-    <s:String x:Key="App_Rufus.Rufus">يجهز فلاشة تثبيت ويندوز</s:String>
-    <s:String x:Key="App_AnyDesk.AnyDesk">التحكم في جهاز آخر عن بعد</s:String>
-    <s:String x:Key="App_Bitwarden.Bitwarden">يحفظ كلمات السر</s:String>
-    <s:String x:Key="App_CPUID.CPU-Z">تفاصيل المعالج والذاكرة</s:String>
-    <s:String x:Key="App_CrystalDewWorld.CrystalDiskInfo">صحة القرص وحرارته</s:String>
-    <s:String x:Key="App_REALiX.HWiNFO">حرارة الجهاز وكل تفاصيله</s:String>
-    <s:String x:Key="App_TheDocumentFoundation.LibreOffice">مستندات وجداول وعروض، مجاني</s:String>
-    <s:String x:Key="App_Adobe.Acrobat.Reader.64-bit">قراءة ملفات PDF</s:String>
-    <s:String x:Key="App_SumatraPDF.SumatraPDF">قارئ PDF خفيف وسريع</s:String>
-    <s:String x:Key="App_Notion.Notion">ملاحظات ومشاريع مشتركة</s:String>
-    <s:String x:Key="App_Obsidian.Obsidian">ملاحظات محفوظة على جهازك</s:String>
-    <s:String x:Key="App_dotPDN.PaintDotNet">تعديل الصور بسهولة</s:String>
-    <s:String x:Key="App_GIMP.GIMP.3">تعديل الصور باحتراف</s:String>
-    <s:String x:Key="App_KDE.Krita">رسم رقمي</s:String>
-    <s:String x:Key="App_Inkscape.Inkscape">رسم الشعارات والأشكال</s:String>
-    <s:String x:Key="App_BlenderFoundation.Blender">تصميم وتحريك ثلاثي الأبعاد</s:String>
-    <s:String x:Key="App_IrfanSkiljan.IrfanView">عارض صور خفيف</s:String>
-    <s:String x:Key="App_Valve.Steam">متجر الألعاب الأكبر</s:String>
-    <s:String x:Key="App_EpicGames.EpicGamesLauncher">متجر ألعاب، وفيه ألعاب مجانية</s:String>
-    <s:String x:Key="App_ElectronicArts.EADesktop">ألعاب EA</s:String>
-    <s:String x:Key="App_Ubisoft.Connect">ألعاب Ubisoft</s:String>
-    <s:String x:Key="App_GOG.Galaxy">ألعاب بدون حماية نسخ</s:String>
-    <s:String x:Key="App_Microsoft.VisualStudioCode">محرر أكواد</s:String>
-    <s:String x:Key="App_Notepad++.Notepad++">محرر نصوص خفيف</s:String>
-    <s:String x:Key="App_Git.Git">إدارة نسخ المشاريع</s:String>
-    <s:String x:Key="App_GitHub.GitHubDesktop">استخدام GitHub بدون أوامر</s:String>
-    <s:String x:Key="App_OpenJS.NodeJS.LTS">تشغيل JavaScript، نسخة طويلة الدعم</s:String>
-    <s:String x:Key="App_Python.Python.3.14">لغة برمجة سهلة</s:String>
-    <s:String x:Key="App_Microsoft.VCRedist.2015+.x64">تحتاجه ألعاب وبرامج كثيرة</s:String>
-    <s:String x:Key="App_Microsoft.VCRedist.2015+.x86">للبرامج ذات 32 بت</s:String>
-    <s:String x:Key="App_Microsoft.DotNet.DesktopRuntime.10">تحتاجه البرامج الحديثة المبنية على .NET</s:String>
     <s:String x:Key="Net_Which">الاتصال</s:String>
     <s:String x:Key="Net_Wireless">واي فاي</s:String>
     <s:String x:Key="Net_Cable">كابل</s:String>
@@ -296,9 +218,9 @@
     <s:String x:Key="Net_Checking">جارٍ الفحص...</s:String>
     <s:String x:Key="Net_Router">الراوتر</s:String>
     <s:String x:Key="Net_Internet">الإنترنت</s:String>
-    <s:String x:Key="Net_Names">أسماء المواقع</s:String>
-    <s:String x:Key="Net_Web">صفحات الويب</s:String>
-    <s:String x:Key="Net_NotChecked">لم يُفحص</s:String>
+    <s:String x:Key="Net_Names" xml:space="preserve">DNS</s:String>
+    <s:String x:Key="Net_Web" xml:space="preserve">المواقع</s:String>
+    <s:String x:Key="Net_NotChecked" xml:space="preserve">لم يُفحص</s:String>
     <s:String x:Key="Net_Works">يعمل</s:String>
     <s:String x:Key="Net_Stopped">لا يرد</s:String>
     <s:String x:Key="Verdict_Fine">الاتصال سليم</s:String>
@@ -319,21 +241,21 @@
     <s:String x:Key="Net_SpeedButton">قياس السرعة</s:String>
     <s:String x:Key="Net_Use">استخدام</s:String>
     <s:String x:Key="Net_Write">كتابة</s:String>
-    <s:String x:Key="Net_InUse">مستخدم</s:String>
+    <s:String x:Key="Net_InUse" xml:space="preserve">المستخدم الآن: {0}</s:String>
     <s:String x:Key="Net_NoAnswer">لا يرد</s:String>
     <s:String x:Key="Net_Fastest">الأسرع</s:String>
     <s:String x:Key="Dns_Auto">تلقائي</s:String>
-    <s:String x:Key="Dns_Auto_Text">ما يعطيه الراوتر</s:String>
-    <s:String x:Key="Dns_Cloudflare_Text">بدون حجب</s:String>
-    <s:String x:Key="Dns_Google_Text">بدون حجب</s:String>
-    <s:String x:Key="Dns_Quad9_Text">يحجب المواقع الضارة</s:String>
+    <s:String x:Key="Dns_Auto_Text" xml:space="preserve">ما يعطيه الراوتر</s:String>
+    <s:String x:Key="Dns_Cloudflare_Text" xml:space="preserve">سريع ويحترم الخصوصية</s:String>
+    <s:String x:Key="Dns_Google_Text" xml:space="preserve">ثابت ومنتشر</s:String>
+    <s:String x:Key="Dns_Quad9_Text" xml:space="preserve">يحجب المواقع الضارة</s:String>
     <s:String x:Key="Dns_OpenDNS_Text">يحجب مواقع التصيد</s:String>
-    <s:String x:Key="Dns_AdGuard_Text">يحجب الإعلانات والتتبع</s:String>
+    <s:String x:Key="Dns_AdGuard_Text" xml:space="preserve">يحجب الإعلانات</s:String>
     <s:String x:Key="Dns_Own">عنوان من عندك</s:String>
-    <s:String x:Key="Dns_Own_Text">اكتب عنوان الخادم بنفسك</s:String>
+    <s:String x:Key="Dns_Own_Text" xml:space="preserve">اكتب عنوانه بنفسك</s:String>
     <s:String x:Key="Net_First">العنوان الأول</s:String>
     <s:String x:Key="Net_Second">العنوان الثاني (اختياري)</s:String>
-    <s:String x:Key="Net_Wrong">اكتب عنوانًا صحيحًا، مثل 1.1.1.1</s:String>
+    <s:String x:Key="Net_Wrong" xml:space="preserve">العنوان غير مكتمل أو غير صحيح. مثال: 1.1.1.1</s:String>
     <s:String x:Key="Net_Silent">هذا الخادم لا يرد من شبكتك</s:String>
     <s:String x:Key="Net_SilentText">لم يتغير شيء. لو استُخدم الآن لتوقفت المواقع عن الفتح.</s:String>
     <s:String x:Key="Net_Kept">DNS هذه الشبكة محدد في إعدادات ويندوز</s:String>
@@ -353,4 +275,514 @@
     <s:String x:Key="Net_ResetDoneText">أعد تشغيل الجهاز ليكتمل التغيير.</s:String>
     <s:String x:Key="History_Dns">تغيير DNS إلى {0}</s:String>
     <s:String x:Key="History_DnsAuto">إرجاع DNS إلى التلقائي</s:String>
+    <s:String x:Key="Menu_Store" xml:space="preserve">متجر البرامج</s:String>
+    <s:String x:Key="Menu_Offline" xml:space="preserve">تثبيت بدون إنترنت</s:String>
+    <s:String x:Key="Window_Pin" xml:space="preserve">إبقاء النافذة فوق غيرها</s:String>
+    <s:String x:Key="Window_Theme" xml:space="preserve">فاتح أو داكن</s:String>
+    <s:String x:Key="Home_Morning" xml:space="preserve">صباح الخير،</s:String>
+    <s:String x:Key="Home_Evening" xml:space="preserve">مساء الخير،</s:String>
+    <s:String x:Key="Home_Load" xml:space="preserve">حمل المعالج</s:String>
+    <s:String x:Key="Home_Rest" xml:space="preserve">من {0}|المتاح {1}</s:String>
+    <s:String x:Key="Home_Install" xml:space="preserve">تثبيت البرامج</s:String>
+    <s:String x:Key="Load_Calm" xml:space="preserve">هادئ</s:String>
+    <s:String x:Key="Load_Busy" xml:space="preserve">مشغول</s:String>
+    <s:String x:Key="Load_Full" xml:space="preserve">تحت ضغط</s:String>
+    <s:String x:Key="Clock_Am" xml:space="preserve">ص</s:String>
+    <s:String x:Key="Clock_Pm" xml:space="preserve">م</s:String>
+    <s:String x:Key="Comma" xml:space="preserve">،</s:String>
+    <s:String x:Key="Day_0" xml:space="preserve">الأحد</s:String>
+    <s:String x:Key="Day_1" xml:space="preserve">الاثنين</s:String>
+    <s:String x:Key="Day_2" xml:space="preserve">الثلاثاء</s:String>
+    <s:String x:Key="Day_3" xml:space="preserve">الأربعاء</s:String>
+    <s:String x:Key="Day_4" xml:space="preserve">الخميس</s:String>
+    <s:String x:Key="Day_5" xml:space="preserve">الجمعة</s:String>
+    <s:String x:Key="Day_6" xml:space="preserve">السبت</s:String>
+    <s:String x:Key="Month_1" xml:space="preserve">يناير</s:String>
+    <s:String x:Key="Month_2" xml:space="preserve">فبراير</s:String>
+    <s:String x:Key="Month_3" xml:space="preserve">مارس</s:String>
+    <s:String x:Key="Month_4" xml:space="preserve">أبريل</s:String>
+    <s:String x:Key="Month_5" xml:space="preserve">مايو</s:String>
+    <s:String x:Key="Month_6" xml:space="preserve">يونيو</s:String>
+    <s:String x:Key="Month_7" xml:space="preserve">يوليو</s:String>
+    <s:String x:Key="Month_8" xml:space="preserve">أغسطس</s:String>
+    <s:String x:Key="Month_9" xml:space="preserve">سبتمبر</s:String>
+    <s:String x:Key="Month_10" xml:space="preserve">أكتوبر</s:String>
+    <s:String x:Key="Month_11" xml:space="preserve">نوفمبر</s:String>
+    <s:String x:Key="Month_12" xml:space="preserve">ديسمبر</s:String>
+    <s:String x:Key="Eye_Open" xml:space="preserve">إظهار البيانات الخاصة</s:String>
+    <s:String x:Key="Eye_Close" xml:space="preserve">إخفاء البيانات الخاصة</s:String>
+    <s:String x:Key="Fact_Warm" xml:space="preserve">الحرارة</s:String>
+    <s:String x:Key="Fact_Speed" xml:space="preserve">السرعة الأساسية</s:String>
+    <s:String x:Key="Fact_Cores" xml:space="preserve">الأنوية</s:String>
+    <s:String x:Key="Fact_Threads" xml:space="preserve">المسارات</s:String>
+    <s:String x:Key="Fact_Memory" xml:space="preserve">ذاكرة الكرت</s:String>
+    <s:String x:Key="Fact_Size" xml:space="preserve">الدقة</s:String>
+    <s:String x:Key="Fact_Hertz" xml:space="preserve">معدل التحديث</s:String>
+    <s:String x:Key="Fact_Scale" xml:space="preserve">التكبير</s:String>
+    <s:String x:Key="Fact_Maker" xml:space="preserve">الشركة</s:String>
+    <s:String x:Key="Fact_Model" xml:space="preserve">الطراز</s:String>
+    <s:String x:Key="Fact_Board" xml:space="preserve">اللوحة الأم</s:String>
+    <s:String x:Key="Fact_BoardSerial" xml:space="preserve">رقم اللوحة</s:String>
+    <s:String x:Key="Fact_BiosSerial" xml:space="preserve">الرقم التسلسلي</s:String>
+    <s:String x:Key="Fact_Bios" xml:space="preserve">إصدار BIOS</s:String>
+    <s:String x:Key="Fact_Version" xml:space="preserve">الإصدار</s:String>
+    <s:String x:Key="Fact_Host" xml:space="preserve">اسم الجهاز</s:String>
+    <s:String x:Key="Fact_User" xml:space="preserve">المستخدم</s:String>
+    <s:String x:Key="Fact_Mac" xml:space="preserve">عنوان MAC</s:String>
+    <s:String x:Key="Fact_Address" xml:space="preserve">العنوان الداخلي</s:String>
+    <s:String x:Key="Fact_Outside" xml:space="preserve">العنوان على الإنترنت</s:String>
+    <s:String x:Key="Fact_Asking" xml:space="preserve">جارٍ السؤال…</s:String>
+    <s:String x:Key="Screen_One" xml:space="preserve">الشاشة</s:String>
+    <s:String x:Key="Screen_Many" xml:space="preserve">الشاشة الرئيسية من {0}</s:String>
+    <s:String x:Key="Tweaks_Text" xml:space="preserve">كل تغيير يُسجَّل ويمكن الرجوع عنه بالضبط كما كان.</s:String>
+    <s:String x:Key="Tweaks_Advice" xml:space="preserve">رأينا في التعديل</s:String>
+    <s:String x:Key="Tweaks_OnCount" xml:space="preserve">المفعّل {0} من {1} تعديلًا</s:String>
+    <s:String x:Key="Tweaks_Best" xml:space="preserve">تحديد الموصى به</s:String>
+    <s:String x:Key="Tweaks_BestDone" xml:space="preserve">كل الموصى به مفعّل</s:String>
+    <s:String x:Key="Tweaks_BestLeft" xml:space="preserve">غير مفعّل من الموصى به: {0}</s:String>
+    <s:String x:Key="Licence_Yes" xml:space="preserve">مُنشَّط</s:String>
+    <s:String x:Key="Licence_No" xml:space="preserve">غير مُنشَّط</s:String>
+    <s:String x:Key="Licence_Unknown" xml:space="preserve">غير معروف</s:String>
+    <s:String x:Key="Advice_All" xml:space="preserve">كل التعديلات</s:String>
+    <s:String x:Key="Advice_Recommended" xml:space="preserve">موصى به</s:String>
+    <s:String x:Key="Advice_Optional" xml:space="preserve">اختياري</s:String>
+    <s:String x:Key="Advice_Careful" xml:space="preserve">بحذر</s:String>
+    <s:String x:Key="Advice_Risky" xml:space="preserve">خطر</s:String>
+    <s:String x:Key="Section_Services" xml:space="preserve">الخدمات</s:String>
+    <s:String x:Key="Section_Network" xml:space="preserve">الشبكة</s:String>
+    <s:String x:Key="Tweak_TickBoxes" xml:space="preserve">مربعات اختيار للملفات</s:String>
+    <s:String x:Key="Tweak_TickBoxes_Text" xml:space="preserve">تحدد عدة ملفات بالماوس فقط</s:String>
+    <s:String x:Key="Tweak_RestoreFolders" xml:space="preserve">فتح المجلدات السابقة عند الدخول</s:String>
+    <s:String x:Key="Tweak_RestoreFolders_Text" xml:space="preserve">تعود نوافذ المجلدات كما تركتها</s:String>
+    <s:String x:Key="Tweak_DesktopPc" xml:space="preserve">هذا الكمبيوتر على سطح المكتب</s:String>
+    <s:String x:Key="Tweak_DesktopPc_Text" xml:space="preserve">الأيقونة القديمة المعروفة</s:String>
+    <s:String x:Key="Tweak_NoExplorerAds" xml:space="preserve">إيقاف إعلانات المستكشف</s:String>
+    <s:String x:Key="Tweak_NoExplorerAds_Text" xml:space="preserve">عروض OneDrive وغيره داخل المجلدات</s:String>
+    <s:String x:Key="Tweak_ClipboardHistory" xml:space="preserve">سجل الحافظة</s:String>
+    <s:String x:Key="Tweak_ClipboardHistory_Text" xml:space="preserve">اضغط Win+V لترى كل ما نسخته</s:String>
+    <s:String x:Key="Tweak_TaskbarLabels" xml:space="preserve">أسماء النوافذ على شريط المهام</s:String>
+    <s:String x:Key="Tweak_TaskbarLabels_Text" xml:space="preserve">كل نافذة وحدها مع اسمها</s:String>
+    <s:String x:Key="Tweak_NoBadges" xml:space="preserve">إخفاء أعداد الإشعارات</s:String>
+    <s:String x:Key="Tweak_NoBadges_Text" xml:space="preserve">بدون الأرقام على أيقونات شريط المهام</s:String>
+    <s:String x:Key="Tweak_TitleColor" xml:space="preserve">لون مميز لإطار النوافذ</s:String>
+    <s:String x:Key="Tweak_TitleColor_Text" xml:space="preserve">لون ويندوز على العناوين والحواف</s:String>
+    <s:String x:Key="Tweak_SharpWallpaper" xml:space="preserve">خلفية بجودتها الكاملة</s:String>
+    <s:String x:Key="Tweak_SharpWallpaper_Text" xml:space="preserve">بدون ضغط ويندوز للصورة. اختر الخلفية من جديد بعدها</s:String>
+    <s:String x:Key="Tweak_LessAnimations" xml:space="preserve">حركة أقل للنوافذ</s:String>
+    <s:String x:Key="Tweak_LessAnimations_Text" xml:space="preserve">النوافذ وشريط المهام بدون حركة، أخف على الجهاز الضعيف</s:String>
+    <s:String x:Key="Tweak_WindowedGames" xml:space="preserve">تحسين الألعاب داخل نافذة</s:String>
+    <s:String x:Key="Tweak_WindowedGames_Text" xml:space="preserve">تأخير أقل في ألعاب DirectX 10 و11</s:String>
+    <s:String x:Key="Tweak_HighPerformance" xml:space="preserve">خطة الأداء العالي</s:String>
+    <s:String x:Key="Tweak_HighPerformance_Text" xml:space="preserve">سرعة ثابتة، لكن كهرباء وحرارة أكثر وبطارية أقصر</s:String>
+    <s:String x:Key="Tweak_Hags" xml:space="preserve">جدولة كرت الشاشة</s:String>
+    <s:String x:Key="Tweak_Hags_Text" xml:space="preserve">يحتاجها توليد الإطارات DLSS. قد تتعارض مع كروت قديمة</s:String>
+    <s:String x:Key="Tweak_NoThrottling" xml:space="preserve">إيقاف توفير الطاقة للبرامج</s:String>
+    <s:String x:Key="Tweak_NoThrottling_Text" xml:space="preserve">لا يبطئ ويندوز ما يعمل في الخلفية. يقصّر البطارية</s:String>
+    <s:String x:Key="Tweak_NoBackgroundApps" xml:space="preserve">منع تطبيقات المتجر في الخلفية</s:String>
+    <s:String x:Key="Tweak_NoBackgroundApps_Text" xml:space="preserve">ذاكرة أقل، لكن قد لا تصل إشعارات بعضها</s:String>
+    <s:String x:Key="Tweak_NoMemoryIntegrity" xml:space="preserve">إيقاف سلامة الذاكرة</s:String>
+    <s:String x:Key="Tweak_NoMemoryIntegrity_Text" xml:space="preserve">قد تزيد إطارات بعض الألعاب، وتُضعف حماية النظام</s:String>
+    <s:String x:Key="Tweak_NoMemoryIntegrity_Risk" xml:space="preserve">سلامة الذاكرة (Core isolation) تمنع البرامج الضارة من دخول قلب ويندوز. بدونها يصبح جهازك أضعف أمامها، وقد ترفض بعض الألعاب التي تمنع الغش أن تعمل. استخدمه فقط إن كانت اللعبة أهم، وأرجعه بعدها.</s:String>
+    <s:String x:Key="Tweak_NoWebSearch" xml:space="preserve">بحث ابدأ بدون الويب</s:String>
+    <s:String x:Key="Tweak_NoWebSearch_Text" xml:space="preserve">نتائج من جهازك فقط. بعض إصدارات ويندوز 11 لا تلتزم به</s:String>
+    <s:String x:Key="Tweak_NoStartAds" xml:space="preserve">إيقاف توصيات قائمة ابدأ</s:String>
+    <s:String x:Key="Tweak_NoStartAds_Text" xml:space="preserve">بدون تطبيقات مقترحة ولا إعلانات الحساب</s:String>
+    <s:String x:Key="Tweak_NoLockTips" xml:space="preserve">إيقاف نصائح شاشة القفل</s:String>
+    <s:String x:Key="Tweak_NoLockTips_Text" xml:space="preserve">تبقى الصورة وحدها</s:String>
+    <s:String x:Key="Tweak_NoFinishSetup" xml:space="preserve">إيقاف «أكمل إعداد جهازك»</s:String>
+    <s:String x:Key="Tweak_NoFinishSetup_Text" xml:space="preserve">الشاشة التي تظهر بعد التحديثات</s:String>
+    <s:String x:Key="Tweak_NoTailored" xml:space="preserve">إيقاف التجارب المخصصة</s:String>
+    <s:String x:Key="Tweak_NoTailored_Text" xml:space="preserve">لا تُستخدم بيانات التشخيص لاقتراحات وإعلانات</s:String>
+    <s:String x:Key="Tweak_NoFeedback" xml:space="preserve">إيقاف طلبات التقييم</s:String>
+    <s:String x:Key="Tweak_NoFeedback_Text" xml:space="preserve">لن يسألك ويندوز عن رأيك فيه</s:String>
+    <s:String x:Key="Tweak_NoLanguageList" xml:space="preserve">إخفاء لغاتك عن المواقع</s:String>
+    <s:String x:Key="Tweak_NoLanguageList_Text" xml:space="preserve">قد تفتح بعض المواقع بلغة أخرى</s:String>
+    <s:String x:Key="Tweak_NoAppTracking" xml:space="preserve">عدم تتبع البرامج التي تفتحها</s:String>
+    <s:String x:Key="Tweak_NoAppTracking_Text" xml:space="preserve">لن تظهر الأكثر استخدامًا في ابدأ</s:String>
+    <s:String x:Key="Tweak_NoInk" xml:space="preserve">إيقاف تعلّم الكتابة</s:String>
+    <s:String x:Key="Tweak_NoInk_Text" xml:space="preserve">لا يجمع ويندوز كلماتك وخط يدك. الاقتراحات تصبح أقل دقة</s:String>
+    <s:String x:Key="Tweak_NoRecentFiles" xml:space="preserve">إخفاء الملفات الأخيرة</s:String>
+    <s:String x:Key="Tweak_NoRecentFiles_Text" xml:space="preserve">من الصفحة الأولى للمستكشف</s:String>
+    <s:String x:Key="Tweak_NoLocation" xml:space="preserve">إيقاف تحديد الموقع</s:String>
+    <s:String x:Key="Tweak_NoLocation_Text" xml:space="preserve">تتوقف الخرائط والطقس المحلي و«العثور على جهازي»</s:String>
+    <s:String x:Key="Tweak_NoRecall" xml:space="preserve">إيقاف Recall</s:String>
+    <s:String x:Key="Tweak_NoRecall_Text" xml:space="preserve">لا يحفظ ويندوز صورًا لما على شاشتك</s:String>
+    <s:String x:Key="Tweak_SvcTelemetry" xml:space="preserve">خدمة بيانات الاستخدام</s:String>
+    <s:String x:Key="Tweak_SvcTelemetry_Text" xml:space="preserve">توقف DiagTrack التي ترسل بيانات لمايكروسوفت</s:String>
+    <s:String x:Key="Tweak_SvcMaps" xml:space="preserve">خدمة الخرائط المحفوظة</s:String>
+    <s:String x:Key="Tweak_SvcMaps_Text" xml:space="preserve">لا يحتاجها إلا تطبيق الخرائط بدون إنترنت</s:String>
+    <s:String x:Key="Tweak_SvcDemo" xml:space="preserve">خدمة أجهزة العرض</s:String>
+    <s:String x:Key="Tweak_SvcDemo_Text" xml:space="preserve">لأجهزة المحلات فقط</s:String>
+    <s:String x:Key="Tweak_SvcFax" xml:space="preserve">خدمة الفاكس</s:String>
+    <s:String x:Key="Tweak_SvcFax_Text" xml:space="preserve">إن لم تكن ترسل فاكسًا</s:String>
+    <s:String x:Key="Tweak_SvcErrors" xml:space="preserve">خدمة تقارير الأخطاء</s:String>
+    <s:String x:Key="Tweak_SvcErrors_Text" xml:space="preserve">لن تُرسل تقارير الأعطال ولن تُقترح حلول</s:String>
+    <s:String x:Key="Tweak_SvcMedia" xml:space="preserve">مشاركة مكتبة الوسائط</s:String>
+    <s:String x:Key="Tweak_SvcMedia_Text" xml:space="preserve">لا يصل التلفاز إلى فيديوهات Windows Media Player</s:String>
+    <s:String x:Key="Tweak_SvcInsider" xml:space="preserve">خدمة النسخ التجريبية</s:String>
+    <s:String x:Key="Tweak_SvcInsider_Text" xml:space="preserve">إن لم تكن مشتركًا في Windows Insider</s:String>
+    <s:String x:Key="Tweak_SvcWebDav" xml:space="preserve">خدمة مجلدات الويب</s:String>
+    <s:String x:Key="Tweak_SvcWebDav_Text" xml:space="preserve">تفتح مجلدات WebDAV القديمة</s:String>
+    <s:String x:Key="Tweak_SvcPrint" xml:space="preserve">خدمة الطباعة</s:String>
+    <s:String x:Key="Tweak_SvcPrint_Text" xml:space="preserve">تتوقف كل الطابعات والطباعة إلى PDF</s:String>
+    <s:String x:Key="Tweak_SvcSearch" xml:space="preserve">فهرسة البحث</s:String>
+    <s:String x:Key="Tweak_SvcSearch_Text" xml:space="preserve">بحث أبطأ في الملفات وفي Outlook</s:String>
+    <s:String x:Key="Tweak_SvcSysMain" xml:space="preserve">خدمة SysMain</s:String>
+    <s:String x:Key="Tweak_SvcSysMain_Text" xml:space="preserve">قد يفيد مع قرص HDD مزدحم، ويبطئ فتح البرامج عادة</s:String>
+    <s:String x:Key="Tweak_SvcBluetooth" xml:space="preserve">خدمات البلوتوث</s:String>
+    <s:String x:Key="Tweak_SvcBluetooth_Text" xml:space="preserve">تتوقف السماعات والماوس والأجهزة اللاسلكية بالبلوتوث</s:String>
+    <s:String x:Key="Tweak_SvcXbox" xml:space="preserve">خدمات Xbox</s:String>
+    <s:String x:Key="Tweak_SvcXbox_Text" xml:space="preserve">تتوقف ألعاب Game Pass وحفظها ويد Xbox اللاسلكية</s:String>
+    <s:String x:Key="Tweak_SvcRemote" xml:space="preserve">خدمات سطح المكتب البعيد</s:String>
+    <s:String x:Key="Tweak_SvcRemote_Text" xml:space="preserve">لا يستطيع أحد الدخول إلى جهازك بها</s:String>
+    <s:String x:Key="Tweak_SvcSmartCard" xml:space="preserve">خدمات البطاقات الذكية</s:String>
+    <s:String x:Key="Tweak_SvcSmartCard_Text" xml:space="preserve">بطاقات الدخول والتوقيع في الشركات</s:String>
+    <s:String x:Key="Tweak_SvcFinger" xml:space="preserve">خدمة البصمة والوجه</s:String>
+    <s:String x:Key="Tweak_SvcFinger_Text" xml:space="preserve">يتوقف الدخول بالبصمة والوجه. تأكد أنك تعرف الرقم السري</s:String>
+    <s:String x:Key="Tweak_SvcSensors" xml:space="preserve">خدمات الحساسات</s:String>
+    <s:String x:Key="Tweak_SvcSensors_Text" xml:space="preserve">يتوقف دوران الشاشة والسطوع التلقائي</s:String>
+    <s:String x:Key="Tweak_SvcDevices" xml:space="preserve">اكتشاف الأجهزة على الشبكة</s:String>
+    <s:String x:Key="Tweak_SvcDevices_Text" xml:space="preserve">قد لا يظهر التلفاز وبعض أجهزة الشبكة</s:String>
+    <s:String x:Key="Tweak_NoUpdateSharing" xml:space="preserve">عدم رفع التحديثات لغيرك</s:String>
+    <s:String x:Key="Tweak_NoUpdateSharing_Text" xml:space="preserve">التحديثات تعمل، لكن لا تُرسل من جهازك للآخرين</s:String>
+    <s:String x:Key="Tweak_NoRemoteHelp" xml:space="preserve">إيقاف المساعدة عن بُعد</s:String>
+    <s:String x:Key="Tweak_NoRemoteHelp_Text" xml:space="preserve">لا يُطلب التحكم في جهازك عبر الدعوات القديمة</s:String>
+    <s:String x:Key="Tweak_PreferIPv4" xml:space="preserve">تفضيل IPv4</s:String>
+    <s:String x:Key="Tweak_PreferIPv4_Text" xml:space="preserve">لمن لديه بطء مع IPv6. لا يوقف IPv6</s:String>
+    <s:String x:Key="Tweak_NoTeredo" xml:space="preserve">إيقاف Teredo</s:String>
+    <s:String x:Key="Tweak_NoTeredo_Text" xml:space="preserve">قد يتأثر اللعب والمحادثة في Xbox</s:String>
+    <s:String x:Key="Tweak_NoLlmnr" xml:space="preserve">إيقاف LLMNR</s:String>
+    <s:String x:Key="Tweak_NoLlmnr_Text" xml:space="preserve">أأمن في الشبكات العامة. قد لا تُعرف أجهزة قديمة بأسمائها</s:String>
+    <s:String x:Key="Tweak_OneDnsPath" xml:space="preserve">سؤال DNS من اتصال واحد</s:String>
+    <s:String x:Key="Tweak_OneDnsPath_Text" xml:space="preserve">يمنع تسرب الأسماء خارج VPN. قد يبطئ فتح المواقع</s:String>
+    <s:String x:Key="Tweak_NoAutoplay" xml:space="preserve">إيقاف التشغيل التلقائي</s:String>
+    <s:String x:Key="Tweak_NoAutoplay_Text" xml:space="preserve">لا يفتح شيء وحده عند توصيل فلاشة</s:String>
+    <s:String x:Key="Tweak_NoHibernate" xml:space="preserve">إيقاف الإسبات</s:String>
+    <s:String x:Key="Tweak_NoHibernate_Text" xml:space="preserve">يوفر مساحة كبيرة، ويوقف بدء التشغيل السريع أيضًا</s:String>
+    <s:String x:Key="Tweak_NoAutoRestart" xml:space="preserve">البقاء على الشاشة الزرقاء</s:String>
+    <s:String x:Key="Tweak_NoAutoRestart_Text" xml:space="preserve">لا يعيد التشغيل وحده، فتقرأ سبب العطل</s:String>
+    <s:String x:Key="Tweak_NoWpbt" xml:space="preserve">منع برامج الشركة من BIOS</s:String>
+    <s:String x:Key="Tweak_NoWpbt_Text" xml:space="preserve">بعض الأجهزة تثبّت برنامج الشركة منه بعد كل فورمات</s:String>
+    <s:String x:Key="Clean_Text" xml:space="preserve">لن يُحذف إلا ما تختاره، والملفات المستخدمة الآن تبقى.</s:String>
+    <s:String x:Key="Clean_LookAgain" xml:space="preserve">فحص من جديد</s:String>
+    <s:String x:Key="Clean_Storage" xml:space="preserve">مساحة التخزين</s:String>
+    <s:String x:Key="Clean_Startup" xml:space="preserve">برامج بدء التشغيل</s:String>
+    <s:String x:Key="Clean_Manage" xml:space="preserve">إدارة</s:String>
+    <s:String x:Key="Clean_StartupCount" xml:space="preserve">مفعّلة: {0}</s:String>
+    <s:String x:Key="Clean_StartupText" xml:space="preserve">من {0} في القائمة. الأقل أسرع في الفتح</s:String>
+    <s:String x:Key="Clean_What" xml:space="preserve">جاهز للتنظيف</s:String>
+    <s:String x:Key="Clean_All" xml:space="preserve">تحديد كل «{0}»</s:String>
+    <s:String x:Key="Clean_Chosen" xml:space="preserve">المحدد: {0} · {1}</s:String>
+    <s:String x:Key="Clean_Program_Text" xml:space="preserve">نسخ مؤقتة. الحساب والإعدادات لا تتأثر</s:String>
+    <s:String x:Key="Clean_Recent" xml:space="preserve">قائمة الملفات الأخيرة</s:String>
+    <s:String x:Key="Clean_Recent_Text" xml:space="preserve">روابط فقط، والملفات نفسها تبقى</s:String>
+    <s:String x:Key="Clean_Typed" xml:space="preserve">ما كتبته في «تشغيل» وشريط العنوان</s:String>
+    <s:String x:Key="Clean_Typed_Text" xml:space="preserve">سجل الأوامر والمسارات في ويندوز</s:String>
+    <s:String x:Key="CleanSection_Windows_Text" xml:space="preserve">بقايا النظام والتحديثات</s:String>
+    <s:String x:Key="CleanSection_Browsers_Text" xml:space="preserve">نسخ مؤقتة من المواقع</s:String>
+    <s:String x:Key="CleanSection_Programs" xml:space="preserve">البرامج</s:String>
+    <s:String x:Key="CleanSection_Programs_Text" xml:space="preserve">ملفات مؤقتة لبرامج كل يوم</s:String>
+    <s:String x:Key="CleanSection_Games" xml:space="preserve">الألعاب</s:String>
+    <s:String x:Key="CleanSection_Games_Text" xml:space="preserve">ذاكرة الرسوم ومتاجر الألعاب</s:String>
+    <s:String x:Key="CleanSection_Privacy" xml:space="preserve">الخصوصية</s:String>
+    <s:String x:Key="CleanSection_Privacy_Text" xml:space="preserve">آثار ما فتحته وكتبته</s:String>
+    <s:String x:Key="CleanSection_Yours_Text" xml:space="preserve">راجعها قبل الحذف</s:String>
+    <s:String x:Key="Apps_SiteOnly" xml:space="preserve">من الموقع فقط</s:String>
+    <s:String x:Key="Apps_Choose" xml:space="preserve">اختر البرامج التي تريدها.</s:String>
+    <s:String x:Key="Apps_Ready" xml:space="preserve">جاهز للبدء</s:String>
+    <s:String x:Key="Apps_Chosen" xml:space="preserve">المحدد: {0}</s:String>
+    <s:String x:Key="Apps_ChooseNone" xml:space="preserve">إلغاء التحديد</s:String>
+    <s:String x:Key="Apps_RemoveCount" xml:space="preserve">إزالة ({0})</s:String>
+    <s:String x:Key="Apps_Removing" xml:space="preserve">جارٍ إزالة {0} ({1} من {2})</s:String>
+    <s:String x:Key="Apps_RemovingNow" xml:space="preserve">جارٍ الإزالة…</s:String>
+    <s:String x:Key="Apps_RemoveDone" xml:space="preserve">أُزيل {0} من {1}.</s:String>
+    <s:String x:Key="Result_Removed" xml:space="preserve">تمت الإزالة</s:String>
+    <s:String x:Key="Result_NotRemoved" xml:space="preserve">لم تنجح الإزالة</s:String>
+    <s:String x:Key="AppSection_All" xml:space="preserve">الكل</s:String>
+    <s:String x:Key="AppSection_Browsers" xml:space="preserve">المتصفحات</s:String>
+    <s:String x:Key="AppSection_Chat" xml:space="preserve">التواصل</s:String>
+    <s:String x:Key="AppSection_Media" xml:space="preserve">الوسائط</s:String>
+    <s:String x:Key="AppSection_Office" xml:space="preserve">المستندات</s:String>
+    <s:String x:Key="AppSection_Design" xml:space="preserve">التصميم</s:String>
+    <s:String x:Key="AppSection_Games" xml:space="preserve">الألعاب</s:String>
+    <s:String x:Key="AppSection_Work" xml:space="preserve">التطوير</s:String>
+    <s:String x:Key="AppSection_Tools" xml:space="preserve">الأدوات</s:String>
+    <s:String x:Key="AppSection_Security" xml:space="preserve">الأمان</s:String>
+    <s:String x:Key="AppSection_Print" xml:space="preserve">طباعة 3D</s:String>
+    <s:String x:Key="AppSection_Needed" xml:space="preserve">المكونات</s:String>
+    <s:String x:Key="Offline_Text" xml:space="preserve">ملفات التثبيت التي عندك، تُثبَّت كلها بصمت وبدون إنترنت.</s:String>
+    <s:String x:Key="Offline_Folder" xml:space="preserve">مجلد البرامج</s:String>
+    <s:String x:Key="Offline_Read" xml:space="preserve">قراءة المجلد من جديد</s:String>
+    <s:String x:Key="Offline_Change" xml:space="preserve">تغيير المجلد</s:String>
+    <s:String x:Key="Offline_Open" xml:space="preserve">فتح المجلد</s:String>
+    <s:String x:Key="Offline_Create" xml:space="preserve">إنشاء المجلدات</s:String>
+    <s:String x:Key="Offline_Step" xml:space="preserve">الخطوة {0}</s:String>
+    <s:String x:Key="Offline_Step1" xml:space="preserve">أنشئ المجلدات</s:String>
+    <s:String x:Key="Offline_Step1_Text" xml:space="preserve">زر واحد ينشئ 12 مجلدًا: ألعاب، وسائط، تصميم وغيرها.</s:String>
+    <s:String x:Key="Offline_Step2" xml:space="preserve">ضع ملفاتك</s:String>
+    <s:String x:Key="Offline_Step2_Text" xml:space="preserve">ملف exe أو msi في مجلد قسمه، أو مجلد كامل لكل برنامج.</s:String>
+    <s:String x:Key="Offline_Step3" xml:space="preserve">ثبّتها مرة واحدة</s:String>
+    <s:String x:Key="Offline_Step3_Text" xml:space="preserve">تظهر هنا بأيقوناتها. اختر ما تريد واضغط تثبيت.</s:String>
+    <s:String x:Key="Offline_Silent" xml:space="preserve">صامت</s:String>
+    <s:String x:Key="Offline_Window" xml:space="preserve">يعمل كما هو</s:String>
+    <s:String x:Key="Offline_AsIs" xml:space="preserve">نوعه غير معروف، قد تظهر نافذته</s:String>
+    <s:String x:Key="Offline_NothingHere" xml:space="preserve">لا توجد ملفات تثبيت هنا.</s:String>
+    <s:String x:Key="Offline_AskText" xml:space="preserve">هذه ملفاتك أنت وليست من مصدر نعرفه، وستعمل بصلاحيات المسؤول. تابع فقط إن كنت تثق بها. يُطلب الإذن مرة واحدة.</s:String>
+    <s:String x:Key="Offline_Pause" xml:space="preserve">إيقاف مؤقت</s:String>
+    <s:String x:Key="Offline_Resume" xml:space="preserve">متابعة</s:String>
+    <s:String x:Key="Offline_Paused" xml:space="preserve">متوقف مؤقتًا</s:String>
+    <s:String x:Key="Offline_Compression" xml:space="preserve">ضغط الملفات</s:String>
+    <s:String x:Key="Offline_Design" xml:space="preserve">التصميم</s:String>
+    <s:String x:Key="Offline_Drivers" xml:space="preserve">التعريفات</s:String>
+    <s:String x:Key="Offline_Gaming" xml:space="preserve">الألعاب</s:String>
+    <s:String x:Key="Offline_Internet" xml:space="preserve">الإنترنت</s:String>
+    <s:String x:Key="Offline_Media" xml:space="preserve">الوسائط</s:String>
+    <s:String x:Key="Offline_Office" xml:space="preserve">المكتب</s:String>
+    <s:String x:Key="Offline_PDF" xml:space="preserve">ملفات PDF</s:String>
+    <s:String x:Key="Offline_Security" xml:space="preserve">الأمان</s:String>
+    <s:String x:Key="Offline_System" xml:space="preserve">النظام</s:String>
+    <s:String x:Key="Offline_Tools" xml:space="preserve">الأدوات</s:String>
+    <s:String x:Key="Offline_Utilities" xml:space="preserve">أدوات مساعدة</s:String>
+    <s:String x:Key="Net_DnsText" xml:space="preserve">يحوّل أسماء المواقع إلى عناوين. نتأكد أن الخادم يرد قبل استخدامه.</s:String>
+    <s:String x:Key="Net_NotMeasured" xml:space="preserve">لم يُقَس</s:String>
+    <s:String x:Key="Net_YourAddress" xml:space="preserve">لم يُكتب عنوان</s:String>
+    <s:String x:Key="Net_FromRouter" xml:space="preserve">من الراوتر</s:String>
+    <s:String x:Key="Dns_CloudflareSafe_Text" xml:space="preserve">يحجب المواقع الضارة</s:String>
+    <s:String x:Key="Dns_CloudflareFamily_Text" xml:space="preserve">بلا محتوى إباحي</s:String>
+    <s:String x:Key="Dns_AdGuardFamily_Text" xml:space="preserve">بلا إعلانات أو إباحية</s:String>
+    <s:String x:Key="Fact_Zone" xml:space="preserve">حرارة اللوحة</s:String>
+    <s:String x:Key="Menu_Apps" xml:space="preserve">البرامج</s:String>
+    <s:String x:Key="Menu_Care" xml:space="preserve">العناية بالجهاز</s:String>
+    <s:String x:Key="Home_Clean" xml:space="preserve">تنظيف الجهاز</s:String>
+    <s:String x:Key="Home_Tweaks" xml:space="preserve">تعديلات ويندوز</s:String>
+    <s:String x:Key="Home_StoreText" xml:space="preserve">{0} برنامجًا من مصادرها</s:String>
+    <s:String x:Key="Home_CleanNever" xml:space="preserve">لم تنظّف بعد</s:String>
+    <s:String x:Key="Home_CleanLast" xml:space="preserve">آخر مرة {0}</s:String>
+    <s:String x:Key="Home_TweaksText" xml:space="preserve">{0} من {1} مفعّلة</s:String>
+    <s:String x:Key="Home_Specs" xml:space="preserve">مواصفات الجهاز</s:String>
+    <s:String x:Key="Fact_Running" xml:space="preserve">يعمل الآن</s:String>
+    <s:String x:Key="Fact_RunningText" xml:space="preserve">{0} عملية · {1} خدمة</s:String>
+    <s:String x:Key="Settings_Text" xml:space="preserve">اختر ما تريد من أي قسم، ثم اضغط تطبيق.</s:String>
+    <s:String x:Key="Settings_App" xml:space="preserve">البرنامج</s:String>
+    <s:String x:Key="Settings_Accent" xml:space="preserve">لون البرنامج</s:String>
+    <s:String x:Key="Settings_AccentText" xml:space="preserve">لون واحد أو تدرج، ويتطبق على البرنامج كله</s:String>
+    <s:String x:Key="Settings_Ground" xml:space="preserve">لون الخلفية</s:String>
+    <s:String x:Key="Settings_GroundText" xml:space="preserve">لون واحد أو متدرج، ويتغمّق أو يفتح وحده ليبقى الكلام واضحًا</s:String>
+    <s:String x:Key="Settings_Font" xml:space="preserve">خط البرنامج</s:String>
+    <s:String x:Key="Settings_FontText" xml:space="preserve">من الخطوط العربية على جهازك</s:String>
+    <s:String x:Key="Settings_PinText" xml:space="preserve">تبقى النافذة ظاهرة فوق باقي البرامج</s:String>
+    <s:String x:Key="Settings_Data" xml:space="preserve">مجلد البيانات</s:String>
+    <s:String x:Key="Settings_DataText" xml:space="preserve">سجل التغييرات وسجل الأخطاء</s:String>
+    <s:String x:Key="Settings_Reset" xml:space="preserve">المظهر الافتراضي</s:String>
+    <s:String x:Key="Settings_ResetText" xml:space="preserve">يعيد الألوان والخط والحركة كما كانت، ولا يمس شيئًا آخر</s:String>
+    <s:String x:Key="Settings_ResetButton" xml:space="preserve">استعادة</s:String>
+    <s:String x:Key="Color_Own" xml:space="preserve">اختر لونك بنفسك</s:String>
+    <s:String x:Key="Color_Two" xml:space="preserve">تدرج من لونين</s:String>
+    <s:String x:Key="Color_First" xml:space="preserve">الأول</s:String>
+    <s:String x:Key="Color_Second" xml:space="preserve">الثاني</s:String>
+    <s:String x:Key="Color_Number" xml:space="preserve">رقم اللون</s:String>
+    <s:String x:Key="About_Page" xml:space="preserve">صفحة البرنامج</s:String>
+    <s:String x:Key="About_Name" xml:space="preserve">طارق صادق</s:String>
+    <s:String x:Key="About_Role" xml:space="preserve">المصمم والمطور</s:String>
+    <s:String x:Key="About_Made" xml:space="preserve">صُنع بكل</s:String>
+    <s:String x:Key="About_By" xml:space="preserve">بواسطة</s:String>
+    <s:String x:Key="Clean_Free" xml:space="preserve">المتاح {0}</s:String>
+    <s:String x:Key="Swatch_Gradient" xml:space="preserve">تدرج {0}</s:String>
+    <s:String x:Key="Swatch_Color" xml:space="preserve">لون {0}</s:String>
+    <s:String x:Key="History_Empty" xml:space="preserve">أي تعديل أو تنظيف أو تثبيت يظهر هنا، ومعه زر التراجع إن أمكن.</s:String>
+    <s:String x:Key="Menu_Word" xml:space="preserve">القائمة</s:String>
+    <s:String x:Key="Menu_App" xml:space="preserve">البرنامج</s:String>
+    <s:String x:Key="Menu_About" xml:space="preserve">حول البرنامج</s:String>
+    <s:String x:Key="Settings_Search" xml:space="preserve">بحث في الإعدادات</s:String>
+    <s:String x:Key="Settings_General" xml:space="preserve">عام</s:String>
+    <s:String x:Key="Settings_Use" xml:space="preserve">الاستخدام</s:String>
+    <s:String x:Key="Settings_This" xml:space="preserve">هذه النسخة</s:String>
+    <s:String x:Key="Color_Ready" xml:space="preserve">ألوان مقترحة</s:String>
+    <s:String x:Key="Color_Gradients" xml:space="preserve">تدرجات</s:String>
+    <s:String x:Key="About_Check" xml:space="preserve">البحث عن تحديث</s:String>
+    <s:String x:Key="About_Mail" xml:space="preserve">راسلني</s:String>
+    <s:String x:Key="About_Donate" xml:space="preserve">دعم البرنامج</s:String>
+    <s:String x:Key="Update_None" xml:space="preserve">عندك أحدث إصدار</s:String>
+    <s:String x:Key="Update_NoneText" xml:space="preserve">الإصدار {0} هو الأحدث الآن.</s:String>
+    <s:String x:Key="Update_New" xml:space="preserve">يوجد إصدار أحدث: {0}</s:String>
+    <s:String x:Key="Update_NewText" xml:space="preserve">تُفتح صفحة التنزيل في المتصفح، وتختار منها الملف الجديد.</s:String>
+    <s:String x:Key="Update_Open" xml:space="preserve">فتح صفحة التنزيل</s:String>
+    <s:String x:Key="Update_Failed" xml:space="preserve">تعذر البحث عن تحديث</s:String>
+    <s:String x:Key="Update_FailedText" xml:space="preserve">راجع اتصال الإنترنت ثم حاول مرة أخرى.</s:String>
+    <s:String x:Key="Unit_Apps" xml:space="preserve">{0} برنامج|{0} برامج|برنامج واحد|برنامجان</s:String>
+    <s:String x:Key="Set_Basics" xml:space="preserve">أساسيات أي جهاز</s:String>
+    <s:String x:Key="Set_Basics_Text" xml:space="preserve">متصفح وفيديو وPDF وضغط</s:String>
+    <s:String x:Key="Set_Games" xml:space="preserve">للألعاب</s:String>
+    <s:String x:Key="Set_Games_Text" xml:space="preserve">المتاجر والصوت والتسجيل</s:String>
+    <s:String x:Key="Set_Study" xml:space="preserve">للدراسة والعمل</s:String>
+    <s:String x:Key="Set_Study_Text" xml:space="preserve">مستندات وملاحظات واجتماعات</s:String>
+    <s:String x:Key="Set_Code" xml:space="preserve">للبرمجة</s:String>
+    <s:String x:Key="Set_Code_Text" xml:space="preserve">المحرر والأدوات الأساسية</s:String>
+    <s:String x:Key="Clean_AllClean" xml:space="preserve">جهازك نظيف</s:String>
+    <s:String x:Key="Clean_Pick" xml:space="preserve">حدِّد ما تريد حذفه، ثم راجعه قبل التنفيذ.</s:String>
+    <s:String x:Key="Clean_Can" xml:space="preserve">يمكن حذفها</s:String>
+    <s:String x:Key="Clean_Now" xml:space="preserve">جارٍ التنظيف</s:String>
+    <s:String x:Key="Clean_Scan" xml:space="preserve">جارٍ الفحص</s:String>
+    <s:String x:Key="Net_Device" xml:space="preserve">جهازك</s:String>
+    <s:String x:Key="Net_Auto" xml:space="preserve">تلقائي</s:String>
+    <s:String x:Key="Net_Own" xml:space="preserve">عنوان من عندك</s:String>
+    <s:String x:Key="Net_UseThis" xml:space="preserve">استخدام هذا الخادم</s:String>
+    <s:String x:Key="Home_Network" xml:space="preserve">الشبكة</s:String>
+    <s:String x:Key="Home_NetworkText" xml:space="preserve">فحص الاتصال وDNS أسرع</s:String>
+    <s:String x:Key="Fact_Active" xml:space="preserve">التنشيط</s:String>
+    <s:String x:Key="Fact_Installed" xml:space="preserve">تاريخ التثبيت</s:String>
+    <s:String x:Key="Fact_Secure" xml:space="preserve">الإقلاع الآمن</s:String>
+    <s:String x:Key="Word_On" xml:space="preserve">مفعّل</s:String>
+    <s:String x:Key="Word_Off" xml:space="preserve">متوقف</s:String>
+    <s:String x:Key="Unit_Items" xml:space="preserve">{0} عنصر|{0} عناصر|عنصر واحد|عنصران</s:String>
+    <s:String x:Key="Settings_Apply" xml:space="preserve">تطبيق</s:String>
+    <s:String x:Key="Settings_Applied" xml:space="preserve">تم التطبيق</s:String>
+    <s:String x:Key="Settings_Changes" xml:space="preserve">تعديلات في الانتظار: {0}</s:String>
+    <s:String x:Key="Settings_Undo" xml:space="preserve">تراجع</s:String>
+    <s:String x:Key="Settings_UndoAll" xml:space="preserve">تراجع عن الكل</s:String>
+    <s:String x:Key="Store_Sets" xml:space="preserve">مجموعات جاهزة</s:String>
+    <s:String x:Key="Tabs_On" xml:space="preserve">الأقسام التالية</s:String>
+    <s:String x:Key="Tabs_Back" xml:space="preserve">الأقسام السابقة</s:String>
+    <s:String x:Key="Offline_Place" xml:space="preserve">إعدادات مجلد البرامج</s:String>
+    <s:String x:Key="Tweaks_Share" xml:space="preserve">{0} من {1} مفعّلة</s:String>
+    <s:String x:Key="Net_Used" xml:space="preserve">مستخدم الآن</s:String>
+    <s:String x:Key="Net_CheckNow" xml:space="preserve">يمشي على اتصالك الحالي خطوة بخطوة: {0}، وخادم DNS المستخدم الآن {1}.</s:String>
+    <s:String x:Key="Net_How" xml:space="preserve">الكلمة الملوّنة تقول لأي استخدام يناسبك كل خادم. وقياس السرعة يسأل كل خادم من جهازك مباشرة، ولا يغيّر شيئًا.</s:String>
+    <s:String x:Key="Net_OwnHow" xml:space="preserve">اكتب الأرقام فقط، وينتقل المؤشر وحده إلى الخانة التالية.</s:String>
+    <s:String x:Key="For_Play" xml:space="preserve">تصفح وألعاب</s:String>
+    <s:String x:Key="For_Private" xml:space="preserve">خصوصية</s:String>
+    <s:String x:Key="For_Steady" xml:space="preserve">ثبات</s:String>
+    <s:String x:Key="For_Safe" xml:space="preserve">حماية</s:String>
+    <s:String x:Key="For_Ads" xml:space="preserve">بلا إعلانات</s:String>
+    <s:String x:Key="For_Family" xml:space="preserve">أطفال وعائلة</s:String>
+    <s:String x:Key="History_All" xml:space="preserve">كل التغييرات</s:String>
+    <s:String x:Key="History_CanUndo" xml:space="preserve">يمكن التراجع عنها</s:String>
+    <s:String x:Key="History_Freed" xml:space="preserve">مساحة تحررت</s:String>
+    <s:String x:Key="History_Every" xml:space="preserve">الكل</s:String>
+    <s:String x:Key="Day_Today" xml:space="preserve">اليوم</s:String>
+    <s:String x:Key="Day_Yesterday" xml:space="preserve">أمس</s:String>
+    <s:String x:Key="Unit_Changes" xml:space="preserve">{0} تغييرًا|{0} تغييرات|تغيير واحد|تغييران</s:String>
+    <s:String x:Key="Color_Usual" xml:space="preserve">اللون الأساسي</s:String>
+    <s:String x:Key="Say_Home" xml:space="preserve">جهازك، بقوته كاملة|القوة الحقيقية تبدأ من المعرفة|اعرف نقاط قوة جهازك|لا حدود لإمكانياتك، ولا لجهازك|كل ما يحتاجه جهازك في مكان واحد</s:String>
+    <s:String x:Key="Say_Store" xml:space="preserve">برامجك، بطريقتك|اختر ما تريد، ودع الباقي علينا|تثبيت صامت، بلا مقاطعات|وفّر وقتك، وثبّت بذكاء|من المصدر الرسمي مباشرة</s:String>
+    <s:String x:Key="Say_Offline" xml:space="preserve">بلا إنترنت؟ لا مشكلة|برامجك معك أينما ذهبت|بلا نقرات ولا إزعاج، فقط ثبّت|جهاز جديد، جاهز في دقائق</s:String>
+    <s:String x:Key="Say_Clean" xml:space="preserve">جهازك، لكن أخف|مساحة أكثر، وفوضى أقل|تنظيف ذكي، وأنت من يقرر|وداعًا للملفات غير الضرورية</s:String>
+    <s:String x:Key="Say_Tweaks" xml:space="preserve">اجعل ويندوز كما تريد|اجعل ويندوز ملكك حقًا|خصوصية أكثر، وإزعاج أقل|كل تعديل له طريق رجوع</s:String>
+    <s:String x:Key="Say_Network" xml:space="preserve">اعثر على أسرع DNS لك|بدّل مزوّد DNS في لحظات|خصوصية وأمان من أول خطوة|اتصالك، خطوة بخطوة</s:String>
+    <s:String x:Key="Say_History" xml:space="preserve">كل خطوة محفوظة هنا|غيّرت رأيك؟ ارجع بضغطة|لا شيء يحدث في الخفاء</s:String>
+    <s:String x:Key="Say_Settings" xml:space="preserve">شكل البرنامج على ذوقك|ألوانك، وخطك، ولغتك|جرّب، ولن يتغير شيء قبل أن تطبّق</s:String>
+    <s:String x:Key="Say_About" xml:space="preserve">صُنع بشغف، سطرًا بسطر|مجاني، ومفتوح المصدر|شكرًا لأنك هنا</s:String>
+    <s:String x:Key="Color_Back" xml:space="preserve">الألوان الجاهزة</s:String>
+    <s:String x:Key="Tweaks_Others" xml:space="preserve">أُخفي {0} لأنه لا يخص إصدار ويندوز لديك.</s:String>
+    <s:String x:Key="Care" xml:space="preserve">العناية بويندوز</s:String>
+    <s:String x:Key="Care_Start" xml:space="preserve">ابدأ</s:String>
+    <s:String x:Key="Care_Working" xml:space="preserve">يعمل الآن بهدوء، ويمكنك استخدام الجهاز عادي</s:String>
+    <s:String x:Key="Care_Done" xml:space="preserve">تم</s:String>
+    <s:String x:Key="Care_DoneRestart" xml:space="preserve">تم. أعد تشغيل الجهاز ليكتمل</s:String>
+    <s:String x:Key="Care_Failed" xml:space="preserve">لم يكتمل. رد ويندوز: {0}</s:String>
+    <s:String x:Key="Care_RestartFirst" xml:space="preserve">ينتظر ويندوز إعادة تشغيل. أعد التشغيل ثم ارجع هنا</s:String>
+    <s:String x:Key="Care_Components" xml:space="preserve">تنظيف مخزن التحديثات</s:String>
+    <s:String x:Key="Care_Components_Text" xml:space="preserve">يحذف النسخ القديمة من مكونات ويندوز بأداة ويندوز نفسها</s:String>
+    <s:String x:Key="Care_Components_Go" xml:space="preserve">تنظيف</s:String>
+    <s:String x:Key="Care_Components_Ask" xml:space="preserve">قد يستغرق من 5 إلى 20 دقيقة. بعده لا يمكن إزالة بعض التحديثات القديمة. لا تغلق الجهاز أثناء العمل.</s:String>
+    <s:String x:Key="Care_Repair" xml:space="preserve">فحص ملفات ويندوز وإصلاحها</s:String>
+    <s:String x:Key="Care_Repair_Text" xml:space="preserve">مفيد عند ظهور أخطاء متكررة أو توقف أجزاء من ويندوز</s:String>
+    <s:String x:Key="Care_Repair_Go" xml:space="preserve">فحص</s:String>
+    <s:String x:Key="Care_Repair_Ask" xml:space="preserve">يفحص ويندوز ملفاته ويستبدل التالف منها، وقد يحتاج إلى إنترنت. يستغرق من 10 إلى 30 دقيقة، ولا يمس ملفاتك.</s:String>
+    <s:String x:Key="Care_Drives" xml:space="preserve">تحسين الأقراص</s:String>
+    <s:String x:Key="Care_Drives_Text" xml:space="preserve">يختار ويندوز المناسب لكل قرص: SSD أو قرص صلب</s:String>
+    <s:String x:Key="Care_Drives_Go" xml:space="preserve">تحسين</s:String>
+    <s:String x:Key="Care_Drives_Ask" xml:space="preserve">سريع على أقراص SSD، وقد يطول على القرص الصلب. ملفاتك تبقى كما هي.</s:String>
+    <s:String x:Key="Tweak_FollowFolder" xml:space="preserve">القائمة الجانبية تتبع المجلد المفتوح</s:String>
+    <s:String x:Key="Tweak_FollowFolder_Text" xml:space="preserve">ترى مكانك في المستكشف دائمًا</s:String>
+    <s:String x:Key="Tweak_OwnProcess" xml:space="preserve">كل نافذة مجلد مستقلة</s:String>
+    <s:String x:Key="Tweak_OwnProcess_Text" xml:space="preserve">توقف نافذة لا يغلق الباقي، مقابل ذاكرة أكثر قليلًا</s:String>
+    <s:String x:Key="Tweak_DesktopFolder" xml:space="preserve">مجلدك الشخصي على سطح المكتب</s:String>
+    <s:String x:Key="Tweak_DesktopFolder_Text" xml:space="preserve">المستندات والصور والتنزيلات في مكان واحد</s:String>
+    <s:String x:Key="Tweak_HideGallery" xml:space="preserve">إخفاء «المعرض» من المستكشف</s:String>
+    <s:String x:Key="Tweak_HideGallery_Text" xml:space="preserve">صورك تبقى في مجلداتها</s:String>
+    <s:String x:Key="Tweak_NoCastMenu" xml:space="preserve">إزالة «إرسال إلى جهاز» من الزر الأيمن</s:String>
+    <s:String x:Key="Tweak_NoCastMenu_Text" xml:space="preserve">قائمة أقصر لملفات الصوت والفيديو</s:String>
+    <s:String x:Key="Tweak_SmallTaskbar" xml:space="preserve">أيقونات صغيرة في شريط المهام</s:String>
+    <s:String x:Key="Tweak_SmallTaskbar_Text" xml:space="preserve">شريط أقصر ومساحة أكبر للشاشة</s:String>
+    <s:String x:Key="Tweak_AllTrayIcons" xml:space="preserve">إظهار كل الأيقونات بجانب الساعة</s:String>
+    <s:String x:Key="Tweak_AllTrayIcons_Text" xml:space="preserve">بدون السهم الذي يخفيها</s:String>
+    <s:String x:Key="Tweak_HideNews" xml:space="preserve">إخفاء الأخبار والطقس</s:String>
+    <s:String x:Key="Tweak_HideNews_Text" xml:space="preserve">تختفي من شريط المهام</s:String>
+    <s:String x:Key="Tweak_HideMeetNow" xml:space="preserve">إخفاء زر «الاجتماع الآن»</s:String>
+    <s:String x:Key="Tweak_HideMeetNow_Text" xml:space="preserve">زر Skype بجانب الساعة</s:String>
+    <s:String x:Key="Tweak_HideCortana" xml:space="preserve">إخفاء زر Cortana</s:String>
+    <s:String x:Key="Tweak_HideCortana_Text" xml:space="preserve">من شريط المهام فقط</s:String>
+    <s:String x:Key="Tweak_HideChat" xml:space="preserve">إخفاء زر الدردشة</s:String>
+    <s:String x:Key="Tweak_HideChat_Text" xml:space="preserve">زر Teams في شريط المهام</s:String>
+    <s:String x:Key="Tweak_AltTabWindows" xml:space="preserve">‏Alt+Tab للنوافذ فقط</s:String>
+    <s:String x:Key="Tweak_AltTabWindows_Text" xml:space="preserve">بدون ألسنة المتصفح</s:String>
+    <s:String x:Key="Tweak_NoSnapFlyout" xml:space="preserve">إخفاء اقتراحات تقسيم الشاشة</s:String>
+    <s:String x:Key="Tweak_NoSnapFlyout_Text" xml:space="preserve">لا تظهر فوق زر التكبير ولا أعلى الشاشة. التقسيم بالسحب يظل يعمل</s:String>
+    <s:String x:Key="Tweak_FullScrollbars" xml:space="preserve">أشرطة التمرير ظاهرة دائمًا</s:String>
+    <s:String x:Key="Tweak_FullScrollbars_Text" xml:space="preserve">في الإعدادات وتطبيقات ويندوز</s:String>
+    <s:String x:Key="Tweak_ClearSignIn" xml:space="preserve">خلفية واضحة في شاشة الدخول</s:String>
+    <s:String x:Key="Tweak_ClearSignIn_Text" xml:space="preserve">بدون التمويه فوق الصورة</s:String>
+    <s:String x:Key="Tweak_NoStartDelay" xml:space="preserve">تشغيل برامج البداية فورًا</s:String>
+    <s:String x:Key="Tweak_NoStartDelay_Text" xml:space="preserve">يلغي انتظار ويندوز القصير قبل تشغيلها. الأفضل مع SSD</s:String>
+    <s:String x:Key="Tweak_NoGameBarButton" xml:space="preserve">يد التحكم لا تفتح Game Bar</s:String>
+    <s:String x:Key="Tweak_NoGameBarButton_Text" xml:space="preserve">زر Xbox يبقى للعبة أو Steam</s:String>
+    <s:String x:Key="Tweak_NoOverlayPlanes" xml:space="preserve">علاج وميض الشاشة مع كروت الشاشة</s:String>
+    <s:String x:Key="Tweak_NoOverlayPlanes_Text" xml:space="preserve">يوقف طبقات العرض MPO. فعّله فقط لو عندك وميض أو شاشة سوداء</s:String>
+    <s:String x:Key="Tweak_NoEdgeBackground" xml:space="preserve">منع Edge من العمل في الخلفية</s:String>
+    <s:String x:Key="Tweak_NoEdgeBackground_Text" xml:space="preserve">يوفر ذاكرة. سيكتب Edge أنه «مُدار»، وهذا طبيعي</s:String>
+    <s:String x:Key="Tweak_NoBrowserModels" xml:space="preserve">منع Chrome وEdge من تحميل نموذج ذكاء اصطناعي</s:String>
+    <s:String x:Key="Tweak_NoBrowserModels_Text" xml:space="preserve">يوفر عدة جيجابايت. تتوقف المزايا التي تعمل به على جهازك</s:String>
+    <s:String x:Key="Tweak_NoSearchHighlights" xml:space="preserve">إيقاف الصور والأخبار في البحث</s:String>
+    <s:String x:Key="Tweak_NoSearchHighlights_Text" xml:space="preserve">مربع البحث يبقى بسيطًا</s:String>
+    <s:String x:Key="Tweak_NoSearchHistory" xml:space="preserve">لا تحفظ ما أبحث عنه</s:String>
+    <s:String x:Key="Tweak_NoSearchHistory_Text" xml:space="preserve">سجل البحث في ويندوز على هذا الجهاز</s:String>
+    <s:String x:Key="Tweak_NoCloudSearch" xml:space="preserve">البحث في الجهاز فقط</s:String>
+    <s:String x:Key="Tweak_NoCloudSearch_Text" xml:space="preserve">بدون نتائج من OneDrive وOutlook وحسابك</s:String>
+    <s:String x:Key="Tweak_NoSilentApps" xml:space="preserve">منع تثبيت تطبيقات من نفسها</s:String>
+    <s:String x:Key="Tweak_NoSilentApps_Text" xml:space="preserve">مثل الألعاب المقترحة التي يضيفها ويندوز</s:String>
+    <s:String x:Key="Tweak_NoTypingInsights" xml:space="preserve">إيقاف إحصاءات الكتابة</s:String>
+    <s:String x:Key="Tweak_NoTypingInsights_Text" xml:space="preserve">لا يحسب ويندوز كلماتك وتصحيحاتك</s:String>
+    <s:String x:Key="Tweak_NoCloudClipboard" xml:space="preserve">الحافظة تبقى على الجهاز</s:String>
+    <s:String x:Key="Tweak_NoCloudClipboard_Text" xml:space="preserve">ما تنسخه لا يُزامَن مع أجهزتك الأخرى</s:String>
+    <s:String x:Key="Tweak_NoEdgePersonal" xml:space="preserve">Edge لا يستخدم تصفحك للتخصيص</s:String>
+    <s:String x:Key="Tweak_NoEdgePersonal_Text" xml:space="preserve">لا إعلانات ولا أخبار مبنية على سجلك. سيكتب Edge أنه «مُدار»</s:String>
+    <s:String x:Key="Tweak_NoEdgeSidebar" xml:space="preserve">إخفاء الشريط الجانبي في Edge</s:String>
+    <s:String x:Key="Tweak_NoEdgeSidebar_Text" xml:space="preserve">سيكتب Edge أنه «مُدار»، وهذا طبيعي</s:String>
+    <s:String x:Key="Tweak_NoClickToDo" xml:space="preserve">إيقاف Click to Do</s:String>
+    <s:String x:Key="Tweak_NoClickToDo_Text" xml:space="preserve">لا تُحلَّل النصوص والصور على شاشتك</s:String>
+    <s:String x:Key="Tweak_NoPaintAI" xml:space="preserve">الرسام بدون ذكاء اصطناعي</s:String>
+    <s:String x:Key="Tweak_NoPaintAI_Text" xml:space="preserve">يخفي الرسم والتعبئة التوليدية من برنامج الرسام</s:String>
+    <s:String x:Key="Tweak_RegistryCopies" xml:space="preserve">نسخة احتياطية تلقائية من السجل</s:String>
+    <s:String x:Key="Tweak_RegistryCopies_Text" xml:space="preserve">ميزة قديمة في ويندوز، أوقفتها مايكروسوفت لتوفير نحو 100 ميجابايت</s:String>
+    <s:String x:Key="Tweak_CallVolume" xml:space="preserve">لا تخفض الصوت أثناء المكالمات</s:String>
+    <s:String x:Key="Tweak_CallVolume_Text" xml:space="preserve">يخفض ويندوز باقي الأصوات تلقائيًا</s:String>
+    <s:String x:Key="Tweak_QuietNotices" xml:space="preserve">إشعارات بلا صوت</s:String>
+    <s:String x:Key="Tweak_QuietNotices_Text" xml:space="preserve">تظهر كالمعتاد لكن بهدوء</s:String>
+    <s:String x:Key="Tweak_NoStartSound" xml:space="preserve">إيقاف صوت بدء ويندوز</s:String>
+    <s:String x:Key="Tweak_NoStartSound_Text" xml:space="preserve">الجهاز يفتح بهدوء</s:String>
+    <s:String x:Key="Step_On" xml:space="preserve">يُفعَّل</s:String>
+    <s:String x:Key="Step_Off" xml:space="preserve">يُوقَف</s:String>
+    <s:String x:Key="Step_WillOn" xml:space="preserve">سيُفعَّل</s:String>
+    <s:String x:Key="Step_WillOff" xml:space="preserve">سيُوقَف</s:String>
+    <s:String x:Key="Step_Waiting" xml:space="preserve">في انتظار المراجعة: {0}</s:String>
+    <s:String x:Key="Step_NotYet" xml:space="preserve">لم يتغير شيء في جهازك بعد.</s:String>
+    <s:String x:Key="Step_Review" xml:space="preserve">مراجعة وتطبيق</s:String>
+    <s:String x:Key="Step_Title" xml:space="preserve">مراجعة التغييرات</s:String>
+    <s:String x:Key="Step_Note" xml:space="preserve">لن يُنفَّذ إلا ما في هذه القائمة. يمكنك التراجع عن أي عنصر الآن، أو لاحقًا من السجل.</s:String>
+    <s:String x:Key="Step_Now" xml:space="preserve">يُطبَّق الآن: {0} ({1} من {2})</s:String>
+    <s:String x:Key="Step_Done" xml:space="preserve">طُبِّق {0} من {1}</s:String>
+    <s:String x:Key="Clean_Total" xml:space="preserve">المجموع {0}.</s:String>
+    <s:String x:Key="Clean_Review" xml:space="preserve">مراجعة وتنظيف</s:String>
+    <s:String x:Key="Clean_NotYet" xml:space="preserve">لم يُحذف شيء بعد.</s:String>
+    <s:String x:Key="Clean_Already" xml:space="preserve">نظيف بالفعل: {0}</s:String>
+    <s:String x:Key="Clean_Busy" xml:space="preserve">مفتوح</s:String>
+    <s:String x:Key="Clean_Suggested" xml:space="preserve">مقترح</s:String>
+    <s:String x:Key="Clean_Busy_Now" xml:space="preserve">جارٍ التنظيف</s:String>
+    <s:String x:Key="Clean_Wait" xml:space="preserve">تظهر العناصر هنا عند انتهاء الفحص.</s:String>
+    <s:String x:Key="Turn_List" xml:space="preserve">قائمة التثبيت</s:String>
+    <s:String x:Key="Turn_Note" xml:space="preserve">تُثبَّت البرامج من الأعلى إلى الأسفل. اسحب أي برنامج إلى مكانه.</s:String>
+    <s:String x:Key="Turn_First" xml:space="preserve">ثبّته أولًا</s:String>
+    <s:String x:Key="Turn_Remove" xml:space="preserve">إزالة من القائمة</s:String>
+    <s:String x:Key="Turn_Drag" xml:space="preserve">اسحب لتغيير الترتيب</s:String>
 </ResourceDictionary>

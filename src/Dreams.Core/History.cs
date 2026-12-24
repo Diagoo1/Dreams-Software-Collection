@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace Dreams.Core
 {
-    public enum ChangeKind { Startup, Tweak, Clean, Installed, Removed, Dns, NetReset }
+    public enum ChangeKind { Startup, Tweak, Clean, Installed, Removed, Dns, NetReset, Care }
 
     public sealed class Change
     {
