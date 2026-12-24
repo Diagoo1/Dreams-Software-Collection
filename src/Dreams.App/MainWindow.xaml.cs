@@ -1,0 +1,376 @@
+using System;
+using System.Windows;
+using System.Windows.Controls;
+using Dreams.Core;
+using Dreams.Views;
+using System.Runtime.InteropServices;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Shell;
+using System.Windows.Threading;
+using Dreams.Controls;
+using iNKORE.UI.WPF.Modern.Controls;
+
+namespace Dreams
+{
+    public partial class MainWindow : Window
+    {
+        private const double RoomForMenu = 980;
+        private readonly System.Collections.Generic.Dictionary<object, FrameworkElement> _pages = new System.Collections.Generic.Dictionary<object, FrameworkElement>();
+        private FrameworkElement _page;
+        private Thickness _room;
+        private bool _asking, _wide;
+        private readonly TranslateTransform _cover = new TranslateTransform(), _coverBody = new TranslateTransform();
+        private readonly ScaleTransform _zoom = new ScaleTransform(1, 1);
+        private readonly TranslateTransform _straight = new TranslateTransform();
+        private double _from;
+
+        public MainWindow()
+        {
+            InitializeComponent();
+            // Old laptops have 768 lines, and the taskbar takes some of them
+            Height = Math.Min(Height, SystemParameters.WorkArea.Height - 16);
+            Width = Math.Min(Width, SystemParameters.WorkArea.Width - 16);
+            Root.FlowDirection = Look.Direction;
+            Look.LanguageChanged += () => Root.FlowDirection = Look.Direction;
+            _page = PageOf(HomeItem);
+            Cover.RenderTransform = Corner.RenderTransform = _cover;
+            CoverBody.RenderTransform = _coverBody;
+            Root.LayoutTransform = _zoom;
+            Body.RenderTransform = _straight;
+            Body.SizeChanged += (s, e) => Straighten();
+            Menu.OpennessChanged += FollowMenu;
+            Fit(new Size(Width, Height), true);
+            string start = Program.Option("--page");
+            Menu.SelectedItem = start == "settings" ? SettingsItem : start == "startup" ? StartupItem : start == "clean" ? CleanItem : start == "apps" ? AppsItem : start == "tweaks" ? TweaksItem : start == "network" ? NetworkItem : start == "history" ? HistoryItem : HomeItem;
+            SizeChanged += (s, e) => Fit(e.NewSize, false);
+            StateChanged += (s, e) => FitScreen();
+            Activated += (s, e) => Header.Opacity = 1;
+            Deactivated += (s, e) => Header.Opacity = 0.6;
+            // The other pages are made ready one by one while nothing else happens, so opening one does not stop the motion
+            ContentRendered += (s, e) => Prepare(new System.Collections.Generic.Queue<object>(new object[] { SettingsItem, CleanItem, AppsItem, StartupItem, TweaksItem, NetworkItem, HistoryItem }));
+        }
+
+        private void Prepare(System.Collections.Generic.Queue<object> items) => Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() =>
+        {
+            if (items.Count == 0) return;
+            object item = items.Dequeue();
+            var page = PageOf(item);
+            // Hidden things are laid out, collapsed ones are not: so the first opening finds everything in its place
+            if (page != _page && page.Visibility == Visibility.Collapsed)
+            {
+                page.Visibility = Visibility.Hidden;
+                page.UpdateLayout();
+                page.Visibility = Visibility.Collapsed;
+            }
+            Prepare(items);
+        }));
+
+        private FrameworkElement PageOf(object item)
+        {
+            if (_pages.TryGetValue(item, out var page)) return page;
+            page = item == SettingsItem ? new SettingsPage() : item == StartupItem ? new StartupPage() : item == CleanItem ? new CleanPage() : item == AppsItem ? new AppsPage() : item == TweaksItem ? new TweaksPage() : item == NetworkItem ? new NetworkPage() : item == HistoryItem ? (FrameworkElement)new HistoryPage() : new HomePage();
+            ((IPage)page).Sheet.Margin = _room;
+            if (item != HomeItem) page.Visibility = Visibility.Collapsed;
+            Pages.Children.Add(page);
+            page.ApplyTemplate();
+            return _pages[item] = page;
+        }
+
+        /// <summary>
+        /// A large window shows everything larger, in steps of a tenth, and gives the rest of its width to the page.
+        /// In a wide window the page leaves room for the menu; in a narrow one the menu opens over the page.
+        /// </summary>
+        private void Fit(Size window, bool first)
+        {
+            double zoom = Math.Max(1, Math.Min(1.6, Math.Floor(Math.Min(window.Width / 1280, window.Height / 800) * 10) / 10));
+            if (zoom != _zoom.ScaleX)
+            {
+                _zoom.ScaleX = _zoom.ScaleY = zoom;
+                WindowChrome.GetWindowChrome(this).CaptionHeight = 52 * zoom;
+            }
+            Look.Scale = zoom * (PresentationSource.FromVisual(this)?.CompositionTarget.TransformToDevice.M11 ?? 1);
+            bool wide = window.Width / zoom >= RoomForMenu;
+            if (wide == _wide && !first) return;
+            _wide = wide;
+            Fold(!wide || Settings.MenuFolded, false);
+        }
+
+        /// <summary>
+        /// WPF rounds places before the zoom, not after it, so in a large window the page could begin on half a pixel,
+        /// and the banner showed as a thin line above the menu. This moves the page down to the next whole pixel.
+        /// </summary>
+        private void Straighten()
+        {
+            if (!(PresentationSource.FromVisual(this) is PresentationSource source)) return;
+            _straight.Y = 0;
+            double y = Body.TransformToAncestor(this).Transform(new Point()).Y * source.CompositionTarget.TransformToDevice.M22;
+            // The hundredth: 72 may come out as 71.99999, and that already touches the pixel above
+            _straight.Y = (Math.Ceiling(y - 0.001) + 0.01 - y) / Look.Scale;
+        }
+
+        /// <summary>The page always fills what the menu leaves free.</summary>
+        internal void Fold(bool fold, bool move)
+        {
+            void Room()
+            {
+                _room = new Thickness(_wide && !fold ? SideMenu.Slide : 0, 0, 0, 0);
+                foreach (var page in _pages.Values) ((IPage)page).Sheet.Margin = _room;
+            }
+            _from = Menu.Openness;
+            if (move && _wide && Look.CanMove) Flow.Begin(_page, Room);
+            else { Flow.Step(1); Room(); }
+            if (move) Look.Watch(220);
+            Menu.Open(!fold, move);
+            if (!move) FollowMenu();
+        }
+
+        /// <summary>Everything beside the menu takes its place from the one number of the menu.</summary>
+        private void FollowMenu()
+        {
+            double open = Menu.Openness, to = Menu.IsOpen ? 1 : 0;
+            _cover.X = -Look.Pixel(SideMenu.Slide * (1 - open));
+            _coverBody.X = -_cover.X;
+            Flow.Step(to == _from || open == to ? 1 : (open - _from) / (to - _from));
+            Shade.Opacity = _wide ? 0 : open;
+            Shade.IsHitTestVisible = !_wide && Menu.IsOpen;
+        }
+
+        private void Shade_Press(object sender, System.Windows.Input.MouseButtonEventArgs e) => Fold(true, true);
+
+        private void Menu_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (Menu.SelectedItem == null) return;
+            FrameworkElement page = PageOf(Menu.SelectedItem);
+            if (page == _page) return;
+            Flow.Step(1);
+            _page.Visibility = Visibility.Collapsed;
+            _page = page;
+            page.Visibility = Visibility.Visible;
+            Look.Watch(180);
+            Look.Enter(page);
+            if (!_wide) Fold(true, true);
+        }
+
+        private void MenuButton_Click(object sender, RoutedEventArgs e)
+        {
+            Fold(Menu.IsOpen, true);
+            if (_wide) Settings.MenuFolded = !Menu.IsOpen;
+        }
+
+        private void Minimize_Click(object sender, RoutedEventArgs e) => SystemCommands.MinimizeWindow(this);
+        private void Maximize_Click(object sender, RoutedEventArgs e) { if (WindowState == WindowState.Maximized) SystemCommands.RestoreWindow(this); else SystemCommands.MaximizeWindow(this); }
+        private void Close_Click(object sender, RoutedEventArgs e) => Close();
+
+        protected override void OnSourceInitialized(EventArgs e)
+        {
+            base.OnSourceInitialized(e);
+            var source = (HwndSource)PresentationSource.FromVisual(this);
+            source.CompositionTarget.BackgroundColor = ((SolidColorBrush)FindResource("WindowBrush")).Color; // no white flash before the first frame
+            iNKORE.UI.WPF.Modern.ThemeManager.Current.ActualApplicationThemeChanged += (s, a) => source.CompositionTarget.BackgroundColor = ((SolidColorBrush)FindResource("WindowBrush")).Color;
+            source.AddHook(Messages);
+        }
+
+        /// <summary>Windows makes a maximised window larger than the screen by its hidden edges. This much of it must stay empty.</summary>
+        private void FitScreen()
+        {
+            bool max = WindowState == WindowState.Maximized;
+            MaximizeButton.Shape = (Geometry)FindResource(max ? "RestoreShape" : "MaximizeShape");
+            MaximizeButton.SetResourceReference(ToolTipProperty, max ? "Window_Restore" : "Window_Maximize");
+            MaximizeButton.SetResourceReference(System.Windows.Automation.AutomationProperties.NameProperty, max ? "Window_Restore" : "Window_Maximize");
+            var room = new Thickness();
+            var handle = new WindowInteropHelper(this).Handle;
+            var screen = new MonitorInfo { Size = Marshal.SizeOf(typeof(MonitorInfo)) };
+            if (max && GetWindowRect(handle, out Rect4 w) && GetMonitorInfo(MonitorFromWindow(handle, 2), ref screen))
+            {
+                var s = PresentationSource.FromVisual(this).CompositionTarget.TransformFromDevice;
+                room = new Thickness(Math.Max(0, screen.Work.Left - w.Left) * s.M11, Math.Max(0, screen.Work.Top - w.Top) * s.M22, Math.Max(0, w.Right - screen.Work.Right) * s.M11, Math.Max(0, w.Bottom - screen.Work.Bottom) * s.M22);
+            }
+            Root.Margin = room;
+        }
+
+        /// <summary>Windows 11 shows its window layouts over the middle button only if it is told that the button is there.</summary>
+        private IntPtr Messages(IntPtr window, int message, IntPtr w, IntPtr l, ref bool handled)
+        {
+            const int HitTest = 0x84, Moved = 0xA0, Down = 0xA1, Up = 0xA2, Left = 0x2A2, OnMaximize = 9;
+            if (message == HitTest && Environment.OSVersion.Version.Build >= 22000)
+            {
+                var point = PointFromScreen(new Point(unchecked((short)(long)l), unchecked((short)((long)l >> 16))));
+                bool on = InputHitTest(point) is DependencyObject hit && (hit == MaximizeButton || MaximizeButton.IsAncestorOf(hit));
+                MaximizeButton.Hot = on;
+                if (on) { handled = true; return (IntPtr)OnMaximize; }
+            }
+            else if (message == Left || message == Moved && (int)w != OnMaximize) MaximizeButton.Hot = false;
+            else if ((message == Down || message == Up) && (int)w == OnMaximize)
+            {
+                handled = true;
+                if (message == Up) MaximizeButton.Press();
+            }
+            return IntPtr.Zero;
+        }
+
+        [StructLayout(LayoutKind.Sequential)] private struct Rect4 { public int Left, Top, Right, Bottom; }
+        [StructLayout(LayoutKind.Sequential)] private struct MonitorInfo { public int Size; public Rect4 Whole, Work; public int Flags; }
+        [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr window, out Rect4 rect);
+        [DllImport("user32.dll")] private static extern IntPtr MonitorFromWindow(IntPtr window, int flags);
+        [DllImport("user32.dll")] private static extern bool GetMonitorInfo(IntPtr monitor, ref MonitorInfo info);
+
+        public void BringUp()
+        {
+            if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+            Activate();
+        }
+
+        /// <summary>Starts from Settings, or from the list of apps in Windows.</summary>
+        public async void AskUninstall()
+        {
+            if (_asking) return;
+            _asking = true;
+            try
+            {
+                BringUp();
+                if (Program.Option("--show") != "uninstall" && !Installer.IsInstalled(InstallPlace.Machine)) { await Say(Look.Text("Uninstall_None"), ""); return; }
+                var settings = new CheckBox { Content = Look.Text("Uninstall_Settings"), Margin = new Thickness(0, 12, 0, 0) };
+                var text = new TextBlock { Text = Look.Text("Uninstall_Text"), TextWrapping = TextWrapping.Wrap };
+                if (!await Ask(Look.Text("Uninstall_Title"), new StackPanel { Children = { text, settings } }, Look.Text("Uninstall_Button"), "DangerButton", Look.Text("Cancel")) || !await RunAdmin(AdminTask.Uninstall)) return;
+                if (settings.IsChecked == true) Settings.Clear();
+                if (Installer.RunsFrom(InstallPlace.Machine, Program.Exe)) Close();
+            }
+            catch (Exception ex) { Log.Error("Uninstall", ex); }
+            finally { _asking = false; }
+        }
+
+        /// <summary>One way to do a task with rights; says so if it did not happen.</summary>
+        public async System.Threading.Tasks.Task<bool> RunAdmin(AdminTask task, string subject = "") => await AskAdmin(task, subject) != null;
+
+        /// <summary>The answer of the task, or null if it did not happen.</summary>
+        public async System.Threading.Tasks.Task<string> AskAdmin(AdminTask task, string subject = "")
+        {
+            Body.IsHitTestVisible = false;
+            string problem = null, answer = null;
+            try { if ((answer = await App.Admin.Ask(task, subject)) == null) problem = Look.Text("Admin_No"); }
+            catch (Exception ex) { Log.Error("Admin", ex); problem = ex.Message; }
+            finally { Body.IsHitTestVisible = true; }
+            StateChangedByAdmin?.Invoke();
+            if (problem == null) return answer;
+            await Say(Look.Text("Failed"), problem);
+            return null;
+        }
+
+        public async System.Threading.Tasks.Task<bool> SetStartup(string id, string name, bool on, string undoes = null)
+        {
+            try
+            {
+                var item = await System.Threading.Tasks.Task.Run(() => Startup.Machine.Find(id));
+                if (item == null) { await Say(Look.Text("Failed"), Look.Text("Startup_Gone")); return false; }
+                if (!item.NeedsAdmin) await System.Threading.Tasks.Task.Run(() => Startup.Machine.Set(id, on));
+                else if (!await RunAdmin(on ? AdminTask.StartupOn : AdminTask.StartupOff, id)) return false;
+            }
+            catch (Exception ex) { Log.Error("Startup change", ex); await Say(Look.Text("Failed"), ex.Message); return false; }
+            try
+            {
+                if (undoes != null) History.Mine.MarkUndone(undoes);
+                else History.Mine.Add(new Change { Kind = ChangeKind.Startup, Target = id, Name = name, Before = on ? "off" : "on", After = on ? "on" : "off" });
+            }
+            catch (Exception ex) when (ex is System.IO.IOException || ex is UnauthorizedAccessException) { Log.Error("History", ex); }
+            return true;
+        }
+
+        /// <summary>Turns a tweak on or off; with an earlier change, brings back exactly what was there before it.</summary>
+        public async System.Threading.Tasks.Task<bool> SetTweak(Tweak tweak, bool on, Change undoes = null)
+        {
+            string before;
+            try
+            {
+                before = await System.Threading.Tasks.Task.Run(() => Tweaks.Real.Save(tweak.Id));
+                if (tweak.Machine)
+                {
+                    if (!await RunAdmin(undoes != null ? AdminTask.TweakBack : on ? AdminTask.TweakOn : AdminTask.TweakOff, undoes != null ? tweak.Id + "\n" + undoes.Before : tweak.Id)) return false;
+                }
+                else await System.Threading.Tasks.Task.Run(() => { if (undoes != null) Tweaks.Real.Restore(tweak.Id, undoes.Before); else Tweaks.Real.Set(tweak.Id, on); });
+            }
+            catch (Exception ex) { Log.Error("Tweak " + tweak.Id, ex); await Say(Look.Text("Failed"), ex.Message); return false; }
+            if (Program.Option("--fake") == null) _ = System.Threading.Tasks.Task.Run(() => Desktop.SettingsChanged());
+            try
+            {
+                if (undoes != null) History.Mine.MarkUndone(undoes.Id);
+                else History.Mine.Add(new Change { Kind = ChangeKind.Tweak, Target = tweak.Id, Name = tweak.Id, Before = before, After = on ? "on" : "off" });
+            }
+            catch (Exception ex) when (ex is System.IO.IOException || ex is UnauthorizedAccessException) { Log.Error("History", ex); }
+            return true;
+        }
+
+        /// <summary>Changes the DNS servers of a connection; with an earlier change, the plan is what was there before it.</summary>
+        public async System.Threading.Tasks.Task<bool> SetDns(string id, string plan, string name, Change undoes = null)
+        {
+            string before;
+            var net = Network.Real;
+            try
+            {
+                var state = await System.Threading.Tasks.Task.Run(() => (Here: net.Adapters().Exists(a => a.Id == id), Kept: net.KeptByWindows(id), Before: net.Before(id, plan)));
+                if (!state.Here) { await Say(Look.Text("Failed"), Look.Text("Net_Gone")); return false; }
+                if (state.Kept) { await Say(Look.Text("Net_Kept"), Look.Text("Net_KeptText")); return false; }
+                before = state.Before;
+                if (net.NeedsAdmin) { if (!await RunAdmin(AdminTask.DnsSet, id + "\n" + plan)) return false; }
+                else await System.Threading.Tasks.Task.Run(() => net.Set(id, plan));
+            }
+            catch (Exception ex) { Log.Error("DNS", ex); await Say(Look.Text("Failed"), ex.Message); return false; }
+            Keep(undoes, new Change { Kind = ChangeKind.Dns, Target = id, Name = name, Before = before, After = plan });
+            return true;
+        }
+
+        public async System.Threading.Tasks.Task<bool> ResetNetwork()
+        {
+            if (Network.Real.NeedsAdmin) { if (!await RunAdmin(AdminTask.NetReset)) return false; }
+            else await System.Threading.Tasks.Task.Run(() => Network.Real.Reset());
+            Keep(null, new Change { Kind = ChangeKind.NetReset });
+            return true;
+        }
+
+        private static void Keep(Change undoes, Change change)
+        {
+            try { if (undoes != null) History.Mine.MarkUndone(undoes.Id); else History.Mine.Add(change); }
+            catch (Exception ex) when (ex is System.IO.IOException || ex is UnauthorizedAccessException) { Log.Error("History", ex); }
+        }
+
+        public System.Threading.Tasks.Task<bool> Undo(Change change)
+        {
+            if (change.Kind == ChangeKind.Dns) return SetDns(change.Target, change.Before, change.Name, change);
+            if (change.Kind == ChangeKind.Startup) return SetStartup(change.Target, change.Name, change.Before == "on", change.Id);
+            var tweak = Array.Find(Tweaks.All, t => t.Id == change.Target);
+            return tweak == null ? System.Threading.Tasks.Task.FromResult(false) : SetTweak(tweak, false, change);
+        }
+
+        public event Action StateChangedByAdmin;
+
+        internal System.Threading.Tasks.Task Say(string title, string text) =>
+            Ask(title, text.Length == 0 ? null : new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap }, Look.Text("Close"), "AccentButtonStyle", null);
+
+        /// <summary>The one question window of the app: buttons as wide as their words, at the end, the main one last. Esc is always "no".</summary>
+        internal async System.Threading.Tasks.Task<bool> Ask(string title, UIElement body, string main, string style, string cancel, Control first = null)
+        {
+            bool yes = false;
+            var dialog = new ContentDialog { Owner = this, FlowDirection = Look.Direction, IsShadowEnabled = false, CornerRadius = new CornerRadius(16), BorderThickness = new Thickness(0) };
+            var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 24, 0, 0) };
+            var content = new StackPanel { MinWidth = 360, MaxWidth = 480, LayoutTransform = _zoom };
+            content.Children.Add(new TextBlock { Text = title, FontSize = 19, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10) });
+            if (body != null) content.Children.Add(body);
+            if (cancel != null)
+            {
+                var no = new Button { Content = cancel, IsCancel = true, Padding = new Thickness(18, 8, 18, 8), Margin = new Thickness(0, 0, 8, 0) };
+                no.Click += (s, e) => dialog.Hide();
+                dialog.Opened += (s, e) => (first ?? no).Focus();
+                buttons.Children.Add(no);
+            }
+            var go = new Button { Content = main, IsCancel = cancel == null, IsDefault = first != null, Padding = new Thickness(18, 8, 18, 8) };
+            go.SetResourceReference(StyleProperty, style);
+            System.Windows.Automation.AutomationProperties.SetAutomationId(go, "AskGo");
+            go.Click += (s, e) => { yes = true; dialog.Hide(); };
+            buttons.Children.Add(go);
+            content.Children.Add(buttons);
+            dialog.Content = content;
+            await dialog.ShowAsync();
+            return yes;
+        }
+    }
+}

@@ -1,0 +1,24 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="WindowBrush" Color="#F3F4F6" />
+    <SolidColorBrush x:Key="PageBrush" Color="#EBEDF0" />
+    <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="ChipBrush" Color="#0E000000" />
+    <SolidColorBrush x:Key="TrackBrush" Color="#E0E4E9" />
+    <SolidColorBrush x:Key="TextBrush" Color="#1B1B1B" />
+    <SolidColorBrush x:Key="MutedBrush" Color="#5B626C" />
+    <SolidColorBrush x:Key="BrandBrush" Color="#0284C7" />
+    <SolidColorBrush x:Key="IconBrush" Color="#17638D" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#C62828" />
+    <LinearGradientBrush x:Key="BannerBrush" StartPoint="0,0" EndPoint="1,1"><GradientStop Offset="0" Color="#A5D5EE" /><GradientStop Offset="1" Color="#DCEEF8" /></LinearGradientBrush>
+    <LinearGradientBrush x:Key="BannerFadeBrush" StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0.55" Color="#00EBEDF0" /><GradientStop Offset="1" Color="#EBEDF0" /></LinearGradientBrush>
+    <!-- The same surfaces inside the controls of iNKORE; no frames anywhere -->
+    <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#5B626C" />
+    <SolidColorBrush x:Key="NavigationViewContentBackground" Color="#EBEDF0" />
+    <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#F3F4F6" />
+    <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#F3F4F6" />
+    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#220284C7" />
+    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#220284C7" />
+    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPressed" Color="#220284C7" />
+    <SolidColorBrush x:Key="ContentDialogSmokeFill" Color="#59000000" />
+</ResourceDictionary>

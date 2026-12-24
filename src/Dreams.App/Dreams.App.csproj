@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Dreams</AssemblyName>
+    <RootNamespace>Dreams</RootNamespace>
+    <AssemblyTitle>Dreams Software Collection</AssemblyTitle>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <StartupObject>Dreams.Program</StartupObject>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- The build that counts frames keeps its files apart from the real one -->
+    <OutputPath Condition="'$(Measure)' == 'true'">bin\Measure\</OutputPath>
+    <IntermediateOutputPath Condition="'$(Measure)' == 'true'">obj\Measure\</IntermediateOutputPath>
+    <DefineConstants Condition="'$(Measure)' == 'true'">$(DefineConstants);MEASURE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="MotionProbe.cs" Condition="'$(Measure)' != 'true'" />
+    <Compile Include="..\Dreams.Tests\FakeNetwork.cs" Condition="'$(Measure)' == 'true'" />
+    <ProjectReference Include="..\Dreams.Core\Dreams.Core.csproj" />
+    <PackageReference Include="iNKORE.UI.WPF.Modern" Version="0.11.0" />
+    <PackageReference Include="Costura.Fody" Version="6.1.0" PrivateAssets="all" />
+    <Resource Include="Assets\**" />
+    <Resource Include="Fonts\SidraPro.ttc" />
+  </ItemGroup>
+</Project>

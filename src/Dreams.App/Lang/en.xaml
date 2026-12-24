@@ -1,0 +1,356 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib">
+    <s:String x:Key="AppTitle" xml:space="preserve">Dreams</s:String>
+    <s:String x:Key="Menu_Home" xml:space="preserve">Home</s:String>
+    <s:String x:Key="Menu_Clean" xml:space="preserve">Cleaning</s:String>
+    <s:String x:Key="Menu_Apps" xml:space="preserve">Apps</s:String>
+    <s:String x:Key="Menu_Tweaks" xml:space="preserve">Tweaks</s:String>
+    <s:String x:Key="Menu_Startup" xml:space="preserve">Startup</s:String>
+    <s:String x:Key="Menu_Network" xml:space="preserve">Network</s:String>
+    <s:String x:Key="Menu_Undo" xml:space="preserve">History and undo</s:String>
+    <s:String x:Key="Menu_Settings" xml:space="preserve">Settings</s:String>
+    <s:String x:Key="Menu_Soon" xml:space="preserve">In a later stage</s:String>
+    <s:String x:Key="Home_Subtitle" xml:space="preserve">Your computer at a glance</s:String>
+    <s:String x:Key="Home_Memory" xml:space="preserve">Memory</s:String>
+    <s:String x:Key="Home_Disk" xml:space="preserve">Disk</s:String>
+    <s:String x:Key="Home_Processor" xml:space="preserve">Processor</s:String>
+    <s:String x:Key="Home_Used" xml:space="preserve">{0} of {1}</s:String>
+    <s:String x:Key="Home_Uptime" xml:space="preserve">On for {0}</s:String>
+    <s:String x:Key="Home_Device" xml:space="preserve">This computer</s:String>
+    <s:String x:Key="Home_Windows" xml:space="preserve">Windows</s:String>
+    <s:String x:Key="Home_Graphics" xml:space="preserve">Graphics</s:String>
+    <s:String x:Key="Home_Board" xml:space="preserve">Model</s:String>
+    <s:String x:Key="Unit_Days">{0} days</s:String>
+    <s:String x:Key="Unit_Hours">{0} h</s:String>
+    <s:String x:Key="Unit_Minutes">{0} min</s:String>
+    <s:String x:Key="Install_Title" xml:space="preserve">Install on this computer</s:String>
+    <s:String x:Key="Install_Text" xml:space="preserve">The app is running without being installed. Installing adds it to the Start menu and to the list of apps in Windows.</s:String>
+    <s:String x:Key="Install_Desktop" xml:space="preserve">Desktop shortcut</s:String>
+    <s:String x:Key="Install_Button" xml:space="preserve">Install</s:String>
+    <s:String x:Key="Install_Update" xml:space="preserve">Update the installed copy</s:String>
+    <s:String x:Key="Install_Later" xml:space="preserve">Later</s:String>
+    <s:String x:Key="Install_Done" xml:space="preserve">Installed</s:String>
+    <s:String x:Key="Install_DoneText" xml:space="preserve">You can now open the installed copy and delete this file.</s:String>
+    <s:String x:Key="Install_Open" xml:space="preserve">Open the installed copy</s:String>
+    <s:String x:Key="Install_Here" xml:space="preserve">Installed on this computer</s:String>
+    <s:String x:Key="Install_Version" xml:space="preserve">Version {0}</s:String>
+    <s:String x:Key="Uninstall_Button" xml:space="preserve">Uninstall</s:String>
+    <s:String x:Key="Uninstall_Title" xml:space="preserve">Remove Dreams from this computer?</s:String>
+    <s:String x:Key="Uninstall_Text" xml:space="preserve">The app and its shortcuts are deleted. Your files are not touched.</s:String>
+    <s:String x:Key="Uninstall_Settings" xml:space="preserve">Delete my settings too</s:String>
+    <s:String x:Key="Uninstall_None" xml:space="preserve">Dreams is not installed on this computer</s:String>
+    <s:String x:Key="Admin_Title" xml:space="preserve">Administrator rights</s:String>
+    <s:String x:Key="Admin_Off" xml:space="preserve">The app runs as a normal user, and asks only once, when it needs to.</s:String>
+    <s:String x:Key="Admin_On" xml:space="preserve">Allowed until the app closes.</s:String>
+    <s:String x:Key="Admin_Ask" xml:space="preserve">Ask now</s:String>
+    <s:String x:Key="Admin_Granted" xml:space="preserve">Allowed</s:String>
+    <s:String x:Key="Admin_No" xml:space="preserve">Not allowed. Nothing was changed.</s:String>
+    <s:String x:Key="Failed" xml:space="preserve">That did not finish</s:String>
+    <s:String x:Key="Settings_Look" xml:space="preserve">Look</s:String>
+    <s:String x:Key="Settings_Theme" xml:space="preserve">Colours</s:String>
+    <s:String x:Key="Settings_ThemeText" xml:space="preserve">Light, dark, or the same as Windows</s:String>
+    <s:String x:Key="Theme_Auto" xml:space="preserve">Same as Windows</s:String>
+    <s:String x:Key="Theme_Light" xml:space="preserve">Light</s:String>
+    <s:String x:Key="Theme_Dark" xml:space="preserve">Dark</s:String>
+    <s:String x:Key="Settings_Language" xml:space="preserve">Language</s:String>
+    <s:String x:Key="Settings_LanguageText" xml:space="preserve">Changes at once</s:String>
+    <s:String x:Key="Settings_Program" xml:space="preserve">App</s:String>
+    <s:String x:Key="Settings_About" xml:space="preserve">About</s:String>
+    <s:String x:Key="About_Text" xml:space="preserve">Free and open source. Made by Tarek Sadek.</s:String>
+    <s:String x:Key="About_Library" xml:space="preserve">Interface: iNKORE.UI.WPF.Modern by iNKORE Studios and contributors</s:String>
+    <s:String x:Key="Cancel" xml:space="preserve">Cancel</s:String>
+    <s:String x:Key="Close" xml:space="preserve">OK</s:String>
+    <s:String x:Key="Menu_Toggle">Open or fold the menu</s:String>
+    <s:String x:Key="Window_Minimize">Minimise</s:String>
+    <s:String x:Key="Window_Maximize">Maximise</s:String>
+    <s:String x:Key="Window_Restore">Previous size</s:String>
+    <s:String x:Key="Window_Close">Close</s:String>
+    <s:String x:Key="Startup_Count">{0} of {1} start with Windows. Turning one off deletes nothing, and you can go back at any time.</s:String>
+    <s:String x:Key="Startup_None">No programs start with Windows.</s:String>
+    <s:String x:Key="Startup_Me">Only for you</s:String>
+    <s:String x:Key="Startup_Everyone">For everyone, needs permission</s:String>
+    <s:String x:Key="Startup_Missing">File not found</s:String>
+    <s:String x:Key="Startup_Gone">This program is no longer in the startup list.</s:String>
+    <s:String x:Key="History_None">The app has not changed anything yet.</s:String>
+    <s:String x:Key="History_Text">Everything the app changed, newest first.</s:String>
+    <s:String x:Key="History_On">Turned on {0}</s:String>
+    <s:String x:Key="History_Off">Turned off {0}</s:String>
+    <s:String x:Key="History_Undo">Undo</s:String>
+    <s:String x:Key="History_Undone">Undone</s:String>
+    <s:String x:Key="Tweak_FileExtensions">Show file name extensions</s:String>
+    <s:String x:Key="Tweak_FileExtensions_Text">.exe and .jpg appear after the name, so disguised files are easy to spot</s:String>
+    <s:String x:Key="Tweak_HiddenFiles">Show hidden files</s:String>
+    <s:String x:Key="Tweak_HiddenFiles_Text">Protected system files stay hidden</s:String>
+    <s:String x:Key="Tweak_OpenThisPC">Open Explorer at This PC</s:String>
+    <s:String x:Key="Tweak_OpenThisPC_Text">Instead of recent files</s:String>
+    <s:String x:Key="Tweak_ClassicMenu">Full right-click menu</s:String>
+    <s:String x:Key="Tweak_ClassicMenu_Text">All commands at once, without "Show more options"</s:String>
+    <s:String x:Key="Tweak_CompactRows">Compact rows in Explorer</s:String>
+    <s:String x:Key="Tweak_CompactRows_Text">More files on the same screen</s:String>
+    <s:String x:Key="Tweak_TaskbarLeft">Taskbar icons at the start</s:String>
+    <s:String x:Key="Tweak_TaskbarLeft_Text">The Start button at the edge instead of the middle</s:String>
+    <s:String x:Key="Tweak_HideSearch">Hide search on the taskbar</s:String>
+    <s:String x:Key="Tweak_HideSearch_Text">Searching still works by typing in the Start menu</s:String>
+    <s:String x:Key="Tweak_HideTaskView">Hide the Task view button</s:String>
+    <s:String x:Key="Tweak_HideTaskView_Text">Win+Tab still works</s:String>
+    <s:String x:Key="Tweak_ClockSeconds">Show seconds in the clock</s:String>
+    <s:String x:Key="Tweak_ClockSeconds_Text">Uses slightly more power</s:String>
+    <s:String x:Key="Tweak_EndTask">End task from the taskbar</s:String>
+    <s:String x:Key="Tweak_EndTask_Text">A right-click command to close a stuck program</s:String>
+    <s:String x:Key="Tweak_DarkMode">Dark mode for Windows</s:String>
+    <s:String x:Key="Tweak_DarkMode_Text">For apps and for the taskbar</s:String>
+    <s:String x:Key="Tweak_NoShake">Do not minimise by shaking</s:String>
+    <s:String x:Key="Tweak_NoShake_Text">Shaking a window no longer minimises the others</s:String>
+    <s:String x:Key="Tweak_NoTransparency">Turn off transparency</s:String>
+    <s:String x:Key="Tweak_NoTransparency_Text">Lighter on a weak graphics card</s:String>
+    <s:String x:Key="Tweak_FastMenus">Faster submenus</s:String>
+    <s:String x:Key="Tweak_FastMenus_Text">A wait of 100 ms instead of 400</s:String>
+    <s:String x:Key="Tweak_NoGameRecording">No game recording in the background</s:String>
+    <s:String x:Key="Tweak_NoGameRecording_Text">Recording from Xbox Game Bar will not work</s:String>
+    <s:String x:Key="Tweak_RawMouse">Turn off mouse acceleration</s:String>
+    <s:String x:Key="Tweak_RawMouse_Text">Steady movement, good for games and design</s:String>
+    <s:String x:Key="Tweak_NoStickyKeys">No Sticky Keys window</s:String>
+    <s:String x:Key="Tweak_NoStickyKeys_Text">Pressing Shift five times no longer opens it</s:String>
+    <s:String x:Key="Tweak_NoAdId">Turn off the advertising ID</s:String>
+    <s:String x:Key="Tweak_NoAdId_Text">Apps cannot use it to personalise ads</s:String>
+    <s:String x:Key="Tweak_NoSuggestions">Turn off suggestions in Windows</s:String>
+    <s:String x:Key="Tweak_NoSuggestions_Text">No suggested apps and tips in Start and Settings</s:String>
+    <s:String x:Key="Tweak_LessDiagnostics">Least diagnostic data</s:String>
+    <s:String x:Key="Tweak_LessDiagnostics_Text">Windows sends only the required data</s:String>
+    <s:String x:Key="Tweak_NoActivityHistory">Turn off activity history</s:String>
+    <s:String x:Key="Tweak_NoActivityHistory_Text">What you open is neither kept nor sent</s:String>
+    <s:String x:Key="Tweak_NoWidgets">Turn off Widgets</s:String>
+    <s:String x:Key="Tweak_NoWidgets_Text">News and weather leave the taskbar</s:String>
+    <s:String x:Key="Tweak_NoFastStartup">Turn off fast startup</s:String>
+    <s:String x:Key="Tweak_NoFastStartup_Text">The computer shuts down fully. Starting may be slower</s:String>
+    <s:String x:Key="Tweak_LongPaths">Allow long paths</s:String>
+    <s:String x:Key="Tweak_LongPaths_Text">More than 260 characters, in programs that support it</s:String>
+    <s:String x:Key="Tweak_StatusMessages">Detailed messages when starting and shutting down</s:String>
+    <s:String x:Key="Tweak_StatusMessages_Text">Shows what Windows is waiting for</s:String>
+    <s:String x:Key="Tweak_CrashDetails">More details on the blue screen</s:String>
+    <s:String x:Key="Tweak_CrashDetails_Text">Helps to find the cause of a crash</s:String>
+    <s:String x:Key="Section_Files">Files</s:String>
+    <s:String x:Key="Section_Taskbar">Taskbar</s:String>
+    <s:String x:Key="Section_Looks">Look</s:String>
+    <s:String x:Key="Section_Speed">Speed and use</s:String>
+    <s:String x:Key="Section_Privacy">Privacy</s:String>
+    <s:String x:Key="Section_System">System</s:String>
+    <s:String x:Key="Needs_Explorer">Seen after Explorer restarts</s:String>
+    <s:String x:Key="Needs_SignOut">Seen after you sign out</s:String>
+    <s:String x:Key="Needs_Restart">Seen after a restart</s:String>
+    <s:String x:Key="Tweaks_Count">{0} of {1} are on. Every change is recorded and can be undone.</s:String>
+    <s:String x:Key="Tweaks_Search">Search tweaks</s:String>
+    <s:String x:Key="Tweaks_Nothing">Nothing found.</s:String>
+    <s:String x:Key="Tweaks_Explorer">Restart Explorer</s:String>
+    <s:String x:Key="Tweaks_ExplorerText">To see the last change. Open folder windows close and the taskbar disappears for a moment.</s:String>
+    <s:String x:Key="Tweaks_ExplorerButton">Restart</s:String>
+    <s:String x:Key="Settings_Motion">Motion</s:String>
+    <s:String x:Key="Settings_MotionText">Stops by itself if Windows turns it off or the computer is slow</s:String>
+    <s:String x:Key="CleanSection_Windows">Windows</s:String>
+    <s:String x:Key="CleanSection_Browsers">Browsers</s:String>
+    <s:String x:Key="CleanSection_Yours">Your files</s:String>
+    <s:String x:Key="Clean_Temp">Your temporary files</s:String>
+    <s:String x:Key="Clean_Temp_Text">Left behind by programs, older than a day. What an open program uses stays</s:String>
+    <s:String x:Key="Clean_Crashes">Crash reports of programs</s:String>
+    <s:String x:Key="Clean_Crashes_Text">Useful only for finding the cause of a crash</s:String>
+    <s:String x:Key="Clean_Thumbnails">Thumbnails</s:String>
+    <s:String x:Key="Clean_Thumbnails_Text">Windows makes them again, so folders of pictures open slower the first time</s:String>
+    <s:String x:Key="Clean_Shaders">Graphics cache of games</s:String>
+    <s:String x:Key="Clean_Shaders_Text">Games may stutter the first time while it is made again</s:String>
+    <s:String x:Key="Clean_WindowsTemp">Temporary files of Windows</s:String>
+    <s:String x:Key="Clean_WindowsTemp_Text">Older than a day and not in use</s:String>
+    <s:String x:Key="Clean_Updates">Old update files</s:String>
+    <s:String x:Key="Clean_Updates_Text">Downloaded more than 10 days ago. Removes no installed update</s:String>
+    <s:String x:Key="Clean_Reports">Crash reports of the system</s:String>
+    <s:String x:Key="Clean_Reports_Text">Keep them if you are looking for the cause of a blue screen</s:String>
+    <s:String x:Key="Clean_Browser_Text">Temporary copies of sites. Passwords, history and sign-ins stay</s:String>
+    <s:String x:Key="Clean_Bin">Recycle Bin</s:String>
+    <s:String x:Key="Clean_Bin_Text">Files you deleted yourself. Look through them first</s:String>
+    <s:String x:Key="Clean_Open">Open now, close it first</s:String>
+    <s:String x:Key="Clean_Restart">Windows is waiting for a restart</s:String>
+    <s:String x:Key="Clean_Hidden">Size needs permission</s:String>
+    <s:String x:Key="Clean_Nothing">Clean</s:String>
+    <s:String x:Key="Clean_Looking">Looking…</s:String>
+    <s:String x:Key="Clean_Found">Found {0}. Only what you choose is deleted.</s:String>
+    <s:String x:Key="Clean_Suggest">Select suggested</s:String>
+    <s:String x:Key="Clean_Go">Clean {0}</s:String>
+    <s:String x:Key="Clean_Stop">Stop</s:String>
+    <s:String x:Key="Clean_Working">Cleaning {0}…</s:String>
+    <s:String x:Key="Clean_Done">Deleted {0}.</s:String>
+    <s:String x:Key="Clean_Left">Files still in use: {0}.</s:String>
+    <s:String x:Key="Clean_Sure">Delete {0}?</s:String>
+    <s:String x:Key="Clean_Forever">This is permanent and cannot be undone.</s:String>
+    <s:String x:Key="Clean_Delete">Delete</s:String>
+    <s:String x:Key="History_Clean">Deleted {0} from “{1}”</s:String>
+    <s:String x:Key="History_Gone">Permanent</s:String>
+    <s:String x:Key="Clean_Verb">Clean</s:String>
+    <s:String x:Key="Apps_Here">Installed</s:String>
+    <s:String x:Key="Apps_New">Install new</s:String>
+    <s:String x:Key="Apps_Search">Search apps</s:String>
+    <s:String x:Key="Apps_Sort">Order</s:String>
+    <s:String x:Key="Apps_ByName">By name</s:String>
+    <s:String x:Key="Apps_BySize">Largest first</s:String>
+    <s:String x:Key="Apps_ByDate">Newest first</s:String>
+    <s:String x:Key="Apps_Reading">Reading…</s:String>
+    <s:String x:Key="Apps_Count">Installed apps: {0}</s:String>
+    <s:String x:Key="Apps_Leaving">Removing…</s:String>
+    <s:String x:Key="Apps_RemoveTitle">Remove {0}?</s:String>
+    <s:String x:Key="Apps_RemoveText">Its own uninstaller will open. Follow its steps.</s:String>
+    <s:String x:Key="Apps_FromMakers">From the maker of each app through winget, after the file is checked.</s:String>
+    <s:String x:Key="Apps_NoWinget">Installing from here needs App Installer from the Microsoft Store. Until then, open the official site.</s:String>
+    <s:String x:Key="Apps_OldWindows">Installing from here needs Windows 10 (1809) or later. These are links to the official sites.</s:String>
+    <s:String x:Key="Apps_Site">Official site</s:String>
+    <s:String x:Key="Apps_IsHere">Installed</s:String>
+    <s:String x:Key="Apps_InstallCount">Install ({0})</s:String>
+    <s:String x:Key="Apps_StopAfter">Stop after this one</s:String>
+    <s:String x:Key="Apps_InstallTitle">Install these apps?</s:String>
+    <s:String x:Key="Apps_InstallText">They come from their makers. By going on you agree to the terms of each app. Windows may ask for permission on the way.</s:String>
+    <s:String x:Key="Apps_Waiting">Waiting</s:String>
+    <s:String x:Key="Apps_Installing">Installing {0} ({1} of {2})</s:String>
+    <s:String x:Key="Apps_InstallingNow">Installing…</s:String>
+    <s:String x:Key="Apps_InstallDone">Installed {0} of {1}.</s:String>
+    <s:String x:Key="Result_Done">Installed</s:String>
+    <s:String x:Key="Result_Already">Already installed</s:String>
+    <s:String x:Key="Result_Restart">Done, restart the computer</s:String>
+    <s:String x:Key="Result_Cancelled">Cancelled</s:String>
+    <s:String x:Key="Result_NoNetwork">Download failed, check the internet</s:String>
+    <s:String x:Key="Result_InUse">Busy. Close the app or restart</s:String>
+    <s:String x:Key="Result_DiskFull">Not enough space</s:String>
+    <s:String x:Key="Result_NotForThisPc">Not for this computer</s:String>
+    <s:String x:Key="Result_NotSafe">The file does not match its fingerprint, not installed</s:String>
+    <s:String x:Key="Result_Blocked">Blocked by a policy</s:String>
+    <s:String x:Key="Result_Gone">Not in the source now</s:String>
+    <s:String x:Key="Result_Unsure">It finished, but the app was not found</s:String>
+    <s:String x:Key="Result_Failed">Did not install</s:String>
+    <s:String x:Key="AppSection_Browsers">Browsers</s:String>
+    <s:String x:Key="AppSection_Chat">Chat</s:String>
+    <s:String x:Key="AppSection_Media">Sound and video</s:String>
+    <s:String x:Key="AppSection_Tools">Tools</s:String>
+    <s:String x:Key="AppSection_Office">Documents and notes</s:String>
+    <s:String x:Key="AppSection_Design">Pictures and design</s:String>
+    <s:String x:Key="AppSection_Games">Games</s:String>
+    <s:String x:Key="AppSection_Work">Programming</s:String>
+    <s:String x:Key="AppSection_Needed">Needed by other apps</s:String>
+    <s:String x:Key="History_Installed">Installed {0}</s:String>
+    <s:String x:Key="History_Removed">Removed {0}</s:String>
+    <s:String x:Key="App_Google.Chrome">Browser by Google</s:String>
+    <s:String x:Key="App_Mozilla.Firefox">Independent browser that cares for privacy</s:String>
+    <s:String x:Key="App_Brave.Brave">Browser that blocks ads from the start</s:String>
+    <s:String x:Key="App_Opera.Opera">Browser with tools at the side</s:String>
+    <s:String x:Key="App_Vivaldi.Vivaldi">Browser in which everything can be changed</s:String>
+    <s:String x:Key="App_Telegram.TelegramDesktop">Messages, channels and groups</s:String>
+    <s:String x:Key="App_Discord.Discord">Voice and text chat for friends and games</s:String>
+    <s:String x:Key="App_Zoom.Zoom">Video meetings</s:String>
+    <s:String x:Key="App_Microsoft.Teams">Meetings and chat for work and school</s:String>
+    <s:String x:Key="App_VideoLAN.VLC">Plays every kind of video and sound</s:String>
+    <s:String x:Key="App_MPC-BE.MPC-BE">Light video player</s:String>
+    <s:String x:Key="App_Spotify.Spotify">Music and podcasts</s:String>
+    <s:String x:Key="App_OBSProject.OBSStudio">Screen recording and live streaming</s:String>
+    <s:String x:Key="App_HandBrake.HandBrake">Converts video and makes it smaller</s:String>
+    <s:String x:Key="App_Audacity.Audacity">Records and edits sound</s:String>
+    <s:String x:Key="App_ShareX.ShareX">Takes pictures of the screen and shares them</s:String>
+    <s:String x:Key="App_7zip.7zip">Opens compressed files, free</s:String>
+    <s:String x:Key="App_RARLab.WinRAR">Makes and opens RAR files, trial version</s:String>
+    <s:String x:Key="App_voidtools.Everything">Finds any file in a moment</s:String>
+    <s:String x:Key="App_Microsoft.PowerToys">More tools from Microsoft</s:String>
+    <s:String x:Key="App_qBittorrent.qBittorrent">Torrent downloads without ads</s:String>
+    <s:String x:Key="App_AntibodySoftware.WizTree">Shows what fills the disk</s:String>
+    <s:String x:Key="App_Rufus.Rufus">Makes a USB stick that installs Windows</s:String>
+    <s:String x:Key="App_AnyDesk.AnyDesk">Controls another computer from afar</s:String>
+    <s:String x:Key="App_Bitwarden.Bitwarden">Keeps your passwords</s:String>
+    <s:String x:Key="App_CPUID.CPU-Z">Details of processor and memory</s:String>
+    <s:String x:Key="App_CrystalDewWorld.CrystalDiskInfo">Health and heat of the disk</s:String>
+    <s:String x:Key="App_REALiX.HWiNFO">Heat and every detail of the computer</s:String>
+    <s:String x:Key="App_TheDocumentFoundation.LibreOffice">Documents, sheets and slides, free</s:String>
+    <s:String x:Key="App_Adobe.Acrobat.Reader.64-bit">Reads PDF files</s:String>
+    <s:String x:Key="App_SumatraPDF.SumatraPDF">Light and fast PDF reader</s:String>
+    <s:String x:Key="App_Notion.Notion">Shared notes and projects</s:String>
+    <s:String x:Key="App_Obsidian.Obsidian">Notes kept on your computer</s:String>
+    <s:String x:Key="App_dotPDN.PaintDotNet">Easy picture editing</s:String>
+    <s:String x:Key="App_GIMP.GIMP.3">Professional picture editing</s:String>
+    <s:String x:Key="App_KDE.Krita">Digital painting</s:String>
+    <s:String x:Key="App_Inkscape.Inkscape">Draws logos and shapes</s:String>
+    <s:String x:Key="App_BlenderFoundation.Blender">3D design and animation</s:String>
+    <s:String x:Key="App_IrfanSkiljan.IrfanView">Light picture viewer</s:String>
+    <s:String x:Key="App_Valve.Steam">The largest game store</s:String>
+    <s:String x:Key="App_EpicGames.EpicGamesLauncher">Game store that also gives free games</s:String>
+    <s:String x:Key="App_ElectronicArts.EADesktop">Games of EA</s:String>
+    <s:String x:Key="App_Ubisoft.Connect">Games of Ubisoft</s:String>
+    <s:String x:Key="App_GOG.Galaxy">Games without copy protection</s:String>
+    <s:String x:Key="App_Microsoft.VisualStudioCode">Code editor</s:String>
+    <s:String x:Key="App_Notepad++.Notepad++">Light text editor</s:String>
+    <s:String x:Key="App_Git.Git">Keeps versions of projects</s:String>
+    <s:String x:Key="App_GitHub.GitHubDesktop">GitHub without commands</s:String>
+    <s:String x:Key="App_OpenJS.NodeJS.LTS">Runs JavaScript, long-term version</s:String>
+    <s:String x:Key="App_Python.Python.3.14">An easy programming language</s:String>
+    <s:String x:Key="App_Microsoft.VCRedist.2015+.x64">Needed by many games and programs</s:String>
+    <s:String x:Key="App_Microsoft.VCRedist.2015+.x86">For 32-bit programs</s:String>
+    <s:String x:Key="App_Microsoft.DotNet.DesktopRuntime.10">Needed by newer programs made with .NET</s:String>
+    <s:String x:Key="Net_Which">Connection</s:String>
+    <s:String x:Key="Net_Wireless">Wi-Fi</s:String>
+    <s:String x:Key="Net_Cable">Cable</s:String>
+    <s:String x:Key="Net_Now">DNS now: {0}</s:String>
+    <s:String x:Key="Net_None">There is no network connection now.</s:String>
+    <s:String x:Key="Net_Check">Check the connection</s:String>
+    <s:String x:Key="Net_CheckText">Finds where the internet stops: the router, the provider or DNS.</s:String>
+    <s:String x:Key="Net_CheckButton">Check</s:String>
+    <s:String x:Key="Net_Checking">Checking...</s:String>
+    <s:String x:Key="Net_Router">Router</s:String>
+    <s:String x:Key="Net_Internet">Internet</s:String>
+    <s:String x:Key="Net_Names">Site names</s:String>
+    <s:String x:Key="Net_Web">Web pages</s:String>
+    <s:String x:Key="Net_NotChecked">Not checked</s:String>
+    <s:String x:Key="Net_Works">Works</s:String>
+    <s:String x:Key="Net_Stopped">No answer</s:String>
+    <s:String x:Key="Verdict_Fine">The connection works</s:String>
+    <s:String x:Key="Verdict_Fine_Text">Every step from your computer to web pages works.</s:String>
+    <s:String x:Key="Verdict_NoAdapter">No network connection</s:String>
+    <s:String x:Key="Verdict_NoAdapter_Text">Plug in the cable or choose a Wi-Fi network.</s:String>
+    <s:String x:Key="Verdict_NoRouter">The router does not answer</s:String>
+    <s:String x:Key="Verdict_NoRouter_Text">Restart the router, and move closer to it if you are on Wi-Fi.</s:String>
+    <s:String x:Key="Verdict_NoInternet">The router works, but no internet reaches it</s:String>
+    <s:String x:Key="Verdict_NoInternet_Text">Restart the router. If it stays like this, call your internet provider.</s:String>
+    <s:String x:Key="Verdict_NoNames">The internet works, but DNS does not answer</s:String>
+    <s:String x:Key="Verdict_NoNames_Text">Choose another DNS from the list below.</s:String>
+    <s:String x:Key="Verdict_LoginPage">This network wants a sign-in</s:String>
+    <s:String x:Key="Verdict_LoginPage_Text">Open your browser and sign in on the page of the network.</s:String>
+    <s:String x:Key="Verdict_NoWeb">The internet works, but the test page does not open</s:String>
+    <s:String x:Key="Verdict_NoWeb_Text">A security program or a proxy may be blocking it.</s:String>
+    <s:String x:Key="Net_Dns">DNS server</s:String>
+    <s:String x:Key="Net_SpeedButton">Measure speed</s:String>
+    <s:String x:Key="Net_Use">Use</s:String>
+    <s:String x:Key="Net_Write">Enter</s:String>
+    <s:String x:Key="Net_InUse">In use</s:String>
+    <s:String x:Key="Net_NoAnswer">No answer</s:String>
+    <s:String x:Key="Net_Fastest">Fastest</s:String>
+    <s:String x:Key="Dns_Auto">Automatic</s:String>
+    <s:String x:Key="Dns_Auto_Text">What the router gives</s:String>
+    <s:String x:Key="Dns_Cloudflare_Text">Without blocking</s:String>
+    <s:String x:Key="Dns_Google_Text">Without blocking</s:String>
+    <s:String x:Key="Dns_Quad9_Text">Blocks harmful sites</s:String>
+    <s:String x:Key="Dns_OpenDNS_Text">Blocks phishing sites</s:String>
+    <s:String x:Key="Dns_AdGuard_Text">Blocks ads and tracking</s:String>
+    <s:String x:Key="Dns_Own">Your own address</s:String>
+    <s:String x:Key="Dns_Own_Text">Enter the address of a server</s:String>
+    <s:String x:Key="Net_First">First address</s:String>
+    <s:String x:Key="Net_Second">Second address (optional)</s:String>
+    <s:String x:Key="Net_Wrong">Enter a proper address, such as 1.1.1.1</s:String>
+    <s:String x:Key="Net_Silent">This server does not answer from your network</s:String>
+    <s:String x:Key="Net_SilentText">Nothing was changed. If it were used now, sites would stop opening.</s:String>
+    <s:String x:Key="Net_Kept">DNS of this network is set in Windows Settings</s:String>
+    <s:String x:Key="Net_KeptText">Nothing was changed. Open Windows Settings, Network, the properties of your network, set DNS to automatic, then choose here.</s:String>
+    <s:String x:Key="Net_Gone">This connection is not here now.</s:String>
+    <s:String x:Key="Net_Tools">Repair</s:String>
+    <s:String x:Key="Net_Flush">Clear the DNS memory</s:String>
+    <s:String x:Key="Net_FlushText">Helps when a site has moved to a new address and does not open.</s:String>
+    <s:String x:Key="Net_FlushButton">Clear</s:String>
+    <s:String x:Key="Net_Flushed">Cleared.</s:String>
+    <s:String x:Key="Net_Reset">Reset Windows connections (Winsock)</s:String>
+    <s:String x:Key="Net_ResetText">The last resort when the connection works but programs do not connect. Needs a restart.</s:String>
+    <s:String x:Key="Net_ResetButton">Reset</s:String>
+    <s:String x:Key="Net_ResetAsk">Reset Windows connections?</s:String>
+    <s:String x:Key="Net_ResetAskText">This cannot be undone. Some VPN and security programs may need to be installed again.</s:String>
+    <s:String x:Key="Net_ResetDone">The reset is done</s:String>
+    <s:String x:Key="Net_ResetDoneText">Restart the computer to finish it.</s:String>
+    <s:String x:Key="History_Dns">Changed DNS to {0}</s:String>
+    <s:String x:Key="History_DnsAuto">Set DNS back to automatic</s:String>
+</ResourceDictionary>

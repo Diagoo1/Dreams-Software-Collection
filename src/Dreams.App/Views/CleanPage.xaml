@@ -1,0 +1,27 @@
+<UserControl x:Class="Dreams.Views.CleanPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:Dreams.Controls">
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition /></Grid.RowDefinitions>
+        <!-- The name and the buttons stay while the list moves under them; they take the same room as the list -->
+        <Grid Margin="{Binding Margin, ElementName=Sheet}">
+            <Grid Margin="32,28,32,12" MaxWidth="1400">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" c:Flow.Part="True" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="SuggestButton" Content="{DynamicResource Clean_Suggest}" Padding="18,8" Margin="0,0,8,0" Click="Suggest_Click" />
+                        <Button x:Name="GoButton" Style="{DynamicResource AccentButtonStyle}" Padding="18,8" IsEnabled="False" Click="Go_Click" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Menu_Clean}" c:Flow.Part="True" FontSize="30" FontWeight="Bold" />
+                        <TextBlock x:Name="Summary" c:Flow.Part="True" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,12,0" />
+                    </StackPanel>
+                </DockPanel>
+            </Grid>
+        </Grid>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <Grid x:Name="Sheet">
+            <StackPanel Margin="32,0,32,28" MaxWidth="1400">
+                <StackPanel x:Name="List" />
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+    </Grid>
+</UserControl>

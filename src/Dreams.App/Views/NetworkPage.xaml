@@ -1,0 +1,34 @@
+<UserControl x:Class="Dreams.Views.NetworkPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:Dreams.Controls" xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid x:Name="Sheet">
+            <StackPanel Margin="32,28" MaxWidth="1400">
+                <DockPanel>
+                    <ComboBox x:Name="Which" DockPanel.Dock="Right" c:Flow.Part="True" VerticalAlignment="Center" MinWidth="150" Visibility="Collapsed" AutomationProperties.Name="{DynamicResource Net_Which}" SelectionChanged="Which_Changed" />
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Menu_Network}" c:Flow.Part="True" FontSize="30" FontWeight="Bold" />
+                        <TextBlock x:Name="Summary" c:Flow.Part="True" Style="{StaticResource Muted}" Margin="0,4,12,0" />
+                    </StackPanel>
+                </DockPanel>
+
+                <c:RowCard x:Name="CheckCard" Margin="0,18,0,8" Icon="{x:Static ui:SegoeFluentIcons.Globe}">
+                    <Button x:Name="CheckButton" Content="{DynamicResource Net_CheckButton}" Style="{DynamicResource AccentButtonStyle}" Click="Check_Click" />
+                </c:RowCard>
+                <UniformGrid x:Name="Steps" Rows="1" Margin="-4,0" />
+
+                <DockPanel Margin="0,20,0,10">
+                    <Button x:Name="SpeedButton" DockPanel.Dock="Right" c:Flow.Part="True" VerticalAlignment="Center" Content="{DynamicResource Net_SpeedButton}" Click="Speed_Click" />
+                    <TextBlock Text="{DynamicResource Net_Dns}" Style="{StaticResource Section}" Margin="2,0,0,0" VerticalAlignment="Center" />
+                </DockPanel>
+                <StackPanel x:Name="List" />
+
+                <TextBlock Text="{DynamicResource Net_Tools}" Style="{StaticResource Section}" />
+                <c:RowCard x:Name="FlushCard" Margin="0,0,0,8" Icon="{x:Static ui:SegoeFluentIcons.Broom}" Header="{DynamicResource Net_Flush}" Description="{DynamicResource Net_FlushText}">
+                    <Button x:Name="FlushButton" Content="{DynamicResource Net_FlushButton}" Click="Flush_Click" />
+                </c:RowCard>
+                <c:RowCard x:Name="ResetCard" Icon="{x:Static ui:SegoeFluentIcons.Repair}" Header="{DynamicResource Net_Reset}" Description="{DynamicResource Net_ResetText}">
+                    <Button x:Name="ResetButton" Content="{DynamicResource Net_ResetButton}" Click="Reset_Click" />
+                </c:RowCard>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>
