@@ -138,6 +138,8 @@
     <s:String x:Key="Tweaks_ExplorerText">To see the last change. Open folder windows close and the taskbar disappears for a moment.</s:String>
     <s:String x:Key="Settings_Motion">Motion</s:String>
     <s:String x:Key="Settings_MotionText">Stops by itself if Windows turns it off or the computer is slow</s:String>
+    <s:String x:Key="Settings_Welcome">Welcome screen</s:String>
+    <s:String x:Key="Settings_WelcomeText">The app and its maker at the start, while the pages are made ready</s:String>
     <s:String x:Key="CleanSection_Windows">Windows</s:String>
     <s:String x:Key="CleanSection_Browsers">Browsers</s:String>
     <s:String x:Key="CleanSection_Yours">Your files</s:String>

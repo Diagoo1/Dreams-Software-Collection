@@ -59,6 +59,9 @@
                         <c:RowCard Header="{DynamicResource Settings_Motion}" Description="{DynamicResource Settings_MotionText}" Icon="{x:Static ui:SegoeFluentIcons.LightningBolt}" Margin="0,10,0,0">
                             <c:Switch x:Name="MotionSwitch" AutomationProperties.Name="{DynamicResource Settings_Motion}" />
                         </c:RowCard>
+                        <c:RowCard Header="{DynamicResource Settings_Welcome}" Description="{DynamicResource Settings_WelcomeText}" Icon="{x:Static ui:SegoeFluentIcons.FavoriteStar}" Margin="0,10,0,0">
+                            <c:Switch x:Name="WelcomeSwitch" AutomationProperties.Name="{DynamicResource Settings_Welcome}" />
+                        </c:RowCard>
                         <c:RowCard Header="{DynamicResource Window_Pin}" Description="{DynamicResource Settings_PinText}" Icon="{x:Static ui:SegoeFluentIcons.Pin}" Margin="0,10,0,0">
                             <c:Switch x:Name="PinSwitch" AutomationProperties.Name="{DynamicResource Window_Pin}" />
                         </c:RowCard>

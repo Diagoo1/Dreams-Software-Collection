@@ -138,6 +138,8 @@
     <s:String x:Key="Tweaks_ExplorerText">ليظهر التغيير الأخير. ستُغلق نوافذ المجلدات المفتوحة ويختفي شريط المهام لحظات.</s:String>
     <s:String x:Key="Settings_Motion">الحركة</s:String>
     <s:String x:Key="Settings_MotionText">تتوقف تلقائيًا إذا أوقفها ويندوز أو كان الجهاز بطيئًا</s:String>
+    <s:String x:Key="Settings_Welcome">شاشة الترحيب</s:String>
+    <s:String x:Key="Settings_WelcomeText">اسم البرنامج ومصممه عند الفتح، والصفحات تتجهز خلالها</s:String>
     <s:String x:Key="CleanSection_Windows">ويندوز</s:String>
     <s:String x:Key="CleanSection_Browsers">المتصفحات</s:String>
     <s:String x:Key="CleanSection_Yours">ملفاتك</s:String>

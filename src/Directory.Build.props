@@ -5,7 +5,7 @@
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>
     <!-- The only place of the version, always as 1.01. Pushed to main, a new one is built, tested and published by .github/workflows/release.yml -->
-    <AppRelease>1.01</AppRelease>
+    <AppRelease>1.02</AppRelease>
     <Version>$(AppRelease.Substring(0,3)).$(AppRelease.Substring(3))</Version>
     <InformationalVersion>$(AppRelease)</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>

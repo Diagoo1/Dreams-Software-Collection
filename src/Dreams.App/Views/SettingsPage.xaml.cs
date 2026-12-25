@@ -18,7 +18,7 @@ namespace Dreams.Views
         /// <summary>One setting as the list of changes names it. A colour takes two places in the draft.</summary>
         private sealed class Item { public string Name; public FontIconData Icon; public string[] Keys; public Func<Dictionary<string, string>, FrameworkElement> Show; }
 
-        private static readonly string[] Keys = { "Theme", "Accent", "Accent2", "Ground", "Ground2", "Font", "Language", "Motion", "OnTop" };
+        private static readonly string[] Keys = { "Theme", "Accent", "Accent2", "Ground", "Ground2", "Font", "Language", "Motion", "Welcome", "OnTop" };
         private readonly Dictionary<string, string> _draft = new Dictionary<string, string>(), _before = new Dictionary<string, string>();
         private readonly Dictionary<Tab, string> _words = new Dictionary<Tab, string>();
         private readonly List<Item> _items;
@@ -39,6 +39,7 @@ namespace Dreams.Views
                 new Item { Name = "Settings_Font", Icon = SegoeFluentIcons.Font, Keys = new[] { "Font" }, Show = d => Word(d["Font"].Length == 0 ? "Sidra Pro" : d["Font"]) },
                 new Item { Name = "Settings_Language", Icon = SegoeFluentIcons.LocaleLanguage, Keys = new[] { "Language" }, Show = d => Word(d["Language"] == "ar" ? "العربية" : "English") },
                 new Item { Name = "Settings_Motion", Icon = SegoeFluentIcons.LightningBolt, Keys = new[] { "Motion" }, Show = d => Word(Look.Text(d["Motion"] == "1" ? "Word_On" : "Word_Off")) },
+                new Item { Name = "Settings_Welcome", Icon = SegoeFluentIcons.FavoriteStar, Keys = new[] { "Welcome" }, Show = d => Word(Look.Text(d["Welcome"] == "1" ? "Word_On" : "Word_Off")) },
                 new Item { Name = "Window_Pin", Icon = SegoeFluentIcons.Pin, Keys = new[] { "OnTop" }, Show = d => Word(Look.Text(d["OnTop"] == "1" ? "Word_On" : "Word_Off")) },
             };
             foreach (var (key, icon) in new[] { ("General", SegoeFluentIcons.Settings), ("App", SegoeFluentIcons.PC1) }) _words[Parts.Add(key, icon)] = "Settings_" + key;
@@ -59,6 +60,7 @@ namespace Dreams.Views
             LanguageBox.SelectionChanged += (s, e) => Chose("Language", LanguageBox);
             FontBox.SelectionChanged += (s, e) => Chose("Font", FontBox);
             MotionSwitch.Asked = on => { Set(("Motion", on ? "1" : "0")); return Task.FromResult(true); };
+            WelcomeSwitch.Asked = on => { Set(("Welcome", on ? "1" : "0")); return Task.FromResult(true); };
             PinSwitch.Asked = on => { Set(("OnTop", on ? "1" : "0")); return Task.FromResult(true); };
 
             AutomationProperties.SetAutomationId(_undoAll, "UndoAll");
@@ -85,6 +87,7 @@ namespace Dreams.Views
             {
                 case "Language": return Look.Language;
                 case "Motion": return Settings.Motion ? "1" : "0";
+                case "Welcome": return Settings.Welcome ? "1" : "0";
                 case "OnTop": return Settings.OnTop ? "1" : "0";
                 default: return Settings.Get(key);
             }
@@ -121,6 +124,7 @@ namespace Dreams.Views
             _applying = true;
             foreach (string k in Keys) _before[k] = _draft[k];
             if (changed.Contains("Motion")) Settings.Motion = _draft["Motion"] == "1";
+            if (changed.Contains("Welcome")) Settings.Welcome = _draft["Welcome"] == "1";
             if (changed.Contains("OnTop")) ((MainWindow)Window.GetWindow(this)).KeepOnTop(_draft["OnTop"] == "1");
             (Settings.Accent, Settings.Accent2, Settings.Ground, Settings.Ground2) = (_draft["Accent"], _draft["Accent2"], _draft["Ground"], _draft["Ground2"]);
             if (changed.Contains("Theme")) Look.SetTheme(Settings.Theme = _draft["Theme"]);
@@ -168,6 +172,7 @@ namespace Dreams.Views
             Choose(LanguageBox, _draft["Language"]);
             Choose(FontBox, _draft["Font"]);
             MotionSwitch.Show(_draft["Motion"] == "1");
+            WelcomeSwitch.Show(_draft["Welcome"] == "1");
             PinSwitch.Show(_draft["OnTop"] == "1");
             _showing = false;
             Count();

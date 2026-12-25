@@ -43,6 +43,8 @@ public static class Shots {
     if (s[0] == "hit" || s[0] == "click") { var r = Find(w, AutomationElement.NameProperty, s[1]).Current.BoundingRectangle; IntPtr at = new IntPtr(((int)(r.Y + r.Height / 2) << 16) | ((int)(r.X + r.Width / 2) & 0xFFFF)); IntPtr part = SendMessage(w, 0x84, IntPtr.Zero, at); Console.WriteLine("   " + s[1] + " is part " + part); if (s[0] == "click") { SendMessage(w, 0xA1, part, at); SendMessage(w, 0xA2, part, at); } }
     // moves the mouse for the window only: the real one stays where it is
     if (s[0] == "hover" || s[0] == "hoverid") { var r = Find(w, s[0] == "hoverid" ? AutomationElement.AutomationIdProperty : AutomationElement.NameProperty, s[1]).Current.BoundingRectangle; RECT o; GetWindowRect(w, out o); SendMessage(w, 0x200, IntPtr.Zero, new IntPtr(((int)(r.Y + r.Height / 2 - o.T) << 16) | ((int)(r.X + r.Width / 2 - o.L) & 0xFFFF))); }
+    // key sends the window a key by its number
+    if (s[0] == "key") PostMessage(w, 0x100, new IntPtr(int.Parse(s[1])), IntPtr.Zero);
     // top says whether the window stands above the others
     if (s[0] == "top") Console.WriteLine("   on top: " + ((GetWindowLong(w, -20) & 8) != 0));
     // sweep asks what is under every tenth pixel of the window, as the mouse of a restless hand would
@@ -108,4 +110,5 @@ New-Item -ItemType Directory -Force $Out | Out-Null
 $Exe = (Resolve-Path $Exe).Path; $Out = (Resolve-Path $Out).Path
 [Shots]::Scale = $Scale
 $drawing = if ($Hardware) { "" } else { "--software" }
+if (!($Runs -match '--welcome')) { $drawing += " --no-welcome" }
 foreach ($run in $Runs) { $r = $run.Split('|'); "$($r[0]): " + [Shots]::Take($Exe, "$($r[1]) $drawing", "$Out\$($r[0]).png", [int]$r[2], [int]$r[3], ($run -eq $Runs[0]), [string]$r[4]) }

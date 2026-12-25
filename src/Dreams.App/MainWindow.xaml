@@ -67,5 +67,6 @@
                 </DockPanel>
             </Border>
         </Grid>
+        <Decorator x:Name="Front" Grid.RowSpan="2" />
     </Grid>
 </Window>

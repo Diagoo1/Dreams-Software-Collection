@@ -2,6 +2,10 @@
 
 [Back](README.md) · [عربي](CHANGELOG.ar.md)
 
+## 1.02
+- **A new welcome screen:** the stars and the name of Dreams, and the line of its maker with a beating heart, while the pages get ready behind it. Any key or press skips it, and Settings has a switch for it.
+- **Opens faster:** with the welcome screen on, Dreams appears in about half the time it took before, because it no longer waits for the whole app to be drawn.
+
 ## 1.01
 - **Ready sets for tweaks:** gaming, office work, multitasking, privacy, a slow computer and developers. A set only selects, and nothing is changed before you review it. Nothing marked as risky is in them.
 - **A compact list** in the app store and the offline installer: icons and names in as many columns as fit, to choose quickly. One button switches between it and the cards, and Dreams remembers your choice.

@@ -56,7 +56,32 @@ namespace Dreams
             SizeChanged += (s, e) => ShowRoom();
             Deactivated += (s, e) => Header.Opacity = 0.6;
             // The other pages are made ready one by one while nothing else happens, so opening one does not stop the motion
-            Seen += () => Prepare(new System.Collections.Generic.Queue<object>(new object[] { CleanItem, StoreItem, TweaksItem, OfflineItem, NetworkItem, SettingsItem, HistoryItem, AboutItem }));
+            void Ready() => Prepare(new System.Collections.Generic.Queue<object>(new object[] { CleanItem, StoreItem, TweaksItem, OfflineItem, NetworkItem, SettingsItem, HistoryItem, AboutItem }));
+            if (Settings.Welcome && Array.IndexOf(Program.Args, "--no-welcome") < 0 && Array.IndexOf(Program.Args, "--uninstall") < 0) Greet(Ready);
+            else Seen += Ready;
+        }
+
+        private Welcome _welcome;
+        /// <summary>The welcome lies over the whole window until the pages are ready. A key sends it away, as a press does.</summary>
+        private void Greet(Action ready)
+        {
+            Front.Child = _welcome = new Welcome();
+            // The first drawing of the whole app takes half a second, more on a weak computer. The window does not wait for it: it opens with
+            // the welcome alone, and what is behind comes piece by piece when the welcome stands still
+            var behind = new System.Collections.Generic.Queue<UIElement>(new UIElement[] { Header, Cover, Pages });
+            foreach (var piece in behind) piece.Visibility = Visibility.Collapsed;
+            void Next()
+            {
+                if (behind.Count == 0) { ready(); return; }
+                behind.Dequeue().Visibility = Visibility.Visible;
+                Controls.Welcome.AfterFrames(2, () => Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(Next)));
+            }
+            _welcome.Calm += Next;
+            _welcome.Going += () => { while (behind.Count > 0) behind.Dequeue().Visibility = Visibility.Visible; };
+            _welcome.Gone += () => { Front.Child = _welcome = null; };
+            Seen += _welcome.Begin;
+            PreviewKeyDown += (s, e) => { if (_welcome == null || e.Key == System.Windows.Input.Key.System) return; e.Handled = true; _welcome.Leave(); };
+            Closed += (s, e) => _welcome?.Stop();
         }
 
         /// <summary>In a low window the entries need the room more than the card does.</summary>
@@ -84,6 +109,7 @@ namespace Dreams
 
         private void Prepare(System.Collections.Generic.Queue<object> items) => Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() =>
         {
+            _welcome?.Show(1 - items.Count / 8.0);
             if (items.Count == 0) return;
             object item = items.Dequeue();
             var page = PageOf(item);

@@ -135,8 +135,8 @@ namespace Dreams.Controls
     /// <summary>A heart that beats: two quick beats, then a rest, like a real one.</summary>
     public sealed class Heart : FrameworkElement
     {
-        private static readonly Geometry Shape = Geometry.Parse("M12,21.3 L10.6,20 C5.4,15.4 2,12.3 2,8.5 C2,5.4 4.4,3 7.5,3 C9.2,3 10.9,3.8 12,5.1 C13.1,3.8 14.8,3 16.5,3 C19.6,3 22,5.4 22,8.5 C22,12.3 18.6,15.4 13.4,20 Z");
-        private static readonly Brush Red = new LinearGradientBrush(Color.FromRgb(0xFB, 0x71, 0x85), Color.FromRgb(0xE1, 0x1D, 0x48), new Point(0, 0), new Point(1, 1));
+        internal static readonly Geometry Shape = Geometry.Parse("M12,21.3 L10.6,20 C5.4,15.4 2,12.3 2,8.5 C2,5.4 4.4,3 7.5,3 C9.2,3 10.9,3.8 12,5.1 C13.1,3.8 14.8,3 16.5,3 C19.6,3 22,5.4 22,8.5 C22,12.3 18.6,15.4 13.4,20 Z");
+        internal static readonly Brush Red = new LinearGradientBrush(Color.FromRgb(0xFB, 0x71, 0x85), Color.FromRgb(0xE1, 0x1D, 0x48), new Point(0, 0), new Point(1, 1));
         private readonly ScaleTransform _beat = new ScaleTransform(1, 1, 12, 12.15);
 
         static Heart() { Shape.Freeze(); Red.Freeze(); }
@@ -171,10 +171,12 @@ namespace Dreams.Controls
         public static readonly DependencyProperty StrokeProperty = DependencyProperty.Register(nameof(Stroke), typeof(Brush), typeof(Waves), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
         public Brush Stroke { get => (Brush)GetValue(StrokeProperty); set => SetValue(StrokeProperty, value); }
 
-        protected override void OnRender(DrawingContext dc)
+        protected override void OnRender(DrawingContext dc) => Draw(dc, Stroke, ActualWidth, ActualHeight);
+
+        internal static void Draw(DrawingContext dc, Brush stroke, double width, double height)
         {
-            double x = ActualWidth / 600, y = ActualHeight / 120;
-            var pen = new Pen(Stroke, 1.3);
+            double x = width / 600, y = height / 120;
+            var pen = new Pen(stroke, 1.3);
             for (int k = 0; k < 10; k++)
             {
                 Point P(double px, double py) => new Point(px * x, py * y);

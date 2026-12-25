@@ -26,6 +26,8 @@ namespace Dreams
         /// <summary>Programs as a dense list instead of cards.</summary>
         public static bool Dense { get => Get("Dense") == "1"; set => Set("Dense", value ? "1" : "0"); }
         public static bool MenuFolded { get => Get("MenuFolded") == "1"; set => Set("MenuFolded", value ? "1" : "0"); }
+        /// <summary>The app opens with its name and its maker.</summary>
+        public static bool Welcome { get => Get("Welcome") != "0"; set => Set("Welcome", value ? "1" : "0"); }
         public static bool Motion { get => _motion ?? (_motion = Get("Motion") != "0").Value; set { _motion = value; Set("Motion", value ? "1" : "0"); } }
         private static bool? _motion;
         /// <summary>The colours of the user: empty for ours. A second one makes a gradient.</summary>
