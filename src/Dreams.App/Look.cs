@@ -23,6 +23,8 @@ namespace Dreams
         public static bool OnTop { get => Get("OnTop") == "1"; set => Set("OnTop", value ? "1" : "0"); }
         /// <summary>The folder of the user's own installers; empty until the user has chosen one.</summary>
         public static string OfflineFolder { get => Get("OfflineFolder"); set => Set("OfflineFolder", value); }
+        /// <summary>Programs as a dense list instead of cards.</summary>
+        public static bool Dense { get => Get("Dense") == "1"; set => Set("Dense", value ? "1" : "0"); }
         public static bool MenuFolded { get => Get("MenuFolded") == "1"; set => Set("MenuFolded", value ? "1" : "0"); }
         public static bool Motion { get => _motion ?? (_motion = Get("Motion") != "0").Value; set { _motion = value; Set("Motion", value ? "1" : "0"); } }
         private static bool? _motion;

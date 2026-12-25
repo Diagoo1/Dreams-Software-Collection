@@ -36,20 +36,23 @@ namespace Dreams.Controls
         /// <summary>One was taken back; or the last one.</summary>
         public event Action Changed, Emptied;
 
+        public bool Ordered { get; }
+
         /// <param name="sorted">The order matters: each shows its number, can be dragged to another place, or sent to the top.</param>
         public StepList(IEnumerable<Step> steps, bool sorted = false)
         {
+            Ordered = sorted;
             foreach (var step in steps)
             {
-                var icon = new Tile { Side = 36, Icon = step.Icon, Hue = step.Risk != null ? Hue.Red : Hue.Accent, Margin = new Thickness(0, 0, 12, 0), Picture = step.Picture };
-                var back = new Button { Content = new FontIcon { Icon = sorted ? SegoeFluentIcons.Cancel : SegoeFluentIcons.Undo, FontSize = sorted ? 12 : 14 }, ToolTip = Look.Text(sorted ? "Turn_Remove" : "Settings_Undo"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
+                var icon = new Tile { Side = 42, Icon = step.Icon, Hue = step.Risk != null ? Hue.Red : Hue.Accent, Margin = new Thickness(0, 0, 14, 0), Picture = step.Picture };
+                var back = new Button { Content = new FontIcon { Icon = sorted ? SegoeFluentIcons.Cancel : SegoeFluentIcons.Undo, FontSize = sorted ? 12 : 14 }, ToolTip = Look.Text(sorted ? "Turn_Remove" : "Settings_Undo"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(sorted ? 2 : 8, 0, 0, 0) };
                 back.SetResourceReference(StyleProperty, "IconButton");
                 AutomationProperties.SetAutomationId(back, "StepBack");
                 AutomationProperties.SetName(back, Look.Text(sorted ? "Turn_Remove" : "Settings_Undo") + ": " + step.Name);
                 var what = new Tag { Text = step.Word ?? Look.Text(step.On ? "Step_On" : "Step_Off"), Hue = step.Word != null ? Hue.Accent : step.On ? Hue.Green : Hue.Quiet, Margin = new Thickness(0, 0, 8, 0), Visibility = step.Word == "" ? Visibility.Collapsed : Visibility.Visible };
                 var place = new TextBlock { Text = step.Place, FontSize = 12.5, VerticalAlignment = VerticalAlignment.Center };
                 place.SetResourceReference(StyleProperty, "Muted");
-                var words = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { new TextBlock { Text = step.Name, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap }, new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 4, 0, 0), Children = { what, place } } } };
+                var words = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { new TextBlock { Text = step.Name, FontSize = 14.5, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap }, new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 4, 0, 0), Children = { what, place } } } };
                 if (step.Risk != null)
                 {
                     var risk = new TextBlock { Text = step.Risk, TextWrapping = TextWrapping.Wrap, FontSize = 12.5, Margin = new Thickness(0, 5, 0, 0) };
@@ -58,7 +61,7 @@ namespace Dreams.Controls
                 }
                 DockPanel.SetDock(icon, Dock.Left);
                 DockPanel.SetDock(back, Dock.Right);
-                var card = new Card { Radius = 10, Edge = null, Padding = new Thickness(12, 10, 10, 11), Margin = new Thickness(0, 0, 0, 4), Tag = step };
+                var card = new Card { Radius = 12, Edge = null, Padding = new Thickness(sorted ? 14 : 12, 10, 10, 10), Margin = new Thickness(0, 0, 0, 6), Tag = step, Rest = "RowBrush", Marked = false };
                 var line = new DockPanel();
                 if (sorted) Sort(card, line, step);
                 line.Children.Add(icon);
@@ -66,7 +69,7 @@ namespace Dreams.Controls
                 if (sorted) line.Children.Add(_tops[card]);
                 line.Children.Add(words);
                 card.Child = line;
-                card.SetResourceReference(Card.FillProperty, "InsetBrush");
+                card.Answer();
                 back.Click += (s, e) => { step.Back(); Leave(card); };
                 Children.Add(card);
             }
@@ -99,6 +102,8 @@ namespace Dreams.Controls
 
         private readonly Dictionary<Card, TextBlock> _numbers = new Dictionary<Card, TextBlock>();
         private readonly Dictionary<Card, Button> _tops = new Dictionary<Card, Button>();
+        /// <summary>Six dots: here it can be taken hold of.</summary>
+        private static readonly Geometry Dots = Geometry.Parse("M0,1.5 a1.5,1.5 0 1 1 3,0 a1.5,1.5 0 1 1 -3,0 M6,1.5 a1.5,1.5 0 1 1 3,0 a1.5,1.5 0 1 1 -3,0 M0,7.5 a1.5,1.5 0 1 1 3,0 a1.5,1.5 0 1 1 -3,0 M6,7.5 a1.5,1.5 0 1 1 3,0 a1.5,1.5 0 1 1 -3,0 M0,13.5 a1.5,1.5 0 1 1 3,0 a1.5,1.5 0 1 1 -3,0 M6,13.5 a1.5,1.5 0 1 1 3,0 a1.5,1.5 0 1 1 -3,0");
         private readonly DispatcherTimer _roll = new DispatcherTimer(DispatcherPriority.Input) { Interval = TimeSpan.FromMilliseconds(16) };
         private Card _held;
         private bool _moving;
@@ -112,20 +117,20 @@ namespace Dreams.Controls
         {
             card.RenderTransform = new TranslateTransform();
             card.Cursor = Cursors.SizeNS;
-            var grip = new FontIcon { Icon = SegoeFluentIcons.GripperBarHorizontal, FontSize = 14, Margin = new Thickness(0, 0, 8, 0), ToolTip = Look.Text("Turn_Drag") };
-            grip.SetResourceReference(FontIcon.ForegroundProperty, "MutedBrush");
-            var number = _numbers[card] = new TextBlock { MinWidth = 20, FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) };
-            number.SetResourceReference(TextBlock.ForegroundProperty, "Hue_Accent");
+            var grip = new System.Windows.Shapes.Path { Data = Dots, Opacity = 0.55, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0), ToolTip = Look.Text("Turn_Drag") };
+            grip.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, "MutedBrush");
+            var number = _numbers[card] = new TextBlock { FontSize = 12.5, FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+            var badge = new Border { MinWidth = 26, Height = 26, CornerRadius = new CornerRadius(13), Padding = new Thickness(6, 0, 6, 1), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0), Child = number };
             var top = _tops[card] = new Button { Content = new FontIcon { Icon = SegoeFluentIcons.Up, FontSize = 13 }, ToolTip = Look.Text("Turn_First"), VerticalAlignment = VerticalAlignment.Center, Cursor = Cursors.Arrow };
             top.SetResourceReference(StyleProperty, "IconButton");
             AutomationProperties.SetAutomationId(top, "StepFirst");
             AutomationProperties.SetName(top, Look.Text("Turn_First") + ": " + step.Name);
             top.Click += (s, e) => { if (_held == null) Put(card, 0); };
             DockPanel.SetDock(grip, Dock.Left);
-            DockPanel.SetDock(number, Dock.Left);
+            DockPanel.SetDock(badge, Dock.Left);
             DockPanel.SetDock(top, Dock.Right);
             line.Children.Add(grip);
-            line.Children.Add(number);
+            line.Children.Add(badge);
             card.MouseLeftButtonDown += (s, e) => { if (_held == null && card.CaptureMouse()) { Hold(card, e.GetPosition(this).Y); e.Handled = true; } };
             card.MouseMove += (s, e) => { if (_held == card) Drag(e.GetPosition(this).Y); };
             card.MouseLeftButtonUp += (s, e) => { if (_held == card) Drop(true); };
@@ -140,6 +145,9 @@ namespace Dreams.Controls
                 if (!(Children[i] is Card card) || !_numbers.TryGetValue(card, out var number)) continue;
                 int place = i == own ? to : i > own && i <= to ? i - 1 : i < own && i >= to ? i + 1 : i;
                 number.Text = (place + 1).ToString();
+                // The first one stands out: it is the next to be installed
+                number.SetResourceReference(TextBlock.ForegroundProperty, place == 0 ? "OnMainBrush" : "Hue_Accent");
+                ((Border)number.Parent).SetResourceReference(Border.BackgroundProperty, place == 0 ? "MainBrush" : "SoftBrush");
                 _tops[card].Visibility = place == 0 ? Visibility.Hidden : Visibility.Visible;
             }
         }
@@ -156,7 +164,7 @@ namespace Dreams.Controls
                 if (Math.Abs(far) < 5 || Children.Count < 2) return;
                 _moving = true;
                 SetZIndex(_held, 1);
-                _held.SetResourceReference(Card.FillProperty, "MarkedBrush");
+                _held.SetResourceReference(Card.FillProperty, "RowOnBrush");
                 _roll.Tick += Roll;
                 _roll.Start();
             }
@@ -211,7 +219,7 @@ namespace Dreams.Controls
             _roll.Tick -= Roll;
             card.ReleaseMouseCapture();
             if (!moved) return;
-            card.SetResourceReference(Card.FillProperty, "InsetBrush");
+            card.Marked = false;
             Put(card, stays ? to : Children.IndexOf(card));
         }
 

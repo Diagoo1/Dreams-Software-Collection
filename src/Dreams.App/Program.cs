@@ -16,8 +16,8 @@ namespace Dreams
     {
         public static string Exe { get; } = Assembly.GetExecutingAssembly().Location;
         public static string Version { get; } = Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
-        /// <summary>The name of the version for people: 1.00, with a word after it while it is not finished.</summary>
-        public const string VersionName = "1.00";
+        /// <summary>The name of the version for people, such as 1.01, with a word after it while it is not finished.</summary>
+        public const string VersionName = "1.01";
         public static string[] Args { get; private set; }
 
         [STAThread]
@@ -47,9 +47,13 @@ namespace Dreams
                 try { using (var p = Process.GetProcessById(before)) p.WaitForExit(10000); } catch (ArgumentException) { }
 
             bool uninstall = args.Contains("--uninstall");
-            using (var one = new Mutex(true, @"Local\DreamsSoftwareCollection", out bool first))
-            using (var show = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\DreamsSoftwareCollection.Show"))
-            using (var remove = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\DreamsSoftwareCollection.Uninstall"))
+            string own = @"Local\DreamsSoftwareCollection";
+#if MEASURE
+            own += ".Measure"; // beside a copy that the user has open
+#endif
+            using (var one = new Mutex(true, own, out bool first))
+            using (var show = new EventWaitHandle(false, EventResetMode.AutoReset, own + ".Show"))
+            using (var remove = new EventWaitHandle(false, EventResetMode.AutoReset, own + ".Uninstall"))
             {
                 if (!first) { (uninstall ? remove : show).Set(); return 0; }
                 try

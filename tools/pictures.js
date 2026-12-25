@@ -12,9 +12,9 @@ const text = l => { const t = fs.readFileSync(path.join(root, `src/Dreams.App/La
 function shots(l) {
   const T = text(l), apps = ['Mozilla Firefox', 'Google Chrome', 'Brave', 'Opera', 'Vivaldi'].map(n => 'toggle:' + n).join(';'), tweaks = ['NoAdId', 'NoSuggestions', 'NoWebSearch'].map(n => 'toggle:' + T('Tweak_' + n)).join(';');
   const clean = 'pressid:SuggestButton', list = [
-    ['home', ''], ['store', 'store', apps], ['order', 'store', apps + ';pressid:ListButton'], ['sets', 'store', 'pressid:SetsButton'], ['media', 'store', 'selectid:Tab_Media'],
+    ['home', ''], ['store', 'store', apps], ['order', 'store', apps + ';pressid:ListButton'], ['sets', 'store', 'pressid:SetsButton'], ['media', 'store', 'selectid:Tab_Media'], ['list', 'store --dense on', apps],
     ['offline', 'offline', 'toggle:Google Chrome;toggle:VLC media player;toggle:Steam;toggle:7-Zip'], ['clean', 'clean', clean], ['review', 'clean', clean + ';pressid:ReviewButton'],
-    ['tweaks', 'tweaks', tweaks], ['changes', 'tweaks', tweaks + ';pressid:ReviewButton'], ['startup', 'tweaks', 'selectid:Tab_Startup'], ['network', 'network', 'pressid:CheckButton;move:0:0;move:0:0;move:0:0;move:0:0'], ['dns', 'network', 'pressid:SpeedButton;scroll:60;move:0:0;move:0:0;move:0:0;move:0:0;move:0:0'],
+    ['tweaks', 'tweaks', tweaks], ['changes', 'tweaks', tweaks + ';pressid:ReviewButton'], ['startup', 'tweaks', 'selectid:Tab_Startup'], ['presets', 'tweaks', 'pressid:SetsButton;pressid:Set_TweaksGames'], ['network', 'network', 'pressid:CheckButton;move:0:0;move:0:0;move:0:0;move:0:0'], ['dns', 'network', 'pressid:SpeedButton;scroll:60;move:0:0;move:0:0;move:0:0;move:0:0;move:0:0'],
     ['history', 'history'], ['settings', 'settings'], ['colors', 'settings', 'pressid:AccentButton'], ['about', 'about']];
   const at = ([n, page, steps = ''], t) => `${l}-${t}-${n}|--fake ${fake} --layers on --sample 1 --lang ${l} --theme ${t}${page ? ' --page ' + page : ''}|1475|1025|${steps}`;
   return list.map(s => at(s, 'dark')).concat(at(['bare', ''], 'dark').replace(' --sample 1', ' --sample 1 --parts ' + path.join(fake, l + '-parts.json'))).concat([['home', ''], ['store', 'store', apps]].map(s => at(s, 'light')));
@@ -54,7 +54,7 @@ function frame(shot, ar) {
   return page(W, H, `${sky(W, H)}<img class="s" src="${file(shot)}" style="width:${iw}px;left:${(W - iw) / 2}px;top:${40 + (980 - ih) / 2}px">${foot(ar)}`);
 }
 // a question in the middle of the darkened window: its card is found by its light
-function card(file){const[W,H]=size(file),b=execFileSync('ffmpeg',['-v','error','-i',file,'-f','rawvideo','-pix_fmt','gray','-'],{maxBuffer:1<<28}),on=(x,y)=>b[y*W+x]>44;let x=W>>1,y=H>>1;
+function card(file){const[W,H]=size(file),b=execFileSync('ffmpeg',['-v','error','-i',file,'-f','rawvideo','-pix_fmt','gray','-'],{maxBuffer:1<<28}),on=(x,y)=>b[y*W+x]>36;let x=W>>1,y=H>>1;
  // from the middle outwards along its padding, where nothing is written
  let t=0,q=0;for(let r=0;r<H;r++){let n=0;for(let c=(W>>1)-300;c<(W>>1)+300;c+=6)if(on(c,r))n++;if(n>90){t=t||r;q=r}}const row=t+12;let l=W>>1,e=W>>1;while(l>0&&on(l-1,row))l--;while(e<W-1&&on(e+1,row))e++;return[l,t,e-l+1,q-t+1]}
 function hero(l) {

@@ -380,6 +380,7 @@ internal static class Program
         Check("tweaks: broken saved text is refused", Throws(() => t.Restore("LongPaths", "")) && Throws(() => t.Restore("LongPaths", "d1|d2")) && Throws(() => t.Restore("LongPaths", "q1")));
         var ids = new System.Collections.Generic.HashSet<string>();
         Check("tweaks: every name once", Array.TrueForAll(Tweaks.All, x => ids.Add(x.Id)));
+        Check("tweaks: the ready sets know their tweaks, once each, and hold nothing risky", Array.TrueForAll(Tweaks.Sets, s => new System.Collections.Generic.HashSet<string>(s.Ids).Count == s.Ids.Length && Array.TrueForAll(s.Ids, id => Array.Find(Tweaks.All, x => x.Id == id) is Tweak found && found.Advice != Advice.Risky)));
     }
 
     private static void TestOffline(string folder)

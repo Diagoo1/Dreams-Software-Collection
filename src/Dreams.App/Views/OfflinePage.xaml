@@ -5,6 +5,7 @@
             <StackPanel Margin="32,24,32,6" MaxWidth="1760">
                 <c:PageHead x:Name="Head" Title="{DynamicResource Menu_Offline}">
                     <StackPanel Orientation="Horizontal">
+                        <c:ViewSwitch x:Name="Shape" Margin="0,0,10,0" />
                         <TextBox x:Name="Search" Tag="Search" Width="240" VerticalAlignment="Center" ui:ControlHelper.PlaceholderText="{DynamicResource Apps_Search}" AutomationProperties.Name="{DynamicResource Apps_Search}" TextChanged="Search_Changed" />
                         <!-- The folder is chosen once; it does not need a card of its own -->
                         <Button x:Name="PlaceButton" Style="{StaticResource RoundButton}" Width="36" Height="36" Margin="10,0,0,0" ToolTip="{DynamicResource Offline_Place}" AutomationProperties.Name="{DynamicResource Offline_Place}" Click="Place_Click"><ui:FontIcon Icon="{x:Static ui:SegoeFluentIcons.Settings}" FontSize="16" /></Button>

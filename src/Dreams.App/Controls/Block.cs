@@ -19,7 +19,11 @@ namespace Dreams.Controls
         public string Badge { set { _badge.Text = value; _badge.Visibility = value.Length > 0 ? Visibility.Visible : Visibility.Collapsed; } }
         /// <summary>A quiet line after the last row.</summary>
         public string Foot { set { _foot.Text = value; _foot.Visibility = value.Length > 0 ? Visibility.Visible : Visibility.Collapsed; } }
-        public UIElementCollection Rows => _rows.Children;
+        /// <summary>In the dense list the rows are small enough to stand beside each other.</summary>
+        private readonly Columns _tight = new Columns { Least = 180, Most = 6, Gap = 6, Margin = new Thickness(8, 0, 8, 8) };
+        private bool _dense;
+        public bool Dense { set { if (value == _dense) return; Rows.Clear(); _dense = value; } }
+        public UIElementCollection Rows => _dense ? _tight.Children : _rows.Children;
 
         public Block(FontIconData icon, string ink = null)
         {
@@ -32,7 +36,7 @@ namespace Dreams.Controls
             DockPanel.SetDock(tile, Dock.Left);
             DockPanel.SetDock(All, Dock.Right);
             DockPanel.SetDock(_title, Dock.Left);
-            Child = new StackPanel { Children = { new DockPanel { Margin = new Thickness(18, 14, 18, 12), Children = { tile, All, _title, _badge } }, _rows, _foot } };
+            Child = new StackPanel { Children = { new DockPanel { Margin = new Thickness(18, 14, 18, 12), Children = { tile, All, _title, _badge } }, _rows, _tight, _foot } };
         }
 
         /// <summary>A row for one of these; pressing any part of it ticks its box.</summary>

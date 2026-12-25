@@ -200,6 +200,21 @@ namespace Dreams.Core
             using (var key = root.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion")) return (key?.GetValue("EditionID") as string ?? "").StartsWith("Core");
         }
 
+        /// <summary>
+        /// Tweaks that go together for one use of the computer. Nothing risky is in them, and no two of a set work against each other;
+        /// what a Windows does not know is left out there.
+        /// </summary>
+        public static readonly (string Key, string[] Ids)[] Sets =
+        {
+            // The full power plan and no recording are what most guides for games begin with; the rest keeps windows and sounds out of a game
+            ("Games", new[] { "WindowedGames", "Hags", "HighPerformance", "NoGameRecording", "NoGameBarButton", "RawMouse", "NoStickyKeys", "LessAnimations", "NoTransparency", "QuietNotices", "NoEdgeBackground", "NoUpdateSharing" }),
+            ("Office", new[] { "FileExtensions", "OpenThisPC", "RestoreFolders", "ClipboardHistory", "RegistryCopies", "NoStickyKeys", "CallVolume", "NoAutoplay", "HideNews", "HideChat", "NoWidgets", "NoWebSearch", "NoSearchHighlights", "NoSuggestions" }),
+            ("Windows", new[] { "AltTabWindows", "TaskbarLabels", "EndTask", "NoShake", "OwnProcess", "RestoreFolders", "FollowFolder", "ClipboardHistory", "FastMenus" }),
+            ("Privacy", new[] { "NoAdId", "NoTailored", "NoSuggestions", "NoFeedback", "NoAppTracking", "NoLanguageList", "NoInk", "NoTypingInsights", "NoWebSearch", "NoCloudSearch", "NoSearchHistory", "NoCloudClipboard", "NoActivityHistory", "LessDiagnostics", "NoRecall", "NoEdgePersonal", "NoRemoteHelp" }),
+            ("Light", new[] { "LessAnimations", "NoTransparency", "FastMenus", "NoGameRecording", "NoEdgeBackground", "NoBrowserModels", "NoWidgets", "HideNews", "NoSilentApps", "NoSearchHighlights", "NoUpdateSharing", "LessDiagnostics" }),
+            ("Code", new[] { "FileExtensions", "HiddenFiles", "LongPaths", "ClassicMenu", "OpenThisPC", "EndTask", "ClipboardHistory", "OwnProcess", "CrashDetails", "NoWebSearch" }),
+        };
+
         /// <summary>Only what this Windows understands.</summary>
         public IEnumerable<Tweak> Fitting => All.Where(Fits);
         private bool Fits(Tweak t) => Build >= t.From && Build <= t.To && !(t.NotHome && Home) && !(Build >= t.GapFrom && Build <= t.GapTo) && (t.Values[0].Live == null || t.Values.Any(v => ReadLive(v.Live) != null));

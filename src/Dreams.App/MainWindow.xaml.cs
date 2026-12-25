@@ -9,6 +9,7 @@ using System.Windows.Media;
 using System.Windows.Shell;
 using System.Windows.Threading;
 using Dreams.Controls;
+using iNKORE.UI.WPF.Modern.Common.IconKeys;
 using iNKORE.UI.WPF.Modern.Controls;
 
 namespace Dreams
@@ -465,21 +466,34 @@ namespace Dreams
             Say();
             list.Changed += Say;
             list.Emptied += () => CloseAsk();
-            return Ask(title, new StackPanel { Children = { words, new ScrollViewer { MaxHeight = 340, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = list } } }, main, style, asks ? Look.Text("Cancel") : null);
+            bool ends = style == "DangerButton";
+            var count = new Tag { Hue = ends ? Hue.Red : Hue.Accent, Margin = new Thickness(10, 2, 0, 0) };
+            void Count() => count.Text = list.Children.Count.ToString();
+            Count();
+            list.Changed += Count;
+            var tile = new Tile { Side = 40, Icon = ends ? SegoeFluentIcons.Delete : list.Ordered ? SegoeFluentIcons.Download : SegoeFluentIcons.CheckList, Hue = ends ? Hue.Red : Hue.Accent, Margin = new Thickness(0, 0, 12, 0) };
+            // The bar has a place of its own beside the rows, in the margin of the window, so the rows end where the buttons do
+            var view = new ScrollViewer { MaxHeight = 352, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Margin = new Thickness(0, 0, -18, 0), Content = new Border { Child = list, Padding = new Thickness(0, 0, 18, 0) } };
+            return Ask(title, new StackPanel { Width = 440, Children = { words, view } }, main, style, asks ? Look.Text("Cancel") : null, null, tile, count);
         }
 
         /// <summary>Closes the open question with "no".</summary>
         internal Action CloseAsk { get; private set; }
 
         /// <summary>The one question window of the app: buttons as wide as their words, at the end, the main one last. Esc is always "no".</summary>
-        internal async System.Threading.Tasks.Task<bool> Ask(string title, UIElement body, string main, string style, string cancel, Control first = null)
+        internal async System.Threading.Tasks.Task<bool> Ask(string title, UIElement body, string main, string style, string cancel, Control first = null, UIElement before = null, UIElement after = null)
         {
             bool yes = false;
             var dialog = new ContentDialog { Owner = this, FlowDirection = Look.Direction, IsShadowEnabled = false, CornerRadius = new CornerRadius(16), BorderThickness = new Thickness(0) };
             Look.Letters(dialog);
             var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 24, 0, 0) };
             var content = new StackPanel { MinWidth = 360, MaxWidth = 480, LayoutTransform = _zoom };
-            content.Children.Add(new TextBlock { Text = title, FontSize = 19, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10) });
+            var name = new TextBlock { Text = title, FontSize = 19, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+            var head = new StackPanel { Orientation = before == null ? Orientation.Vertical : Orientation.Horizontal, Margin = new Thickness(0, 0, 0, before == null ? 10 : 14) };
+            if (before != null) head.Children.Add(before);
+            head.Children.Add(name);
+            if (after != null) head.Children.Add(after);
+            content.Children.Add(head);
             if (body != null) content.Children.Add(body);
             if (cancel != null)
             {

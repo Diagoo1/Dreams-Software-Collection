@@ -52,7 +52,9 @@ namespace Dreams
             Solid("FieldBrush", Thin(dark ? white : black, dark ? 0.065 : 0.05));
             Solid("FieldOnBrush", dark ? Mix(ground, white, 0.14) : white);
             Solid("TrackBrush", Thin(dark ? white : black, dark ? 0.13 : 0.1));
-            Solid("ThumbBrush", Thin(dark ? white : black, 0.24));
+            // The scroll bar: a grey with a breath of the accent, and the accent itself under the mouse
+            Solid("ThumbBrush", Thin(Mix(dark ? white : black, a, 0.3), dark ? 0.3 : 0.26));
+            Add("ThumbOnBrush", new LinearGradientBrush(a, b, 90));
             Solid("TileBrush", Thin(dark ? white : black, dark ? 0.055 : 0.045));
             Solid("TextBrush", text);
             Solid("MutedBrush", muted);
@@ -91,9 +93,25 @@ namespace Dreams
             var links = dark ? new[] { 0x6DB5E3, 0x72C2A0, 0xA79CE2, 0xD9B273 } : new[] { 0x2F7CB0, 0x2C8560, 0x6A5CBC, 0x94671F };
             for (int i = 0; i < links.Length; i++) { Solid("Link_" + i, Rgb(links[i])); Solid("LinkTint_" + i, Thin(Rgb(links[i]), dark ? 0.17 : 0.14)); }
 
+            // The ready sets of tweaks: a colour for each, quiet on the ground and full in its picture
+            foreach (var (key, light, night) in new[] { ("Games", 0x6D5BD0, 0x9C8CF2), ("Office", 0x2F78C4, 0x6BAAF0), ("Windows", 0x178A8A, 0x4CC2BE), ("Privacy", 0x2E8B57, 0x68C48D), ("Light", 0xC2553F, 0xEE8B78), ("Code", 0xB04A86, 0xE286BC) })
+            {
+                Color own = Rgb(dark ? night : light);
+                Solid("SetInk_" + key, own);
+                Solid("SetGround_" + key, Mix(card, own, dark ? 0.13 : 0.1));
+                Solid("SetOn_" + key, Mix(card, own, dark ? 0.3 : 0.25));
+                Solid("SetPill_" + key, Thin(own, 0.17));
+            }
+
             // The same surfaces inside the controls of iNKORE
             Solid("TextFillColorSecondaryBrush", muted);
-            Solid("ContentDialogBackground", dark ? Mix(ground, white, 0.09) : white);
+            Color sheet = dark ? Mix(Mix(ground, white, 0.035), a, 0.035) : white;
+            Solid("ContentDialogBackground", sheet);
+            Solid("ContentDialogTopOverlay", Thin(white, 0)); // iNKORE lays a grey veil over it
+            // A row on such a window: as flat as the rows on our cards
+            Color row = dark ? Mix(sheet, white, 0.05) : Mix(white, black, 0.045); // the look of InsetBrush, but not see-through: a held row passes over the others
+            Solid("RowBrush", row);
+            Way("RowOnBrush", Mix(row, a, dark ? 0.2 : 0.17), Mix(row, b, dark ? 0.14 : 0.11));
             Solid("ContentDialogSmokeFill", Thin(black, 0.45));
             return all;
 

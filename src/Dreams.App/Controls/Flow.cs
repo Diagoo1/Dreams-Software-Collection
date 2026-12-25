@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
@@ -230,10 +231,56 @@ namespace Dreams.Controls
         /// <summary>One line only; the rest shows under the mouse.</summary>
         public bool Short { set { _text.TextWrapping = value ? TextWrapping.NoWrap : TextWrapping.Wrap; _text.TextTrimming = TextTrimming.CharacterEllipsis; } }
         private readonly TextBlock _text = new TextBlock { Margin = new Thickness(0, 3, 0, 0) };
+        private readonly Steady _words = new Steady();
+
+        private readonly System.Windows.Shapes.Ellipse _dot = new System.Windows.Shapes.Ellipse { Width = 8, Height = 8, Margin = new Thickness(6, 0, 2, 0), VerticalAlignment = VerticalAlignment.Center, Visibility = Visibility.Collapsed };
+        private readonly TextBlock _name = new TextBlock { FontSize = 15, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 8, 0) };
+        private (string Text, Hue Hue)[] _tags = new (string, Hue)[0];
+        private (Thickness Padding, Thickness Margin, double High) _full;
+        private bool _dense;
+
+        /// <summary>One line of a dense list: the picture, the name and the box. What the card said besides shows under the mouse, and a word that matters becomes a dot in its colour.</summary>
+        public bool Dense
+        {
+            set
+            {
+                if (value == _dense) return;
+                if (value) _full = (Padding, Margin, MinHeight);
+                _dense = value;
+                (Padding, Margin, MinHeight) = value ? (new Thickness(11, 6, 8, 6), new Thickness(0), 46) : _full;
+                (_picture.Width, _picture.Height, _picture.Margin) = value ? (26.0, 26.0, new Thickness(0, 0, 11, 0)) : (38.0, 38.0, new Thickness(0, 0, 14, 0));
+                (_icon.Width, _icon.Margin) = value ? (26.0, new Thickness(0, 0, 11, 0)) : (24.0, new Thickness(0, 0, 16, 0));
+                _end.Margin = new Thickness(value ? 4 : 18, 0, 0, 0);
+                (_name.FontSize, _name.TextWrapping, _name.TextTrimming) = value ? (13.0, TextWrapping.NoWrap, TextTrimming.CharacterEllipsis) : (15.0, TextWrapping.Wrap, TextTrimming.None);
+                _name.Margin = new Thickness(0, 0, value ? 0 : 8, 0);
+                _words.Visibility = value ? Visibility.Collapsed : Visibility.Visible;
+                Tags(_tags);
+            }
+        }
+
+        private void Tell()
+        {
+            // A Latin name that is cut must be cut at its own end, in an Arabic page too
+            if (_dense && Header?.StartsWith("\u200E") == true) _name.FlowDirection = FlowDirection.LeftToRight; else _name.ClearValue(FlowDirectionProperty);
+            string more = string.Join(" · ", new[] { Header, Description, _dot.Visibility == Visibility.Visible ? _tags[0].Text : null }.Where(x => !string.IsNullOrEmpty(x)));
+            if (_dense) ToolTip = more; else ClearValue(ToolTipProperty);
+        }
+
+        protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+        {
+            base.OnPropertyChanged(e);
+            if (_dense && (e.Property == HeaderProperty || e.Property == DescriptionProperty)) Tell();
+        }
 
         /// <summary>Coloured words after the name.</summary>
         public void Tags(params (string Text, Hue Hue)[] tags)
         {
+            _tags = tags;
+            bool says = _dense && tags.Length > 0 && tags[0].Hue != Hue.Quiet;
+            _dot.Visibility = says ? Visibility.Visible : Visibility.Collapsed;
+            if (says) _dot.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, "Hue_" + tags[0].Hue);
+            Tell();
+            if (_dense) tags = new (string, Hue)[0];
             while (_top.Children.Count > 1) _top.Children.RemoveAt(1);
             foreach (var t in tags) _top.Children.Add(new Tag { Text = t.Text, Hue = t.Hue, Margin = new Thickness(0, 0, 6, 0) });
         }
@@ -247,7 +294,7 @@ namespace Dreams.Controls
             RenderOptions.SetBitmapScalingMode(_picture, BitmapScalingMode.HighQuality);
             _end.Child = _action;
             Flow.SetPart(_end, true);
-            var header = new TextBlock { FontSize = 15, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 8, 0) };
+            var header = _name;
             header.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             header.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding(nameof(Header)) { Source = this });
             _text.SetResourceReference(StyleProperty, "Muted");
@@ -257,7 +304,9 @@ namespace Dreams.Controls
             DockPanel.SetDock(_icon, Dock.Left);
             DockPanel.SetDock(_picture, Dock.Left);
             DockPanel.SetDock(_end, Dock.Right);
-            Child = new DockPanel { Children = { _icon, _picture, _end, new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { new Steady { Child = _top }, new Steady { Child = _text } } } } };
+            DockPanel.SetDock(_dot, Dock.Right);
+            _words.Child = _text;
+            Child = new DockPanel { Children = { _icon, _picture, _end, _dot, new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { new Steady { Child = _top }, _words } } } };
         }
 
         private static readonly System.Windows.Data.IValueConverter Seen = new WordsSeen();

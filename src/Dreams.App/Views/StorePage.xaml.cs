@@ -38,39 +38,7 @@ namespace Dreams.Views
             ("Code", new[] { "Microsoft.VisualStudioCode", "Git.Git", "Python.Python.3.14", "OpenJS.NodeJS.LTS" }),
         };
 
-        private sealed class Bundle
-        {
-            public readonly string Key;
-            public readonly List<Row> Rows;
-            public readonly Button Card = new Button();
-            private readonly Card _ground;
-            private readonly TextBlock _title = new TextBlock { FontSize = 15, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 14, 0, 0) }, _text = new TextBlock { FontSize = 12.5, Margin = new Thickness(0, 2, 0, 0) };
-
-            public Bundle(string key, List<Row> rows)
-            {
-                (Key, Rows) = (key, rows);
-                Card.SetResourceReference(StyleProperty, "LinkCard");
-                System.Windows.Automation.AutomationProperties.SetAutomationId(Card, "Set_" + key);
-                _text.SetResourceReference(StyleProperty, "Muted");
-                var pictures = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Left };
-                foreach (var r in rows)
-                {
-                    var image = new Image { Source = PictureOf(r.Entry.Id), Width = 26, Height = 26, Margin = new Thickness(0, 0, 9, 0) };
-                    RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
-                    pictures.Children.Add(image);
-                }
-                Card.Content = _ground = new Card { Padding = new Thickness(18, 16, 14, 15), Child = new StackPanel { Children = { pictures, new Steady { Child = _title }, new Steady { Child = _text } } } };
-            }
-
-            public bool Chosen { set => _ground.Marked = value; }
-            public void Write()
-            {
-                _title.Text = Look.Text("Set_" + Key);
-                _text.Text = Look.Text("Set_" + Key + "_Text");
-                Card.ToolTip = Mark(string.Join(", ", Rows.Select(r => r.Entry.Name)));
-                System.Windows.Automation.AutomationProperties.SetName(Card, _title.Text);
-            }
-        }
+        private sealed class Bundle { public List<Row> Rows; public SetCard Card; }
 
         private readonly List<Bundle> _sets = new List<Bundle>();
 
@@ -127,11 +95,22 @@ namespace Dreams.Views
                     _rows.Add(r);
                 }
             }
-            foreach (var (key, ids) in Sets) if (new Bundle(key, _rows.Where(r => ids.Contains(r.Entry.Id) && r.Entry.InWinget).ToList()) is var set && set.Rows.Count > 1) { _sets.Add(set); set.Card.Click += (s, e) => Take(set); SetCards.Children.Add(set.Card); }
+            foreach (var (key, ids) in Sets)
+            {
+                var rows = _rows.Where(r => ids.Contains(r.Entry.Id) && r.Entry.InWinget).ToList();
+                if (rows.Count < 2) continue;
+                var set = new Bundle { Rows = rows, Card = new SetCard(key, rows.Select(r => PictureOf(r.Entry.Id))) };
+                set.Card.Click += (s, e) => Take(set);
+                _sets.Add(set);
+                SetCards.Children.Add(set.Card);
+            }
+            SetsButton.Cards = SetCards;
             if (!winget) SetsButton.Visibility = Visibility.Collapsed;
             Foot.Visibility = winget ? Visibility.Visible : Visibility.Collapsed;
             Write();
             Sections.Changed += () => { Fill(); Look.Enter(List); };
+            ViewSwitch.Turned += () => { Dense(); Fill(); Look.Enter(List); };
+            Dense();
             Look.LanguageChanged += Write;
             IsVisibleChanged += (s, e) => { if (IsVisible) Ask(); };
         }
@@ -177,7 +156,7 @@ namespace Dreams.Views
             _all.Content = Look.Text("AppSection_All");
             foreach (var s in _sections) s.Value.Tab.Content = s.Value.Head.Title = Look.Text("AppSection_" + s.Key);
             foreach (var r in _rows) Write(r);
-            foreach (var set in _sets) set.Write();
+            foreach (var set in _sets) set.Card.Write(Mark(string.Join(", ", set.Rows.Select(r => r.Entry.Name))));
             Head.Text = Look.Text(Winget.Real.IsHere ? "Apps_FromMakers" : Winget.Real.Fits ? "Apps_NoWinget" : "Apps_OldWindows");
             Fill();
         }
@@ -197,13 +176,16 @@ namespace Dreams.Views
             System.Windows.Automation.AutomationProperties.SetName(r.Box, r.Entry.Name);
         }
 
-        /// <summary>The sets stay out of the way until they are asked for.</summary>
-        private void Sets_Click(object sender, RoutedEventArgs e)
+        /// <summary>In the dense list only the icon, the name and the box are left. The way to the site stays where there is no other.</summary>
+        private void Dense()
         {
-            bool open = SetCards.Visibility != Visibility.Visible;
-            Look.Move(SetsArrow, RotateTransform.AngleProperty, open ? 180 : 0, 200);
-            Flow.Run(this, () => SetCards.Visibility = open ? Visibility.Visible : Visibility.Collapsed);
-            if (open) Look.Enter(SetCards);
+            bool dense = ViewSwitch.Dense;
+            foreach (var r in _rows)
+            {
+                r.Card.Dense = dense;
+                r.Box.Margin = new Thickness(dense ? 0 : 6, 0, 0, 0);
+                if (r.Card.Action is StackPanel) r.Site.Visibility = dense ? Visibility.Collapsed : Visibility.Visible;
+            }
         }
 
         private void Search_Changed(object sender, TextChangedEventArgs e) => Fill();
@@ -223,7 +205,7 @@ namespace Dreams.Views
             _turns.Keep(_rows.Where(r => r.Chosen).ToList());
             int fresh = _rows.Count(r => r.Chosen && !r.IsHere), here = _rows.Count(r => r.Chosen && r.IsHere);
             foreach (var r in _rows) if (r.Chosen != Equals(r.Card.Tag, true)) { r.Card.Marked = r.Chosen; r.Card.Tag = r.Chosen; }
-            foreach (var set in _sets) { var free = set.Rows.Where(r => !r.IsHere).ToList(); set.Chosen = free.Count > 0 && free.All(r => r.Chosen); }
+            foreach (var set in _sets) { var free = set.Rows.Where(r => !r.IsHere).ToList(); set.Card.Chosen = free.Count > 0 && free.All(r => r.Chosen); }
             foreach (var s in _sections)
             {
                 var mine = Free(s.Key);

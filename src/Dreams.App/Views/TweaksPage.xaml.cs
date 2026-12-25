@@ -57,6 +57,16 @@ namespace Dreams.Views
                 List.Children.Add(title);
                 List.Children.Add(cards);
             }
+            foreach (var set in Tweaks.Sets)
+            {
+                var mine = new Bundle { Rows = _rows.Where(r => set.Ids.Contains(r.Tweak.Id)).ToList(), Card = new SetCard("Tweaks" + set.Key, set.Key) };
+                if (mine.Rows.Count == 0) continue; // nothing of it is for this Windows
+                mine.Card.Click += (s, e) => Take(mine);
+                _sets.Add(mine);
+                SetCards.Children.Add(mine.Card);
+            }
+            SetsButton.Cards = SetCards;
+            SetsButton.Click += (s, e) => Scroll.ScrollToTop();
             _startupTitle = Title(SegoeFluentIcons.SpeedHigh);
             _startupTab = Sections.Add("Startup", SegoeFluentIcons.SpeedHigh);
             List.Children.Add(_startupTitle);
@@ -91,6 +101,29 @@ namespace Dreams.Views
             }
         }
 
+        // ---- Ready sets: tweaks that go together for one use of the computer
+
+        private sealed class Bundle { public List<Row> Rows; public SetCard Card; public bool Taken; }
+        private readonly List<Bundle> _sets = new List<Bundle>();
+
+        /// <summary>Chooses all of a set, or leaves it again. It only chooses: what is on in Windows already stays on, and the rest waits for the review.</summary>
+        private void Take(Bundle set)
+        {
+            if (_applying) return;
+            Fresh();
+            bool take = !set.Rows.All(r => r.Switch.IsOn);
+            var turn = set.Rows.Where(r => take ? !r.Switch.IsOn : r.Waits).ToList();
+            if (!take)
+            {
+                // What another chosen set wants too stays, unless nothing would be left to take back
+                var own = turn.Where(r => !_sets.Any(o => o != set && o.Taken && o.Rows.Contains(r))).ToList();
+                if (own.Count > 0) turn = own;
+            }
+            set.Taken = take;
+            foreach (var r in turn) { r.Switch.Show(take); Say(r); }
+            Count();
+        }
+
         internal static Hue HueOf(Advice a) => a == Advice.Recommended ? Hue.Green : a == Advice.Optional ? Hue.Quiet : a == Advice.Careful ? Hue.Amber : Hue.Red;
 
         private void Write()
@@ -107,6 +140,7 @@ namespace Dreams.Views
                 r.Words = r.Card.Header + " " + r.Card.Description + " " + _sections[r.Tweak.Section].Title.Title + " " + advice + " " + r.Tweak.Id;
                 System.Windows.Automation.AutomationProperties.SetName(r.Switch, r.Card.Header);
             }
+            foreach (var s in _sets) s.Card.Write(Look.Text("Set_Inside") + "\n" + string.Join("\n", s.Rows.Select(r => r.Card.Header)));
             _startupTab.Content = _startupTitle.Title = Look.Text("Menu_Startup");
             // The others are for another Windows: they would do nothing here, so they are not shown
             int others = Tweaks.All.Length - _rows.Count;
@@ -154,6 +188,13 @@ namespace Dreams.Views
             OnRing.Show(part, "MainBrush");
             OnPercent.Text = "\u200E" + part.ToString("0", CultureInfo.InvariantCulture) + "%\u200E";
             BestButton.IsEnabled = !_applying && _rows.Any(r => r.Tweak.Advice == Advice.Recommended && !r.Switch.IsOn);
+            foreach (var s in _sets)
+            {
+                int more = s.Rows.Count(r => !r.On);
+                s.Card.Chosen = more > 0 && s.Rows.All(r => r.Switch.IsOn);
+                if (more == 0) s.Card.Say(Look.Text("Set_On")); else s.Card.Say(more.ToString(CultureInfo.InvariantCulture));
+                s.Card.IsEnabled = more > 0 && !_applying;
+            }
             foreach (var s in _sections) s.Value.Title.Badge = Look.Text("Tweaks_Share", _rows.Count(r => r.Tweak.Section == s.Key && r.On), _rows.Count(r => r.Tweak.Section == s.Key));
             _startupTitle.Badge = _startup.All == 0 ? "" : Look.Text("Tweaks_Share", _startup.On, _startup.All);
 

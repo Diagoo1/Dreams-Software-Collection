@@ -2,6 +2,12 @@
 
 [Back](README.md) · [عربي](CHANGELOG.ar.md)
 
+## 1.01
+- **Ready sets for tweaks:** gaming, office work, multitasking, privacy, a slow computer and developers. A set only selects, and nothing is changed before you review it. Nothing marked as risky is in them.
+- **A compact list** in the app store and the offline installer: icons and names in as many columns as fit, to choose quickly. One button switches between it and the cards, and Dreams remembers your choice.
+- **A new install list**, clearer to read, with the number of each app and a handle to drag it by. The review windows have the same look.
+- **A scroll bar of our own**, the same on every Windows. It follows light, dark and your accent color, and no longer lies over the cards.
+
 ## 1.00
 - **A new program from the ground up**, in one file, for Windows 7 SP1 to 11, 32-bit and 64-bit, in light and dark.
 - **App store** with 183 apps from their makers, ready sets, and an install list you put in your own order.

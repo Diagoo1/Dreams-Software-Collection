@@ -5,12 +5,8 @@
             <StackPanel Margin="32,24,32,6" MaxWidth="1760">
                 <c:PageHead x:Name="Head" Title="{DynamicResource Menu_Store}">
                     <StackPanel Orientation="Horizontal">
-                        <Button x:Name="SetsButton" Margin="0,0,10,0" Click="Sets_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{DynamicResource Store_Sets}" />
-                                <Path Data="M1,1 L5.5,5.5 10,1" Stroke="{DynamicResource TextBrush}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="11" Height="7" Margin="10,1,0,0" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5"><Path.RenderTransform><RotateTransform x:Name="SetsArrow" /></Path.RenderTransform></Path>
-                            </StackPanel>
-                        </Button>
+                        <c:ViewSwitch x:Name="Shape" Margin="0,0,10,0" />
+                        <c:SetsButton x:Name="SetsButton" Margin="0,0,10,0" />
                         <TextBox x:Name="Search" Tag="Search" Width="240" VerticalAlignment="Center" ui:ControlHelper.PlaceholderText="{DynamicResource Apps_Search}" AutomationProperties.Name="{DynamicResource Apps_Search}" TextChanged="Search_Changed" />
                     </StackPanel>
                 </c:PageHead>

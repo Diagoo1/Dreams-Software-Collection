@@ -640,6 +640,20 @@
     <s:String x:Key="Settings_Changes" xml:space="preserve">تعديلات في الانتظار: {0}</s:String>
     <s:String x:Key="Settings_Undo" xml:space="preserve">تراجع</s:String>
     <s:String x:Key="Settings_UndoAll" xml:space="preserve">تراجع عن الكل</s:String>
+    <s:String x:Key="Set_TweaksGames" xml:space="preserve">للألعاب</s:String>
+    <s:String x:Key="Set_TweaksGames_Text" xml:space="preserve">أقصى طاقة ومؤثرات أقل، ويستهلك البطارية</s:String>
+    <s:String x:Key="Set_TweaksOffice" xml:space="preserve">للعمل المكتبي</s:String>
+    <s:String x:Key="Set_TweaksOffice_Text" xml:space="preserve">سطح مكتب هادئ وملفات أسهل</s:String>
+    <s:String x:Key="Set_TweaksWindows" xml:space="preserve">لتعدد المهام</s:String>
+    <s:String x:Key="Set_TweaksWindows_Text" xml:space="preserve">تنقّل سريع بين نوافذ كثيرة</s:String>
+    <s:String x:Key="Set_TweaksPrivacy" xml:space="preserve">للخصوصية</s:String>
+    <s:String x:Key="Set_TweaksPrivacy_Text" xml:space="preserve">إرسال وحفظ وتتبّع أقل</s:String>
+    <s:String x:Key="Set_TweaksLight" xml:space="preserve">لجهاز ضعيف</s:String>
+    <s:String x:Key="Set_TweaksLight_Text" xml:space="preserve">بلا مؤثرات، وأقل في الخلفية</s:String>
+    <s:String x:Key="Set_TweaksCode" xml:space="preserve">للمبرمجين</s:String>
+    <s:String x:Key="Set_TweaksCode_Text" xml:space="preserve">الملفات والمسارات والأخطاء كاملة</s:String>
+    <s:String x:Key="Set_Inside" xml:space="preserve">يحدد:</s:String>
+    <s:String x:Key="Set_On" xml:space="preserve">مفعّلة كلها</s:String>
     <s:String x:Key="Store_Sets" xml:space="preserve">مجموعات جاهزة</s:String>
     <s:String x:Key="Tabs_On" xml:space="preserve">الأقسام التالية</s:String>
     <s:String x:Key="Tabs_Back" xml:space="preserve">الأقسام السابقة</s:String>
@@ -780,6 +794,8 @@
     <s:String x:Key="Clean_Suggested" xml:space="preserve">مقترح</s:String>
     <s:String x:Key="Clean_Busy_Now" xml:space="preserve">جارٍ التنظيف</s:String>
     <s:String x:Key="Clean_Wait" xml:space="preserve">تظهر العناصر هنا عند انتهاء الفحص.</s:String>
+    <s:String x:Key="View_Cards" xml:space="preserve">عرض ككروت</s:String>
+    <s:String x:Key="View_Dense" xml:space="preserve">عرض كقائمة مختصرة</s:String>
     <s:String x:Key="Turn_List" xml:space="preserve">قائمة التثبيت</s:String>
     <s:String x:Key="Turn_Note" xml:space="preserve">تُثبَّت البرامج من الأعلى إلى الأسفل. اسحب أي برنامج إلى مكانه.</s:String>
     <s:String x:Key="Turn_First" xml:space="preserve">ثبّته أولًا</s:String>

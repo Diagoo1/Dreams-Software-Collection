@@ -4,6 +4,7 @@
         <StackPanel Margin="32,24,32,6" MaxWidth="1760">
             <c:PageHead x:Name="Head" Title="{DynamicResource Menu_Tweaks}">
                 <StackPanel Orientation="Horizontal">
+                    <c:SetsButton x:Name="SetsButton" Margin="0,0,10,0" />
                     <TextBox x:Name="Search" Tag="Search" Width="260" VerticalAlignment="Center" ui:ControlHelper.PlaceholderText="{DynamicResource Tweaks_Search}" AutomationProperties.Name="{DynamicResource Tweaks_Search}" TextChanged="Search_Changed" />
                     <Grid Margin="10,0,0,0">
                         <Button x:Name="FilterButton" Style="{StaticResource RoundButton}" Width="36" Height="36" ToolTip="{DynamicResource Tweaks_Advice}" AutomationProperties.Name="{DynamicResource Tweaks_Advice}" Click="Filter_Click"><ui:FontIcon Icon="{x:Static ui:SegoeFluentIcons.Filter}" FontSize="16" /></Button>
@@ -16,6 +17,7 @@
         </StackPanel>
         <ScrollViewer x:Name="Scroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="32,6,32,112" MaxWidth="1760">
+                <c:Columns x:Name="SetCards" Most="3" Least="250" Gap="10" Margin="0,0,0,12" Visibility="Collapsed" />
                 <c:Card x:Name="Summary" Padding="18,14,20,14">
                     <DockPanel>
                         <Grid DockPanel.Dock="Left" Width="62" Height="62" Margin="0,0,18,0">

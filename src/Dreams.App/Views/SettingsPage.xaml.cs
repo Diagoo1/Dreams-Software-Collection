@@ -63,7 +63,7 @@ namespace Dreams.Views
 
             AutomationProperties.SetAutomationId(_undoAll, "UndoAll");
             _undoAll.Click += (s, e) => { _changes.Close(); foreach (string k in Keys) _draft[k] = _before[k]; Show(); };
-            _changes = new Drop(ChangesButton, new StackPanel { Children = { new ScrollViewer { MaxHeight = 340, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = _list }, _undoAll } }, 330);
+            _changes = new Drop(ChangesButton, new StackPanel { Children = { new ScrollViewer { MaxHeight = 340, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = new Border { Child = _list, Padding = new Thickness(0, 0, 14, 0) }, Margin = new Thickness(0, 0, -14, 0) }, _undoAll } }, 330);
             _changes.Opening += Fill;
 
             new Suggest(Search, Find, Reveal);

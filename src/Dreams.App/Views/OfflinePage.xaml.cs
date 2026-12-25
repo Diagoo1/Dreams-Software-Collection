@@ -55,6 +55,7 @@ namespace Dreams.Views
             line.SetResourceReference(Border.BackgroundProperty, "LineBrush");
             _place = new Drop(PlaceButton, new StackPanel { Margin = new Thickness(0, 2, 0, -8), Children = { new DockPanel { Children = { folder, new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { _placeTitle, _placePath } } } }, line, _open, _change, _again } }, 290);
             Write();
+            ViewSwitch.Turned += () => { Dense(); Fill(); if (IsVisible) Look.Enter(Groups); };
             Look.LanguageChanged += Write;
             IsVisibleChanged += (s, e) => { if (IsVisible && !_working) Read(); };
         }
@@ -139,6 +140,7 @@ namespace Dreams.Views
                 }
                 _rows = rows;
                 _read = true;
+                Dense();
                 Write();
             }
             catch (Exception ex) { Log.Error("Offline", ex); }
@@ -173,6 +175,12 @@ namespace Dreams.Views
             r.Card.Tags(r.Says != null ? (r.Says(), r.Hue) : (Look.Text(silent ? "Offline_Silent" : "Offline_Window"), silent ? Hue.Quiet : Hue.Amber));
             r.Box.IsEnabled = !_working;
             System.Windows.Automation.AutomationProperties.SetName(r.Box, r.Setup.Name);
+        }
+
+        private void Dense()
+        {
+            foreach (var s in _sections) s.Value.Head.Dense = ViewSwitch.Dense;
+            foreach (var r in _rows) r.Card.Dense = ViewSwitch.Dense;
         }
 
         private void Search_Changed(object sender, TextChangedEventArgs e) => Fill();

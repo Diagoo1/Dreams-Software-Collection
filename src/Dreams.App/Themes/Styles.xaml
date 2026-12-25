@@ -8,7 +8,7 @@
         <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale" />
     </Style>
 
-    <!-- A bar that is the same width everywhere and never shorter than a finger: it grows clearer under the mouse, not larger -->
+    <!-- The app's own scroll bar, the same on every Windows: as wide everywhere, never shorter than a finger, in the colours of the app. Under the mouse its way shows and it takes the accent -->
     <Style TargetType="ScrollBar">
         <Setter Property="Width" Value="14" />
         <Setter Property="MinWidth" Value="0" />
@@ -17,6 +17,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ScrollBar">
                     <Grid Background="Transparent">
+                        <c:SoftGround Background="{DynamicResource TrackBrush}" Width="6" CornerRadius="3" HorizontalAlignment="Center" Margin="0,6" Shown="{TemplateBinding IsMouseOver}" />
                         <Track x:Name="PART_Track" IsDirectionReversed="True" Margin="0,6">
                             <!-- WPF takes half of this as the least length of the thumb -->
                             <Track.Resources><s:Double x:Key="{x:Static SystemParameters.VerticalScrollBarButtonHeightKey}">104</s:Double></Track.Resources>
@@ -28,7 +29,7 @@
                                         <ControlTemplate TargetType="Thumb">
                                             <Grid Background="Transparent">
                                                 <Border Background="{DynamicResource ThumbBrush}" Width="6" CornerRadius="3" HorizontalAlignment="Center" />
-                                                <c:SoftGround Background="{DynamicResource ThumbBrush}" Width="6" CornerRadius="3" HorizontalAlignment="Center" Shown="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ScrollBar}}" />
+                                                <c:SoftGround Background="{DynamicResource ThumbOnBrush}" Width="6" CornerRadius="3" HorizontalAlignment="Center" Shown="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ScrollBar}}" />
                                             </Grid>
                                         </ControlTemplate>
                                     </Thumb.Template>
@@ -340,6 +341,23 @@
                         <Border Background="{DynamicResource ChipBrush}" CornerRadius="21" />
                         <c:SoftGround Background="{DynamicResource ChipBrush}" CornerRadius="21" Shown="{TemplateBinding IsMouseOver}" />
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ViewSwitch" TargetType="Button">
+        <Setter Property="Height" Value="36" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource FocusRing}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border Background="{DynamicResource ChipBrush}" CornerRadius="18" />
+                        <c:SoftGround Background="{DynamicResource ChipBrush}" CornerRadius="18" Shown="{TemplateBinding IsMouseOver}" />
+                        <ContentPresenter />
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>

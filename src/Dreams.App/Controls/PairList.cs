@@ -50,13 +50,13 @@ namespace Dreams.Controls
             Look.RoomChanged += () => { if (_groups != null && Wide() != _wide) Fill(_groups, _nothing); };
         }
 
-        private static int Wide() => Look.Fits(1760, 360, 10, 4);
+        private static int Wide() => ViewSwitch.Dense ? Look.Fits(1760, 196, 8, 9) : Look.Fits(1760, 360, 10, 4);
 
         public void Fill(IEnumerable<(GroupHead Head, List<UIElement> Cards)> all, string nothing)
         {
             var groups = _groups = all.ToList();
             _nothing = nothing;
-            int wide = _wide = Wide();
+            int wide = _wide = Wide(), gap = ViewSwitch.Dense ? 8 : 10;
             // A card can stand in one place only: it leaves the old pairs before it goes into the new ones
             foreach (var old in (ItemsSource as List<UIElement> ?? new List<UIElement>()).OfType<Columns>()) if (old.Tag is string) old.Children.Clear();
             var rows = new List<UIElement>();
@@ -66,7 +66,7 @@ namespace Dreams.Controls
                 if (head != null) { head.Count = cards.Count; rows.Add(head); }
                 for (int i = 0; i < cards.Count; i += wide)
                 {
-                    var pair = new Columns { Tag = "pair", Fixed = wide, Gap = 10, Margin = new Thickness(32, 0, 32, 10), MaxWidth = 1760 };
+                    var pair = new Columns { Tag = "pair", Fixed = wide, Gap = gap, Margin = new Thickness(32, 0, 32, gap), MaxWidth = 1760 };
                     foreach (var card in cards.Skip(i).Take(wide)) pair.Children.Add(card);
                     rows.Add(pair);
                 }

@@ -640,6 +640,20 @@
     <s:String x:Key="Settings_Changes" xml:space="preserve">Changes waiting: {0}</s:String>
     <s:String x:Key="Settings_Undo" xml:space="preserve">Undo</s:String>
     <s:String x:Key="Settings_UndoAll" xml:space="preserve">Undo all</s:String>
+    <s:String x:Key="Set_TweaksGames" xml:space="preserve">Gaming</s:String>
+    <s:String x:Key="Set_TweaksGames_Text" xml:space="preserve">Full power, fewer effects; uses battery</s:String>
+    <s:String x:Key="Set_TweaksOffice" xml:space="preserve">Office work</s:String>
+    <s:String x:Key="Set_TweaksOffice_Text" xml:space="preserve">A calm desktop, easy to find files</s:String>
+    <s:String x:Key="Set_TweaksWindows" xml:space="preserve">Multitasking</s:String>
+    <s:String x:Key="Set_TweaksWindows_Text" xml:space="preserve">Move quickly between many windows</s:String>
+    <s:String x:Key="Set_TweaksPrivacy" xml:space="preserve">Privacy</s:String>
+    <s:String x:Key="Set_TweaksPrivacy_Text" xml:space="preserve">Less is sent, stored and tracked</s:String>
+    <s:String x:Key="Set_TweaksLight" xml:space="preserve">Slow computer</s:String>
+    <s:String x:Key="Set_TweaksLight_Text" xml:space="preserve">No effects, less in the background</s:String>
+    <s:String x:Key="Set_TweaksCode" xml:space="preserve">Developers</s:String>
+    <s:String x:Key="Set_TweaksCode_Text" xml:space="preserve">Files, paths and errors in full</s:String>
+    <s:String x:Key="Set_Inside" xml:space="preserve">It selects:</s:String>
+    <s:String x:Key="Set_On" xml:space="preserve">All on</s:String>
     <s:String x:Key="Store_Sets" xml:space="preserve">Ready sets</s:String>
     <s:String x:Key="Tabs_On" xml:space="preserve">More sections</s:String>
     <s:String x:Key="Tabs_Back" xml:space="preserve">Sections before</s:String>
@@ -780,6 +794,8 @@
     <s:String x:Key="Clean_Suggested" xml:space="preserve">Suggested</s:String>
     <s:String x:Key="Clean_Busy_Now" xml:space="preserve">Cleaning now</s:String>
     <s:String x:Key="Clean_Wait" xml:space="preserve">What is found shows here when the look is done.</s:String>
+    <s:String x:Key="View_Cards" xml:space="preserve">Show as cards</s:String>
+    <s:String x:Key="View_Dense" xml:space="preserve">Show as a compact list</s:String>
     <s:String x:Key="Turn_List" xml:space="preserve">Install list</s:String>
     <s:String x:Key="Turn_Note" xml:space="preserve">Apps are installed from top to bottom. Drag any of them to its place.</s:String>
     <s:String x:Key="Turn_First" xml:space="preserve">Install first</s:String>
