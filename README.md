@@ -33,10 +33,12 @@ Install apps, clean up, tweak Windows and find a faster DNS. One file, on every 
 |---|---|
 | 🏠 **Your computer at a glance** | Processor, board, graphics, screen and Windows, with memory, disk and load as they are now. Serial numbers stay hidden until you ask. |
 | 📦 **App store** | 183 apps, straight from their makers. Choose several, or a ready set for games, study or coding, and they install silently. |
+| 🗂️ **Cards or a compact list** | Read about each app, or see only icons and names in many columns and choose in a moment. |
 | 🔢 **The order is yours** | Open the install list, drag an app to its place, or send it to the top. |
 | 💽 **Offline installer** | Put your own installers in a folder or on a USB stick, and Dreams installs them all without internet. |
 | 🧹 **Cleaning** | The size of everything first, and only what you choose is deleted. Passwords, history and sign-ins stay. |
 | 🔧 **Over 100 tweaks** | Privacy, speed, files, taskbar, look, services, network and system. You see only those that fit your version of Windows. |
+| 🎯 **Ready sets of tweaks** | Gaming, office work, multitasking, privacy, a slow computer or developers: one press selects what fits, and you review it first. |
 | 🚀 **Startup programs** | See what starts with Windows, and turn off what you do not need. |
 | 📋 **Review, then apply** | Nothing is changed while you choose. You read the list, take out what you like, and then agree. |
 | ↩️ **History and undo** | Tweaks, startup programs and DNS go back to what they were, also days later. |
@@ -75,6 +77,8 @@ Install apps, clean up, tweak Windows and find a faster DNS. One file, on every 
 | **Cleaning**: the size of everything, before anything goes | **Review**: read the list once more, then agree |
 | <img src="docs/images/en/tweaks.jpg" alt="Tweaks" width="100%"> | <img src="docs/images/en/history.jpg" alt="History" width="100%"> |
 | **Tweaks**: chosen now, applied when you say so | **History**: every change, and the way back |
+| <img src="docs/images/en/presets.jpg" alt="Ready sets of tweaks" width="100%"> | <img src="docs/images/en/list.jpg" alt="Compact list" width="100%"> |
+| **Ready sets**: tweaks for the way you use your computer | **Compact list**: more apps, less scrolling |
 | <img src="docs/images/en/dns.jpg" alt="DNS" width="100%"> | <img src="docs/images/en/themes.jpg" alt="Light and dark" width="100%"> |
 | **DNS**: measured from your own computer | **Light and dark**: follows Windows, or as you like |
 

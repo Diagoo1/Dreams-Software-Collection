@@ -12,6 +12,10 @@ The computer in the pictures is a sample.
 
 ![App store](store.jpg)
 
+### Compact list
+
+![Compact list](list.jpg)
+
 ### Ready sets
 
 ![Ready sets](sets.jpg)
@@ -39,6 +43,10 @@ The computer in the pictures is a sample.
 ### Tweaks
 
 ![Tweaks](tweaks.jpg)
+
+### Ready sets of tweaks
+
+![Ready sets of tweaks](presets.jpg)
 
 ### Review the changes
 

@@ -10,7 +10,7 @@ class Atlas{constructor(k){this.k=k;this.m={};this.h=''}
  put(n,file,x,y,w,part,ground='#272727'){const[W,H]=size(file),p=part||[0,0,W,H],k=w/p[2],h=Math.round(p[3]*k);if(x+w>S||y+h>S)throw Error(n+' does not fit '+(x+w)+' '+(y+h));
   this.h+=`<div style="left:${x-1}px;top:${y-1}px;width:${w+2}px;height:${h+2}px;background:${ground}"></div><div style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden"><img src="${href(file)}" style="width:${W*k}px;left:${-p[0]*k}px;top:${-p[1]*k}px"></div>`;this.m[n]={a:this.k,u:[x,y,w,h]};return h}}
 // a question in the middle of the darkened window: its card is found by its light
-function card(file){const[W,H]=size(file),b=execFileSync('ffmpeg',['-v','error','-i',file,'-f','rawvideo','-pix_fmt','gray','-'],{maxBuffer:1<<28}),on=(x,y)=>b[y*W+x]>44;let x=W>>1,y=H>>1;
+function card(file){const[W,H]=size(file),b=execFileSync('ffmpeg',['-v','error','-i',file,'-f','rawvideo','-pix_fmt','gray','-'],{maxBuffer:1<<28}),on=(x,y)=>b[y*W+x]>36;let x=W>>1,y=H>>1;
  // from the middle outwards along its padding, where nothing is written
  let t=0,q=0;for(let r=0;r<H;r++){let n=0;for(let c=(W>>1)-300;c<(W>>1)+300;c+=6)if(on(c,r))n++;if(n>90){t=t||r;q=r}}const row=t+12;let l=W>>1,e=W>>1;while(l>0&&on(l-1,row))l--;while(e<W-1&&on(e+1,row))e++;return[l,t,e-l+1,q-t+1]}
 const names=fs.readdirSync(apps).filter(f=>f.endsWith('.png')).sort((a,b)=>a<b?-1:1),short={Firefox:'Mozilla.Firefox',VLC:'VideoLAN.VLC',Steam:'Valve.Steam',Discord:'Discord.Discord',Blender:'BlenderFoundation.Blender',Code:'Microsoft.VisualStudioCode',OBS:'OBSProject.OBSStudio',Spotify:'Spotify.Spotify'};
@@ -21,8 +21,8 @@ const P=JSON.parse(fs.readFileSync(path.join(raw,'parts.json'))),key={StoreLink:
 for(const[l,o]of[['en','ar'],['ar','en']]){const pic=n=>path.join(raw,n+'.png'),ar=l==='ar',A=new Atlas('A'),B=new Atlas('B'),C=new Atlas('C'),full=pic(l+'-dark-home'),k=size(full)[0]/1180,pos={base:[0,0,1180,820]};
  A.put('base',pic(l+'-dark-bare'),1,1,1400);
  for(const n in P){const[x,y,w,h]=P[n],X=ar?1180-x-w:x,q=key[n];pos[q]=[X,y,w,h];A.put(q,full,...at[q],Math.round(w*1.4),[X*k,y*k,w*k,h*k],'#343434')}
- for(const[n,x,y,w]of[['order',1406,1,420],['changes',1300,1368,640]]){const f=pic(`${l}-dark-${n}`);A.put(n,f,x,y,w,card(f),'#383838')}
- ['clean','tweaks','history','dns'].forEach((n,i)=>B.put('win_'+n,pic(`${l}-dark-${n}`),1+i%2*1024,1+(i/2|0)*720,1020));
+ for(const[n,x,y,w]of[['order',1406,1,420],['changes',1300,1368,570]]){const f=pic(`${l}-dark-${n}`);A.put(n,f,x,y,w,card(f),'#2c2e2f')}
+ ['clean','tweaks','history','dns'].forEach((n,i)=>B.put('win_'+n,pic(`${l}-dark-${n==='tweaks'?'presets':n}`),1+i%2*1024,1+(i/2|0)*720,1020));
  [`${l}-dark-store`,`${o}-light-home`,`${o}-dark-home`,`${l}-light-home`].forEach((n,i)=>C.put('look'+i,pic(n),1+i%2*1024,1+(i/2|0)*720,1020,null,n.includes('light')?'#f0f0f0':'#202020'));
  C.h+=`<div style="left:2px;top:1450px;width:400px;height:400px;background:#111e2a"><img src="${href(path.resolve('src/pictures/logo.png'))}" style="left:72px;top:72px;width:256px"></div>`;C.m.logo={a:'C',u:[2,1450,400,400]};
  for(const a of[A,B,C])draw(`pieces-${l}-${a.k.toLowerCase()}`,a.h);
