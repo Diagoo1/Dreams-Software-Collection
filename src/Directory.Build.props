@@ -4,8 +4,10 @@
     <LangVersion>latest</LangVersion>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>
-    <Version>1.0.1</Version>
-    <InformationalVersion>1.0.1</InformationalVersion>
+    <!-- The only place of the version, always as 1.01. Pushed to main, a new one is built, tested and published by .github/workflows/release.yml -->
+    <AppRelease>1.01</AppRelease>
+    <Version>$(AppRelease.Substring(0,3)).$(AppRelease.Substring(3))</Version>
+    <InformationalVersion>$(AppRelease)</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Company>Tarek Sadek</Company>
     <Product>Dreams Software Collection</Product>

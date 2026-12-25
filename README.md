@@ -116,7 +116,7 @@ powershell -ExecutionPolicy Bypass -File tools\build.ps1         # artifacts\Dre
 powershell -ExecutionPolicy Bypass -File tools\build.ps1 -Test   # the tests
 ```
 
-The version is in `src/Directory.Build.props`. To publish an update, use a higher one and attach `Dreams.exe`, with the same name, to a release tagged `v` + version.
+To publish an update, write what is new at the top of both changelogs, raise the number in `src/Directory.Build.props`, and push to `main`. GitHub then builds and tests it, and publishes the release with its tag, notes and `Dreams.exe`.
 
 ## Project layout
 
